@@ -29,21 +29,23 @@
   "changes": {
     "fileCounts": {
       "added": 0,
+      "assigned": 0,
       "changed": 2,
       "moved": 0,
       "parts": 2,
-      "removed": 0
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-10-01; 2 files changed content.",
+        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f16183856f5b56f737cedd4e900368aca0cb29ca",
-      "generatedAt": "2026-10-01T02:12:59.851Z"
+      "commit": "7164c2faaa9c9212e5a542f7eedb502b44b05b72",
+      "generatedAt": "2026-11-11T22:39:16.188Z"
     },
     "unchanged": true
   },
@@ -52,7 +54,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7164c2faaa9c9212e5a542f7eedb502b44b05b72",
+  "commit": "075f546ea31f7e3ff6a6392b4226c82626b4aae3",
   "defaultBranch": "main",
   "derived": "6 parts, mostly Rust (109 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 4 doors; CI and Release Binaries each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile.",
   "doors": [
@@ -243,7 +245,7 @@
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "msix/Assets/",
@@ -253,7 +255,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-11T22:39:16.188Z",
+  "generatedAt": "2026-12-05T18:22:03.930Z",
   "limits": [
     "1 import could not be resolved: `msix/resize-logo.mjs` imports `sharp`, which is not declared.",
     "6 writes and 1 read go to a path their caller passes, not to this repository.",

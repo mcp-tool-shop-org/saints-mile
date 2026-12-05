@@ -65,7 +65,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -83,7 +83,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -99,7 +99,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     }
   ],
@@ -107,113 +107,18 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 45,
-        "path": ".github/ISSUE_TEMPLATE/bug_report.md"
-      },
-      {
-        "commits": 1,
-        "lines": 27,
-        "path": ".github/ISSUE_TEMPLATE/feature_request.md"
-      },
-      {
-        "commits": 1,
-        "lines": 25,
-        "path": ".github/pull_request_template.md"
-      },
-      {
         "commits": 8,
         "lines": 50,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 16,
-        "path": ".github/workflows/pages.yml"
-      },
-      {
-        "commits": 4,
-        "lines": 83,
+        "commits": 1,
+        "lines": 2,
         "path": ".github/workflows/release-binaries.yml"
       },
       {
-        "commits": 1,
-        "lines": 255,
-        "path": "ARCHITECTURE.md"
-      },
-      {
-        "commits": 2,
-        "lines": 34,
-        "path": "CHANGELOG.md"
-      },
-      {
-        "commits": 1,
-        "lines": 112,
-        "path": "CONTRIBUTING.md"
-      },
-      {
-        "commits": 2,
-        "lines": 3,
-        "path": "Cargo.toml"
-      },
-      {
-        "commits": 2,
-        "lines": 4,
-        "path": "PLAYTEST.md"
-      },
-      {
-        "commits": 1,
-        "lines": 6,
-        "path": "README.es.md"
-      },
-      {
-        "commits": 1,
-        "lines": 6,
-        "path": "README.fr.md"
-      },
-      {
-        "commits": 1,
-        "lines": 4,
-        "path": "README.hi.md"
-      },
-      {
-        "commits": 1,
-        "lines": 6,
-        "path": "README.it.md"
-      },
-      {
-        "commits": 1,
-        "lines": 4,
-        "path": "README.ja.md"
-      },
-      {
-        "commits": 1,
-        "lines": 31,
-        "path": "README.md"
-      },
-      {
-        "commits": 1,
-        "lines": 6,
-        "path": "README.pt-BR.md"
-      },
-      {
-        "commits": 1,
-        "lines": 4,
-        "path": "README.zh.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "RELEASE.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "SECURITY.md"
-      },
-      {
-        "commits": 5,
-        "lines": 185,
+        "commits": 6,
+        "lines": 194,
         "path": "atlas/README.md"
       },
       {
@@ -222,24 +127,19 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 626,
+        "commits": 6,
+        "lines": 660,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 2339,
+        "commits": 6,
+        "lines": 2373,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 7211,
+        "commits": 6,
+        "lines": 7219,
         "path": "atlas/structure.json"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "itch-page.md"
       },
       {
         "commits": 1,
@@ -247,419 +147,14 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 3,
-        "lines": 4786,
+        "commits": 4,
+        "lines": 7077,
         "path": "site/package-lock.json"
       },
       {
         "commits": 1,
         "lines": 6,
         "path": "site/package.json"
-      },
-      {
-        "commits": 1,
-        "lines": 63,
-        "path": "site/src/content/docs/handbook/faq.md"
-      },
-      {
-        "commits": 1,
-        "lines": 20,
-        "path": "site/src/content/docs/handbook/implementation.md"
-      },
-      {
-        "commits": 2,
-        "lines": 6,
-        "path": "site/src/content/docs/handbook/index.md"
-      },
-      {
-        "commits": 1,
-        "lines": 100,
-        "path": "site/src/content/docs/handbook/troubleshooting.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "site/src/pages/index.astro"
-      },
-      {
-        "commits": 1,
-        "lines": 15,
-        "path": "site/src/site-config.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 12,
-        "path": "src/combat/convoy.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 41,
-        "path": "src/combat/crowd.rs"
-      },
-      {
-        "commits": 6,
-        "lines": 2409,
-        "path": "src/combat/engine.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "src/combat/environment.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 5,
-        "path": "src/combat/reckoning.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 13,
-        "path": "src/combat/split_party.rs"
-      },
-      {
-        "commits": 5,
-        "lines": 117,
-        "path": "src/combat/types.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 111,
-        "path": "src/combat/wounds.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 35,
-        "path": "src/content/black_willow.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 32,
-        "path": "src/content/breakwater_junction.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 79,
-        "path": "src/content/burned_mission.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 31,
-        "path": "src/content/cedar_wake.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 139,
-        "path": "src/content/deadwater_trial.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 25,
-        "path": "src/content/dust_revival.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 259,
-        "path": "src/content/fifteen_years_gone.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 44,
-        "path": "src/content/fuse_country.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 10,
-        "path": "src/content/iron_ledger.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 81,
-        "path": "src/content/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 15,
-        "path": "src/content/names_in_dust.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 69,
-        "path": "src/content/old_friends.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 1,
-        "path": "src/content/prologue.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 14,
-        "path": "src/content/ropehouse_blood.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 273,
-        "path": "src/content/saints_mile_again.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 9,
-        "path": "src/content/saints_mile_convoy.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 13,
-        "path": "src/dev/quickstart.rs"
-      },
-      {
-        "commits": 4,
-        "lines": 281,
-        "path": "src/main.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 548,
-        "path": "src/pressure/engine.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 1,
-        "path": "src/pressure/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 38,
-        "path": "src/scene/runner.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 2,
-        "path": "src/state/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 170,
-        "path": "src/state/progression.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 161,
-        "path": "src/state/settings.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 161,
-        "path": "src/state/store.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 256,
-        "path": "src/state/types.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 5,
-        "path": "src/types.rs"
-      },
-      {
-        "commits": 3,
-        "lines": 130,
-        "path": "src/ui/input.rs"
-      },
-      {
-        "commits": 5,
-        "lines": 347,
-        "path": "src/ui/mod.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 35,
-        "path": "src/ui/screens/combat.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 32,
-        "path": "src/ui/screens/error.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 3,
-        "path": "src/ui/screens/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 39,
-        "path": "src/ui/screens/pause.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 19,
-        "path": "src/ui/screens/save_load.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 154,
-        "path": "src/ui/screens/status.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 5,
-        "path": "tests/adult_act_end.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 18,
-        "path": "tests/black_willow.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 79,
-        "path": "tests/breakwater_junction.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 71,
-        "path": "tests/cedar_wake.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 136,
-        "path": "tests/combat_party_defs.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 71,
-        "path": "tests/combat_wounds.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 94,
-        "path": "tests/common/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 49,
-        "path": "tests/content_lookup.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 29,
-        "path": "tests/deadwater_trial.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 30,
-        "path": "tests/dev_infrastructure.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 139,
-        "path": "tests/dust_revival.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 784,
-        "path": "tests/feature_wave1.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 726,
-        "path": "tests/feature_wave2.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 642,
-        "path": "tests/feature_wave3.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 555,
-        "path": "tests/feature_wave4.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 26,
-        "path": "tests/fifteen_years_gone.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 205,
-        "path": "tests/full_playthrough.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 132,
-        "path": "tests/fuse_country.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 127,
-        "path": "tests/iron_ledger.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "tests/morrow_crossing.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 81,
-        "path": "tests/names_in_dust.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 5,
-        "path": "tests/old_friends.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 167,
-        "path": "tests/pressure_encounters.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 203,
-        "path": "tests/prologue.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 139,
-        "path": "tests/reassembly.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 4,
-        "path": "tests/saints_mile_again.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 31,
-        "path": "tests/saints_mile_convoy.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 334,
-        "path": "tests/scene_system.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 114,
-        "path": "tests/split_party.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 258,
-        "path": "tests/state_systems.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 207,
-        "path": "tests/ui_logic.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 16,
-        "path": "verify.sh"
       }
     ]
   },
@@ -667,9 +162,17 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-11T22:39:16.188Z",
+  "generatedAt": "2026-12-05T18:22:03.930Z",
   "generatedFrom": {
-    "commit": "7164c2faaa9c9212e5a542f7eedb502b44b05b72"
+    "commit": "075f546ea31f7e3ff6a6392b4226c82626b4aae3"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [],
   "parameters": {
@@ -682,16 +185,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-10-01T13:37:08-07:00",
+    "headDate": "2026-12-01T06:01:28-05:00",
     "inScopeFiles": 173,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 14,
+    "qualifyingCommits": 9,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-04-04T20:37:08.000Z",
+    "since": "2026-06-04T11:01:28.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
