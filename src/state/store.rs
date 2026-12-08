@@ -29,6 +29,19 @@ pub struct SaveEnvelope {
     pub state: GameState,
 }
 
+/// Maximum allowed length for a save slot identifier.
+pub const MAX_SLOT_NAME_LEN: usize = 64;
+
+/// Validate that a save slot identifier contains only safe filename characters
+/// (`A-Z`, `a-z`, `0-9`, `_`, `-`) and cannot traverse directories.
+pub fn is_valid_slot_name(slot: &str) -> bool {
+    !slot.is_empty()
+        && slot.len() <= MAX_SLOT_NAME_LEN
+        && slot
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+}
+
 impl SaveEnvelope {
     /// Create a new save envelope from current game state.
     pub fn new(state: GameState, label: impl Into<String>) -> Self {
@@ -46,6 +59,23 @@ impl SaveEnvelope {
             timestamp,
             state,
         }
+    }
+
+    /// Parse and version-check a RON-encoded save envelope.
+    pub fn parse_ron(contents: &str) -> Result<Self> {
+        let envelope: SaveEnvelope = ron::from_str(contents)
+            .with_context(|| "save file is corrupt or uses an unknown format")?;
+
+        if envelope.version != SAVE_VERSION {
+            anyhow::bail!(
+                "save version mismatch: file is v{}, game expects v{}. \
+                 Save migration is not yet supported.",
+                envelope.version,
+                SAVE_VERSION,
+            );
+        }
+
+        Ok(envelope)
     }
 }
 
@@ -82,17 +112,7 @@ impl StateStore {
         let contents = std::fs::read_to_string(path)
             .with_context(|| format!("failed to read save file: {}", path.display()))?;
 
-        let envelope: SaveEnvelope = ron::from_str(&contents)
-            .with_context(|| "save file is corrupt or uses an unknown format")?;
-
-        if envelope.version != SAVE_VERSION {
-            anyhow::bail!(
-                "save version mismatch: file is v{}, game expects v{}. \
-                 Save migration is not yet supported.",
-                envelope.version,
-                SAVE_VERSION,
-            );
-        }
+        let envelope = SaveEnvelope::parse_ron(&contents)?;
 
         // Fallback to "." if path has no parent (e.g. bare filename with no directory).
         let save_dir = path.parent().unwrap_or_else(|| Path::new(".")).to_path_buf();
@@ -116,6 +136,12 @@ impl StateStore {
     /// Uses write-to-temp + rename for atomic writes. If a previous save exists,
     /// it is backed up to `<slot>.ron.bak` (at most 1 backup per slot).
     pub fn save(&self, slot_name: &str) -> Result<PathBuf> {
+        anyhow::ensure!(
+            is_valid_slot_name(slot_name),
+            "invalid save slot name: '{}'",
+            slot_name
+        );
+
         std::fs::create_dir_all(&self.save_dir)
             .with_context(|| format!("failed to create save directory: {}", self.save_dir.display()))?;
 
@@ -153,18 +179,20 @@ impl StateStore {
 
     /// Delete a save file from a slot.
     pub fn delete_save(slot: &str, save_dir: &Path) -> Result<(), String> {
+        if !is_valid_slot_name(slot) {
+            return Err("Invalid save slot name.".to_string());
+        }
         let path = save_dir.join(format!("{}.ron", slot));
         if !path.exists() {
             return Err(format!("Save slot '{}' is already empty.", slot));
         }
         // Validate resolved path is within save directory
-        if let (Ok(canonical_dir), Ok(canonical_path)) = (
-            std::fs::canonicalize(save_dir),
-            std::fs::canonicalize(&path),
-        ) {
-            if !canonical_path.starts_with(&canonical_dir) {
-                return Err("Invalid save path.".to_string());
-            }
+        let canonical_dir = std::fs::canonicalize(save_dir)
+            .map_err(|_| "Invalid save directory.".to_string())?;
+        let canonical_path = std::fs::canonicalize(&path)
+            .map_err(|_| "Invalid save path.".to_string())?;
+        if !canonical_path.starts_with(&canonical_dir) {
+            return Err("Invalid save path.".to_string());
         }
         std::fs::remove_file(&path)
             .map_err(|e| format!("Failed to delete save: {}", e))?;

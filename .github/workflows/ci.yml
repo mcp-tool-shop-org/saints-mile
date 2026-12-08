@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'tests/**'
+      - 'fuzz/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - '.github/workflows/**'
@@ -24,11 +26,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   check-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
       # Atlas needs Node 22 or later and this job sets up no Node, so the
       # check gets its own, ahead of the Rust toolchain.
       - name: Set up Node for the Atlas check
@@ -37,6 +44,12 @@ jobs:
           node-version: '22'
       - name: Atlas check
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo check
-      - run: cargo test
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          components: clippy
+      - name: Lint (Clippy)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Run test suite
+        run: cargo test

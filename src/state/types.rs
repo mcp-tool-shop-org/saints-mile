@@ -70,7 +70,7 @@ impl GameState {
     pub fn check_condition(&self, condition: &Condition) -> bool {
         match condition {
             Condition::Flag { id, value } => {
-                self.flags.get(&id.0).map_or(false, |v| v == value)
+                self.flags.get(&id.0) == Some(value)
             }
             Condition::Reputation { axis, op, threshold } => {
                 let val = self.reputation.get(*axis);
@@ -87,7 +87,7 @@ impl GameState {
                 self.party.has_member(character) == *present
             }
             Condition::Witness { id, alive } => {
-                self.witness_states.get(&id.0).map_or(false, |w| w.alive == *alive)
+                self.witness_states.get(&id.0).is_some_and(|w| w.alive == *alive)
             }
             Condition::HasMemoryObject(obj_id) => {
                 self.memory_objects.iter().any(|o| o.id == *obj_id)
@@ -237,7 +237,7 @@ impl PartyState {
     pub fn has_skill(&self, character: &CharacterId, skill: &SkillId) -> bool {
         self.members.iter()
             .find(|m| m.id == *character)
-            .map_or(false, |m| m.unlocked_skills.contains(skill))
+            .is_some_and(|m| m.unlocked_skills.contains(skill))
     }
 
     pub fn unlock_skill(&mut self, character: &CharacterId, skill: &SkillId) {
@@ -431,9 +431,9 @@ pub fn available_party_members(state: &GameState) -> Vec<CharacterId> {
         match is_departed {
             Some((_, depart_flag, return_flag)) => {
                 let departed = state.flags.get(*depart_flag)
-                    .map_or(false, |v| *v == FlagValue::Bool(true));
+                    .is_some_and(|v| *v == FlagValue::Bool(true));
                 let returned = state.flags.get(*return_flag)
-                    .map_or(false, |v| *v == FlagValue::Bool(true));
+                    .is_some_and(|v| *v == FlagValue::Bool(true));
 
                 if !departed || returned {
                     available.push(member.id.clone());

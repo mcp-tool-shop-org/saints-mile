@@ -273,7 +273,7 @@ fn three_stances_different_relationships() {
     let mut rosa_rels = Vec::new();
     let mut ada_rels = Vec::new();
 
-    for (i, stance) in stances.iter().enumerate() {
+    for (i, _stance) in stances.iter().enumerate() {
         let (_dir, mut store) = ch4_store("homestead_first");
         run_scene(&mut store, "rh_varela_approach", 0);
         run_scene(&mut store, "rh_homestead", 0);

@@ -9,7 +9,7 @@ use saints_mile::scene::runner::SceneRunner;
 use saints_mile::combat::types::StandoffPosture;
 use saints_mile::combat::engine::{EncounterState, CombatSide, CombatAction, TargetSelection};
 use saints_mile::state::store::StateStore;
-use saints_mile::content::{cedar_wake, builders::*};
+use saints_mile::content::cedar_wake;
 use tempfile::TempDir;
 
 /// Helper: run a Cedar Wake scene.
@@ -86,7 +86,7 @@ fn run_youth_combat(store: &mut StateStore, encounter_id: &str) {
         }
     }
 
-    assert!(false, "combat must resolve within 30 rounds");
+    panic!("combat must resolve within 30 rounds");
 }
 
 // ─── Core Path Test ────────────────────────────────────────────────
@@ -251,7 +251,7 @@ fn chapter_1_alternate_approach() {
 /// Same button. Same engine. Different world.
 #[test]
 fn same_skill_different_meaning() {
-    let dir = TempDir::new().unwrap();
+    let _dir = TempDir::new().unwrap();
 
     // ─── Bandit Camp: Steady Aim feels earned ───
     let bandit_encounter = cedar_wake::bandit_camp_encounter();
@@ -363,7 +363,7 @@ fn bitter_cut_tracks_participation() {
 #[test]
 fn youth_galen_identity() {
     let youth_party = cedar_wake::youth_galen();
-    let (_, _, hp, nerve, ammo, speed, accuracy, damage, skills, duo_techs, _) =
+    let (_, _, hp, _nerve, _ammo, speed, accuracy, damage, skills, duo_techs, _) =
         &youth_party[0];
 
     // Youth: faster, less health, less accuracy, less damage
@@ -390,7 +390,7 @@ fn youth_galen_identity() {
 
     // Compare with adult prologue
     let adult_party = saints_mile::content::prologue::prologue_party();
-    let (_, _, adult_hp, _, adult_ammo, adult_speed, adult_accuracy, adult_damage, adult_skills, adult_duos, _) =
+    let (_, _, adult_hp, _, _adult_ammo, adult_speed, adult_accuracy, adult_damage, adult_skills, adult_duos, _) =
         &adult_party[0];
 
     assert!(*adult_speed < *speed, "adult should be slower than youth");

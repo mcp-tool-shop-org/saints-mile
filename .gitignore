@@ -3,6 +3,10 @@
 **/*.rs.bk
 Cargo.lock
 
+# Fuzzing
+fuzz/Cargo.lock
+fuzz/target/
+
 # Build artifacts
 /dist/
 *.zip

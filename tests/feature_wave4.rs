@@ -11,8 +11,6 @@ use saints_mile::combat::wounds;
 use saints_mile::dev::quickstart::JumpPoint;
 use saints_mile::state::store::StateStore;
 use saints_mile::state::settings::{GameSettings, TEXT_SPEED_MIN, TEXT_SPEED_MAX};
-use saints_mile::state::types::GameState;
-use saints_mile::scene::types::StateEffect;
 use tempfile::TempDir;
 
 // ─── Wound Recovery ─────────────────────────────────────────────
@@ -466,7 +464,7 @@ fn combo_multiplier_applied_to_damage() {
         target: TargetSelection::Single("thug".to_string()),
     };
 
-    let thug_hp_start = state.enemies[0].hp;
+    let _thug_hp_start = state.enemies[0].hp;
     let result1 = state.execute_action(&action);
 
     // After first attack, combo state should be set for this actor
@@ -476,7 +474,7 @@ fn combo_multiplier_applied_to_damage() {
     state.advance_turn();
     state.build_turn_queue();
 
-    let thug_hp_mid = state.enemies[0].hp;
+    let _thug_hp_mid = state.enemies[0].hp;
     let result2 = state.execute_action(&action);
     let damage2 = result2.damage_dealt.iter().map(|d| d.amount).sum::<i32>();
 

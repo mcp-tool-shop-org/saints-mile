@@ -17,20 +17,28 @@
           "path": ".github/ISSUE_TEMPLATE/feature_request.md"
         },
         {
+          "hash": "32c01af2e369ebdc4defd6351befc75fb075044719cb6339222e42d18045c946",
+          "path": ".github/dependabot.yml"
+        },
+        {
           "hash": "5621bb688cef3e6182b43c7ea8ede401b9e32042ee8dfc803caed2797a34a71b",
           "path": ".github/pull_request_template.md"
         },
         {
-          "hash": "e1a680a2a438ab5be5f8ee32a61fb2199e490c21ff3fc36a431ccd51a6bf78ba",
+          "hash": "dee68b44528c385d8b4a99e35e0bd3689b161e5bbc3ff7ef329660d17bce2156",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "a8953e395558ef1151cc994c0a2c279e7a0bfd4eed0f30efcefd919992e4816c",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3a3bb2cbc5f971293b46e3fbf3a6b10896bc6afde026d144041cc36f525fa12f",
+          "hash": "ac418f6745b814c8054834270e30c64e31ae6d7f025c0b528b7f516662c6ce41",
           "path": ".github/workflows/release-binaries.yml"
+        },
+        {
+          "hash": "0534e7f5df33932b41849b657ad29ba7dc70388b4fa506829faa514233d248f2",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -40,6 +48,41 @@
       "name": ".github",
       "origin": "authored",
       "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "fuzz/fuzz_targets/fuzz_target_1.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "182efd2a0cfdf7b22828b44f031d936addb6358be6751c0c20240868bb11bdc7",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "49031058bd3bd9f74a57101ea1e6b0eaf6ef2d7972d660ddf6e4febf5b5da9ef",
+          "importsFiles": [
+            "src/dev/event_log.rs",
+            "src/state/settings.rs",
+            "src/state/store.rs",
+            "src/state/types.rs"
+          ],
+          "path": "fuzz/fuzz_targets/fuzz_target_1.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
       "testedBy": 0,
       "unresolvedSites": 0
     },
@@ -185,7 +228,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7d12bd76fafa28e4dc3a901fbf2fec203cf55ac3adefa4e643cd1408b2c7fc3c",
+          "hash": "bdb0b0550ca4c5003598148e8fe9bd31f2da488eb884073c30e516c5f5150478",
           "path": ".gitignore"
         },
         {
@@ -197,7 +240,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "379d96b849c861331bfff7fbf4e7cb9f1384f22b5d3d7331f1e10d55b59f3774",
+          "hash": "690513e1ca162391a83506eaea61653b9745bb5233966d25a06e5eab5bd12528",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -233,7 +276,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "34a939a6f4af41085245e9188ff9a6427aa0af391e873627b55cff717bde2419",
+          "hash": "9af8d111c3bc687f8860736d6f451a031610302a0efaa9b670eea3464c6bc099",
           "path": "README.md"
         },
         {
@@ -249,7 +292,7 @@
           "path": "RELEASE.md"
         },
         {
-          "hash": "a6ee5c9f46746c1db37c62997a845d465621a7668965a86c7d8acc9a05e14216",
+          "hash": "ed7434bd6345c01ee431bd0ff9855c7c953be3c2dc86a545cb7e556eb6b5283d",
           "path": "SECURITY.md"
         },
         {
@@ -589,7 +632,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "63d70de671143ca81bb70964ed0d65805b9c6c88f4d541e57a6c0b5b8bcf277a",
+          "hash": "39d6edfbc00c0f5f279e02a119162b9ee3137a505e2687b9d9919099e6a5b984",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs"
@@ -602,21 +645,20 @@
           "testsInside": true
         },
         {
-          "hash": "ae6a932ae8544be6d58fa09163219f72e39fc2996a664da78d75b27ded0bb463",
-          "importsFiles": [
-            "src/types.rs"
-          ],
+          "hash": "e836234a15e18f4768f42955b574476deb08d29404f1ad3bb062d4610fa4a9c9",
           "path": "src/combat/crowd.rs",
           "testsInside": true
         },
         {
-          "hash": "69b9462805be9b9785f0be3a28ef24c4f990c11a5b0373c70d61cacc9339255e",
+          "hash": "8152d1e0df5c226d5560cd7a180c1a3fb662c31e90e73ab3d6ee04e99402b682",
           "importOrder": [
             "src/combat/types.rs",
             "src/types.rs",
-            "src/scene/types.rs"
+            "src/scene/types.rs",
+            "src/combat/party_defs.rs"
           ],
           "importsFiles": [
+            "src/combat/party_defs.rs",
             "src/combat/types.rs",
             "src/scene/types.rs",
             "src/types.rs"
@@ -628,7 +670,7 @@
           "exports": [
             "trestle_environment"
           ],
-          "hash": "e364a2f135e7cfd662539dfd7c5c0633b5c450d94cd62bc2efad52169455a989",
+          "hash": "09af443b9951f8580c9d74be9e587ee77dd90a7a004db05059e13cc7570d8fa5",
           "path": "src/combat/environment.rs",
           "testsInside": true
         },
@@ -671,7 +713,7 @@
             "miriam",
             "rosa"
           ],
-          "hash": "ad5d737810f93573e963039d8b825cef0328f89e135fbebec8403a7ff4aa4879",
+          "hash": "198fd50daf69558eb09c81d01f9a4977cfa23f4d1e8be2e5fe9963306a3e4afe",
           "importOrder": [
             "src/types.rs",
             "src/combat/types.rs"
@@ -692,10 +734,7 @@
             "opposition_strike",
             "rosa_territorial_testimony"
           ],
-          "hash": "aa26103b8e1e8770264590c23c8bf57ff8ec17e2135496f62a3c4a7abd4d0a96",
-          "importsFiles": [
-            "src/types.rs"
-          ],
+          "hash": "8ede3546bac85cbcc305d7706b433c05923d82659782c3b3a964f2880133ade1",
           "path": "src/combat/reckoning.rs",
           "testsInside": true
         },
@@ -828,7 +867,7 @@
             "to_scene",
             "unlock"
           ],
-          "hash": "5478de0d15c2a47ce5fc7145418f3fd07ef301f8d0363e6fdebb69495f7e4b92",
+          "hash": "bcf6e9e32aae0ef6d1d830ce232c1648b7993fc0f3d887e0c99eb2f032ab789c",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -895,14 +934,16 @@
             "voss_office_scene",
             "youth_galen"
           ],
-          "hash": "dca1c091bbcd35fb9b5a80cf6fe7ab41660156c0cab07a3501dc2537b447635d",
+          "hash": "5ff00e6d9026be765abba23ccac75d8e890580ea9a7b48bf539809dcaabad404",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
             "src/combat/types.rs",
-            "src/content/builders.rs"
+            "src/content/builders.rs",
+            "src/combat/party_defs.rs"
           ],
           "importsFiles": [
+            "src/combat/party_defs.rs",
             "src/combat/types.rs",
             "src/content/builders.rs",
             "src/scene/types.rs",
@@ -1052,17 +1093,13 @@
             "reports_scene",
             "split_execution"
           ],
-          "hash": "1e06343dfaa193c617ee1834473fee8a1ed03a7823063794baf130bf3bec3dd3",
+          "hash": "da60b7173a39edf167139b01f1bef5c95e898c873724df7eb3809e9e1f732541",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
-            "src/combat/types.rs",
-            "src/combat/split_party.rs",
             "src/content/builders.rs"
           ],
           "importsFiles": [
-            "src/combat/split_party.rs",
-            "src/combat/types.rs",
             "src/content/builders.rs",
             "src/scene/types.rs",
             "src/types.rs"
@@ -1178,13 +1215,15 @@
             "return_town_direct_scene",
             "ride_to_arroyo_scene"
           ],
-          "hash": "b2545f561eebdcb5d95fa4bfdc461789ca2d71da81df0c0a6977407203f6da95",
+          "hash": "6bccdf7b3ef29b1ad9df80f4fac35d56d57a6c5e9e451b809209642048bbcd63",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
-            "src/combat/types.rs"
+            "src/combat/types.rs",
+            "src/combat/party_defs.rs"
           ],
           "importsFiles": [
+            "src/combat/party_defs.rs",
             "src/combat/types.rs",
             "src/scene/types.rs",
             "src/types.rs"
@@ -1203,19 +1242,17 @@
             "varela_approach",
             "water_claim_scene"
           ],
-          "hash": "3dd5c39fe2cca29caab2129d8439d75a687d6e1adb06c842f011609d8fcaeee1",
+          "hash": "a645f3a25a347af4934b6ef644025ee334cf10f8b9577074150e70ff7a93bfc7",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
             "src/combat/types.rs",
-            "src/content/builders.rs",
-            "src/state/argument.rs"
+            "src/content/builders.rs"
           ],
           "importsFiles": [
             "src/combat/types.rs",
             "src/content/builders.rs",
             "src/scene/types.rs",
-            "src/state/argument.rs",
             "src/types.rs"
           ],
           "path": "src/content/ropehouse_blood.rs"
@@ -1228,15 +1265,13 @@
             "testament",
             "voss_confrontation"
           ],
-          "hash": "d40cadae96a83477844ad6831affcc42434f2e21598daa0b939035638d872fcb",
+          "hash": "b6b1622e7347c2ba1438c5ab6d219ca947b67da50986245de15e434e92514add",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
-            "src/combat/types.rs",
             "src/content/builders.rs"
           ],
           "importsFiles": [
-            "src/combat/types.rs",
             "src/content/builders.rs",
             "src/scene/types.rs",
             "src/types.rs"
@@ -1263,14 +1298,16 @@
             "saints_mile_relay_encounter",
             "young_man_galen"
           ],
-          "hash": "b30b1d748e954b9d6e501c72efbce4361e39eacbc218d3bf01e101a4ee6e2b98",
+          "hash": "e889dc37639b21e0fb6bf480da56d365b25520e46ceaa5d057a781358f9a36fd",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
             "src/combat/types.rs",
-            "src/content/builders.rs"
+            "src/content/builders.rs",
+            "src/combat/party_defs.rs"
           ],
           "importsFiles": [
+            "src/combat/party_defs.rs",
             "src/combat/types.rs",
             "src/content/builders.rs",
             "src/scene/types.rs",
@@ -1290,19 +1327,17 @@
             "generate_fixtures",
             "print_fixture_summary"
           ],
-          "hash": "66591edb56b9de5e3314843b998a2ec8727074a4847af9b4650c0eea72939ee8",
+          "hash": "4d06a173ac0f39b8d0a32a13861fa26450e7cedfce3f17fb7817b33790e8aa3a",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
             "src/state/store.rs",
-            "src/state/types.rs",
             "src/dev/quickstart.rs"
           ],
           "importsFiles": [
             "src/dev/quickstart.rs",
             "src/scene/types.rs",
             "src/state/store.rs",
-            "src/state/types.rs",
             "src/types.rs"
           ],
           "path": "src/dev/fixtures.rs"
@@ -1322,16 +1357,14 @@
           "path": "src/dev/mod.rs"
         },
         {
-          "hash": "d6f1bb63ee8084d90ca87c0411a15ba51c50c51e33a971251532b37972fe6e02",
+          "hash": "c200dd212733335c2787ede4ec5b9000b5353db0d43e20b63f45928945d021e9",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
-            "src/state/store.rs",
             "src/state/types.rs"
           ],
           "importsFiles": [
             "src/scene/types.rs",
-            "src/state/store.rs",
             "src/state/types.rs",
             "src/types.rs"
           ],
@@ -1449,7 +1482,7 @@
                 {
                   "inner": [
                     {
-                      "line": 76,
+                      "line": 77,
                       "name": "age_accent",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1457,7 +1490,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 77,
+                      "line": 78,
                       "name": "age_label",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1465,7 +1498,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 102,
+                      "line": 103,
                       "name": "render_dialogue",
                       "target": {
                         "file": "src/ui/widgets/dialogue.rs"
@@ -1473,7 +1506,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 106,
+                      "line": 107,
                       "name": "render_echoes",
                       "target": {
                         "file": "src/ui/widgets/memory_echo.rs"
@@ -1481,7 +1514,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 111,
+                      "line": 112,
                       "name": "pacing_border",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1489,7 +1522,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 176,
+                      "line": 178,
                       "name": "dim_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1506,7 +1539,7 @@
                 {
                   "inner": [
                     {
-                      "line": 76,
+                      "line": 77,
                       "name": "age_accent",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1514,7 +1547,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 77,
+                      "line": 78,
                       "name": "age_label",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1522,7 +1555,7 @@
                       "via": "render_top_bar"
                     },
                     {
-                      "line": 102,
+                      "line": 103,
                       "name": "render_dialogue",
                       "target": {
                         "file": "src/ui/widgets/dialogue.rs"
@@ -1530,7 +1563,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 106,
+                      "line": 107,
                       "name": "render_echoes",
                       "target": {
                         "file": "src/ui/widgets/memory_echo.rs"
@@ -1538,7 +1571,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 111,
+                      "line": 112,
                       "name": "pacing_border",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1546,7 +1579,7 @@
                       "via": "render_dialogue_area"
                     },
                     {
-                      "line": 60,
+                      "line": 61,
                       "name": "render_choice_menu",
                       "target": {
                         "file": "src/ui/widgets/choice_menu.rs"
@@ -1606,7 +1639,7 @@
                 {
                   "inner": [
                     {
-                      "line": 167,
+                      "line": 173,
                       "name": "dim_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1614,7 +1647,7 @@
                       "via": "render_turn_bar"
                     },
                     {
-                      "line": 266,
+                      "line": 272,
                       "name": "gauge_color",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1622,7 +1655,7 @@
                       "via": "render_combatant_card"
                     },
                     {
-                      "line": 303,
+                      "line": 309,
                       "name": "ammo_color",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1630,7 +1663,7 @@
                       "via": "render_combatant_card"
                     },
                     {
-                      "line": 305,
+                      "line": 311,
                       "name": "dim_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1638,7 +1671,7 @@
                       "via": "render_combatant_card"
                     },
                     {
-                      "line": 381,
+                      "line": 387,
                       "name": "age_accent",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1646,7 +1679,7 @@
                       "via": "render_action_menu"
                     },
                     {
-                      "line": 382,
+                      "line": 388,
                       "name": "age_menu_title",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1655,7 +1688,7 @@
                     },
                     {
                       "branch": "!action.available",
-                      "line": 396,
+                      "line": 402,
                       "name": "locked_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1664,7 +1697,7 @@
                     },
                     {
                       "branch": "!action.available",
-                      "line": 397,
+                      "line": 403,
                       "name": "lock_reason_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1672,7 +1705,7 @@
                       "via": "render_action_menu"
                     },
                     {
-                      "line": 409,
+                      "line": 415,
                       "name": "dim_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1680,7 +1713,7 @@
                       "via": "render_action_menu"
                     },
                     {
-                      "line": 475,
+                      "line": 479,
                       "name": "ammo_color",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1789,21 +1822,21 @@
                 {
                   "inner": [
                     {
-                      "line": 64,
+                      "line": 63,
                       "name": "ammo_color",
                       "target": {
                         "file": "src/ui/theme.rs"
                       }
                     },
                     {
-                      "line": 88,
+                      "line": 87,
                       "name": "echo_style",
                       "target": {
                         "file": "src/ui/theme.rs"
                       }
                     },
                     {
-                      "line": 149,
+                      "line": 148,
                       "name": "dim_style",
                       "target": {
                         "file": "src/ui/theme.rs"
@@ -1821,7 +1854,7 @@
                   "inner": [
                     {
                       "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                      "line": 229,
+                      "line": 227,
                       "name": "all",
                       "receiver": "QuitOption",
                       "target": {
@@ -1831,7 +1864,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                      "line": 244,
+                      "line": 242,
                       "name": "ConfirmQuitOption",
                       "receiver": "InputResult",
                       "target": {
@@ -1841,7 +1874,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                      "line": 199,
+                      "line": 197,
                       "name": "all",
                       "receiver": "PauseOption",
                       "target": {
@@ -1851,7 +1884,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                      "line": 214,
+                      "line": 212,
                       "name": "ConfirmPauseOption",
                       "receiver": "InputResult",
                       "target": {
@@ -1860,7 +1893,7 @@
                       "via": "handle_pause_key"
                     },
                     {
-                      "line": 110,
+                      "line": 108,
                       "name": "ConfirmChoice",
                       "receiver": "InputResult",
                       "target": {
@@ -1869,7 +1902,7 @@
                       "via": "handle_scene_key"
                     },
                     {
-                      "line": 121,
+                      "line": 119,
                       "name": "StandoffCyclePosture",
                       "receiver": "InputResult",
                       "target": {
@@ -1878,7 +1911,7 @@
                       "via": "handle_standoff_key"
                     },
                     {
-                      "line": 123,
+                      "line": 121,
                       "name": "StandoffCycleFocus",
                       "receiver": "InputResult",
                       "target": {
@@ -1887,7 +1920,7 @@
                       "via": "handle_standoff_key"
                     },
                     {
-                      "line": 140,
+                      "line": 138,
                       "name": "CombatCycleAction",
                       "receiver": "InputResult",
                       "target": {
@@ -1896,7 +1929,7 @@
                       "via": "handle_combat_key"
                     },
                     {
-                      "line": 142,
+                      "line": 140,
                       "name": "CombatCycleTarget",
                       "receiver": "InputResult",
                       "target": {
@@ -1906,7 +1939,7 @@
                     },
                     {
                       "branch": "let Some(slot_idx) = app.delete_confirming",
-                      "line": 163,
+                      "line": 161,
                       "name": "ConfirmDeleteSave",
                       "receiver": "InputResult",
                       "target": {
@@ -1915,7 +1948,7 @@
                       "via": "handle_save_load_key"
                     },
                     {
-                      "line": 184,
+                      "line": 182,
                       "name": "ConfirmSaveLoad",
                       "receiver": "InputResult",
                       "target": {
@@ -1924,7 +1957,7 @@
                       "via": "handle_save_load_key"
                     },
                     {
-                      "line": 185,
+                      "line": 183,
                       "name": "RequestDeleteSave",
                       "receiver": "InputResult",
                       "target": {
@@ -2326,7 +2359,7 @@
           "path": "src/scene/mod.rs"
         },
         {
-          "hash": "5b0d18fd1b859f9434ba3b894fdbd2e426b3ffadac414970ae276c18e67d1da8",
+          "hash": "bc231f5d1c680657eb1de3a01e658de4e86b953ea6164144fda43748eb2af072",
           "importOrder": [
             "src/scene/types.rs",
             "src/types.rs",
@@ -2363,7 +2396,7 @@
           "exports": [
             "resolve_ending"
           ],
-          "hash": "299de412d6a0e07bd8250ed099c8432d107f41af85e7aa70c4a87e7c842b751b",
+          "hash": "52484fda79c44e98fba522046de3a6225e43bbe23ceb0ba0ef50ef2ed61db2ca",
           "importsFiles": [
             "src/types.rs"
           ],
@@ -2376,10 +2409,7 @@
             "lucien_archive_contribution",
             "verify_against_branch"
           ],
-          "hash": "d83ffd3a43b268c6045efd26c9576bc83263521ff83af4407faa178f70490f3b",
-          "importsFiles": [
-            "src/types.rs"
-          ],
+          "hash": "7669199c622922734783ee403465f1b977251f35d2867ed7776f2e536c4302c6",
           "path": "src/state/evidence.rs"
         },
         {
@@ -2452,35 +2482,36 @@
             {
               "in": "load",
               "kind": "match-err",
-              "line": 55
-            },
-            {
-              "in": "load",
-              "kind": "match-err",
-              "line": 58
+              "line": 63
             }
           ],
-          "hash": "1c4e147aa6ff0ea0d91c5977f9b57ac650c2289085c8233950470427d00bae8e",
+          "hash": "8f02df389ff67c02afc8edde701d6ce2bb48479f2576d9a82aae0e5910f43352",
           "path": "src/state/settings.rs",
           "testsInside": true
         },
         {
           "exports": [
-            "auto_save"
+            "auto_save",
+            "is_valid_slot_name"
           ],
           "failurePaths": [
             {
               "in": "delete_save",
               "kind": "err",
-              "line": 158
+              "line": 183
             },
             {
               "in": "delete_save",
               "kind": "err",
-              "line": 166
+              "line": 187
+            },
+            {
+              "in": "delete_save",
+              "kind": "err",
+              "line": 195
             }
           ],
-          "hash": "adca357338e8ca1c20ad5d868d26fb1cc7e3cda38965922d196b4902f4b15066",
+          "hash": "82dc52d53117e5a9ce49461c814d54345b30309ca46c4c665a6f1c9ba3db48ad",
           "importOrder": [
             "src/state/types.rs",
             "src/scene/types.rs",
@@ -2499,7 +2530,7 @@
             "available_party_members",
             "relay_evidence_available"
           ],
-          "hash": "cf0112f822057201cefe9d976c040538b641e16d2897e3f7d593232bc1e8e87f",
+          "hash": "4fb348c06b2c17edc662c70f8257c54aa873d4133ec515bd07397d5662c2e8df",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -2523,7 +2554,7 @@
           "exports": [
             "handle_event"
           ],
-          "hash": "06a206b7b4e38a12a9e6a6506f6610b44ef0efe5949dcff3f5e2ecce647b2119",
+          "hash": "c0e170a93fdf259b308db7404de0f5db75078b080f577932729efd1c16f61849",
           "importsFiles": [
             "src/ui/mod.rs"
           ],
@@ -2533,7 +2564,7 @@
               "calls": [
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 229,
+                  "line": 227,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2543,7 +2574,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 244,
+                  "line": 242,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2553,7 +2584,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 199,
+                  "line": 197,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -2563,7 +2594,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 214,
+                  "line": 212,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2572,7 +2603,7 @@
                   "via": "handle_pause_key"
                 },
                 {
-                  "line": 110,
+                  "line": 108,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2581,7 +2612,7 @@
                   "via": "handle_scene_key"
                 },
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2590,7 +2621,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 123,
+                  "line": 121,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2599,7 +2630,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2608,7 +2639,7 @@
                   "via": "handle_combat_key"
                 },
                 {
-                  "line": 142,
+                  "line": 140,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2618,7 +2649,7 @@
                 },
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 163,
+                  "line": 161,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2627,7 +2658,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 184,
+                  "line": 182,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2636,7 +2667,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 185,
+                  "line": 183,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2654,7 +2685,7 @@
               "calls": [
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 229,
+                  "line": 227,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2664,7 +2695,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 244,
+                  "line": 242,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2674,7 +2705,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 199,
+                  "line": 197,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -2684,7 +2715,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 214,
+                  "line": 212,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2693,7 +2724,7 @@
                   "via": "handle_pause_key"
                 },
                 {
-                  "line": 110,
+                  "line": 108,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2702,7 +2733,7 @@
                   "via": "handle_scene_key"
                 },
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2711,7 +2742,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 123,
+                  "line": 121,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2720,7 +2751,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2729,7 +2760,7 @@
                   "via": "handle_combat_key"
                 },
                 {
-                  "line": 142,
+                  "line": 140,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2739,7 +2770,7 @@
                 },
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 163,
+                  "line": 161,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2748,7 +2779,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 184,
+                  "line": 182,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2757,7 +2788,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 185,
+                  "line": 183,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2774,7 +2805,7 @@
             {
               "calls": [
                 {
-                  "line": 110,
+                  "line": 108,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2790,7 +2821,7 @@
             {
               "calls": [
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2798,7 +2829,7 @@
                   }
                 },
                 {
-                  "line": 123,
+                  "line": 121,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2814,7 +2845,7 @@
             {
               "calls": [
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2822,7 +2853,7 @@
                   }
                 },
                 {
-                  "line": 142,
+                  "line": 140,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2839,7 +2870,7 @@
               "calls": [
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 163,
+                  "line": 161,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2847,7 +2878,7 @@
                   }
                 },
                 {
-                  "line": 184,
+                  "line": 182,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2855,7 +2886,7 @@
                   }
                 },
                 {
-                  "line": 185,
+                  "line": 183,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2871,7 +2902,7 @@
             {
               "calls": [
                 {
-                  "line": 199,
+                  "line": 197,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -2879,7 +2910,7 @@
                   }
                 },
                 {
-                  "line": 214,
+                  "line": 212,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2895,7 +2926,7 @@
             {
               "calls": [
                 {
-                  "line": 229,
+                  "line": 227,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2903,7 +2934,7 @@
                   }
                 },
                 {
-                  "line": 244,
+                  "line": 242,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2919,7 +2950,7 @@
           ]
         },
         {
-          "hash": "88b65f62619ccee13c7fcc07b0e716a4e16347cad2257a8fefbf376bde429c27",
+          "hash": "3c1e2b3511d6f3bbc92d9cbc0fd29d906430924475d96de92bcc74c4a6c76c57",
           "importOrder": [
             "src/ui/theme.rs",
             "src/ui/text_reveal.rs",
@@ -3100,7 +3131,7 @@
             "render_action_menu",
             "render_combat"
           ],
-          "hash": "901c1040ef16db901e5ace2cf48c5edf465d21af9de6ece3d4eb50c0a51145a8",
+          "hash": "d8d1a80f23935312c256a6c9e3b66d42f9cdf4facef401201469db85b775fbc0",
           "importsFiles": [
             "src/combat/engine.rs",
             "src/combat/types.rs",
@@ -3112,7 +3143,7 @@
             {
               "calls": [
                 {
-                  "line": 167,
+                  "line": 173,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3120,7 +3151,7 @@
                   "via": "render_turn_bar"
                 },
                 {
-                  "line": 266,
+                  "line": 272,
                   "name": "gauge_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3128,7 +3159,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 303,
+                  "line": 309,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3136,7 +3167,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 305,
+                  "line": 311,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3144,7 +3175,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 381,
+                  "line": 387,
                   "name": "age_accent",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3152,7 +3183,7 @@
                   "via": "render_action_menu"
                 },
                 {
-                  "line": 382,
+                  "line": 388,
                   "name": "age_menu_title",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3161,7 +3192,7 @@
                 },
                 {
                   "branch": "!action.available",
-                  "line": 396,
+                  "line": 402,
                   "name": "locked_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3170,7 +3201,7 @@
                 },
                 {
                   "branch": "!action.available",
-                  "line": 397,
+                  "line": 403,
                   "name": "lock_reason_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3178,7 +3209,7 @@
                   "via": "render_action_menu"
                 },
                 {
-                  "line": 409,
+                  "line": 415,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3186,7 +3217,7 @@
                   "via": "render_action_menu"
                 },
                 {
-                  "line": 475,
+                  "line": 479,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3202,7 +3233,7 @@
             {
               "calls": [
                 {
-                  "line": 167,
+                  "line": 173,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3217,7 +3248,7 @@
             {
               "calls": [
                 {
-                  "line": 266,
+                  "line": 272,
                   "name": "gauge_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3225,7 +3256,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 303,
+                  "line": 309,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3233,7 +3264,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 305,
+                  "line": 311,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3249,7 +3280,7 @@
             {
               "calls": [
                 {
-                  "line": 266,
+                  "line": 272,
                   "name": "gauge_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3257,7 +3288,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 303,
+                  "line": 309,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3265,7 +3296,7 @@
                   "via": "render_combatant_card"
                 },
                 {
-                  "line": 305,
+                  "line": 311,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3281,21 +3312,21 @@
             {
               "calls": [
                 {
-                  "line": 266,
+                  "line": 272,
                   "name": "gauge_color",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 303,
+                  "line": 309,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 305,
+                  "line": 311,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3310,14 +3341,14 @@
             {
               "calls": [
                 {
-                  "line": 381,
+                  "line": 387,
                   "name": "age_accent",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 382,
+                  "line": 388,
                   "name": "age_menu_title",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3325,7 +3356,7 @@
                 },
                 {
                   "branch": "!action.available",
-                  "line": 396,
+                  "line": 402,
                   "name": "locked_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3333,14 +3364,14 @@
                 },
                 {
                   "branch": "!action.available",
-                  "line": 397,
+                  "line": 403,
                   "name": "lock_reason_style",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 409,
+                  "line": 415,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3355,7 +3386,7 @@
             {
               "calls": [
                 {
-                  "line": 431,
+                  "line": 437,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3370,7 +3401,7 @@
             {
               "calls": [
                 {
-                  "line": 475,
+                  "line": 479,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3388,7 +3419,7 @@
           "exports": [
             "render_crowd"
           ],
-          "hash": "6217a7c711a6bf475f42c4acf65ae325e92896207726c28f34ca3513d19fc372",
+          "hash": "1bd9f3116337f93eacbf59124cfba2ef6cb5d65e36e6a4d4a4cfa31f6982db37",
           "importOrder": [
             "src/combat/crowd.rs",
             "src/ui/theme.rs",
@@ -3434,7 +3465,7 @@
           "exports": [
             "render_escort"
           ],
-          "hash": "54f14e0ee77d986a0b65cbb45ae9b570ea3fe951d62fd172e199de208ea92c7d",
+          "hash": "b5fce6d8dcd333785fa9dfed4874c515a9681c0ee0b5c6c36d79d73f7eda378f",
           "importOrder": [
             "src/pressure/types.rs",
             "src/ui/theme.rs",
@@ -3521,7 +3552,7 @@
           "exports": [
             "render_reckoning"
           ],
-          "hash": "c03c5a68c203852ba7531fae70358fe2131b5b866c13c4432df50d77c5d5d061",
+          "hash": "e8abc2a549d4327bcdd8757374aff4a5dfa287fa20c8497d31c53b382a8b75ed",
           "importOrder": [
             "src/combat/reckoning.rs",
             "src/ui/theme.rs",
@@ -3577,7 +3608,7 @@
             "render_end_scene",
             "render_scene"
           ],
-          "hash": "58338f658df9d81dfd1752f6f57f84467d11387bac2af4579db13833690e9c2a",
+          "hash": "acf6b61d6d871af68fe1751ee368966fd25edc65fc68a1f1a3011cfb7bc2f386",
           "importsFiles": [
             "src/scene/runner.rs",
             "src/scene/types.rs",
@@ -3594,7 +3625,7 @@
             {
               "calls": [
                 {
-                  "line": 76,
+                  "line": 77,
                   "name": "age_accent",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3602,7 +3633,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 77,
+                  "line": 78,
                   "name": "age_label",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3610,7 +3641,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 102,
+                  "line": 103,
                   "name": "render_dialogue",
                   "target": {
                     "file": "src/ui/widgets/dialogue.rs"
@@ -3618,7 +3649,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 106,
+                  "line": 107,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
@@ -3626,7 +3657,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 111,
+                  "line": 112,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3634,7 +3665,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 60,
+                  "line": 61,
                   "name": "render_choice_menu",
                   "target": {
                     "file": "src/ui/widgets/choice_menu.rs"
@@ -3649,14 +3680,14 @@
             {
               "calls": [
                 {
-                  "line": 76,
+                  "line": 77,
                   "name": "age_accent",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 77,
+                  "line": 78,
                   "name": "age_label",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3671,21 +3702,21 @@
             {
               "calls": [
                 {
-                  "line": 102,
+                  "line": 103,
                   "name": "render_dialogue",
                   "target": {
                     "file": "src/ui/widgets/dialogue.rs"
                   }
                 },
                 {
-                  "line": 106,
+                  "line": 107,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
                   }
                 },
                 {
-                  "line": 111,
+                  "line": 112,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3700,7 +3731,7 @@
             {
               "calls": [
                 {
-                  "line": 76,
+                  "line": 77,
                   "name": "age_accent",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3708,7 +3739,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 77,
+                  "line": 78,
                   "name": "age_label",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3716,7 +3747,7 @@
                   "via": "render_top_bar"
                 },
                 {
-                  "line": 102,
+                  "line": 103,
                   "name": "render_dialogue",
                   "target": {
                     "file": "src/ui/widgets/dialogue.rs"
@@ -3724,7 +3755,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 106,
+                  "line": 107,
                   "name": "render_echoes",
                   "target": {
                     "file": "src/ui/widgets/memory_echo.rs"
@@ -3732,7 +3763,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 111,
+                  "line": 112,
                   "name": "pacing_border",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3740,7 +3771,7 @@
                   "via": "render_dialogue_area"
                 },
                 {
-                  "line": 176,
+                  "line": 178,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3761,7 +3792,7 @@
             "render_standoff",
             "render_standoff_result"
           ],
-          "hash": "900c1d57d436e54a96c1b25c4b673d2d314ca9e9363d403127641186a3f49e3e",
+          "hash": "5c5c73257fd1b90860348528161f50241d602291dbe965598b8afdeaa387e263",
           "importsFiles": [
             "src/combat/engine.rs",
             "src/combat/types.rs",
@@ -3853,7 +3884,7 @@
           "exports": [
             "render_status"
           ],
-          "hash": "17e9f4971fd36a614434b4361674551095701579bb9fc5419141987a781eba56",
+          "hash": "8da7831d727f3a282d0874e5d9de4ac5065a24bcc6974d80026db9f8b52614fe",
           "importsFiles": [
             "src/state/types.rs",
             "src/ui/theme.rs"
@@ -3863,21 +3894,21 @@
             {
               "calls": [
                 {
-                  "line": 64,
+                  "line": 63,
                   "name": "ammo_color",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 88,
+                  "line": 87,
                   "name": "echo_style",
                   "target": {
                     "file": "src/ui/theme.rs"
                   }
                 },
                 {
-                  "line": 149,
+                  "line": 148,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -3925,7 +3956,7 @@
             "render_transmission_assignment",
             "render_transmission_results"
           ],
-          "hash": "72292fef533c2d223c0e01d53aa5bad4ea62c6988b9e25b7ed6b57845962339d",
+          "hash": "b9f7b6c41cc936377b902f78e68298a544c80935730ef694030acf1752a22fd4",
           "importsFiles": [
             "src/combat/split_party.rs",
             "src/pressure/types.rs",
@@ -4081,7 +4112,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 47,
+      "testedBy": 48,
       "unresolvedSites": 0
     },
     {
@@ -4093,17 +4124,17 @@
       "externals": 0,
       "files": [
         {
-          "hash": "24b2cf37fc656e172025d8b0db47742ebc43b3d54992ed796b2257942192a86c",
+          "hash": "8697326f9f51cf6517644567743dde0d0ec7f01385279b7f301986d604be61f9",
           "importOrder": [
             "src/types.rs",
-            "src/scene/types.rs",
             "src/scene/runner.rs",
             "src/combat/types.rs",
             "src/combat/engine.rs",
             "src/combat/party_defs.rs",
             "src/state/store.rs",
             "src/content/breakwater_junction.rs",
-            "src/content/names_in_dust.rs"
+            "src/content/names_in_dust.rs",
+            "src/scene/types.rs"
           ],
           "importsFiles": [
             "src/combat/engine.rs",
@@ -4121,7 +4152,7 @@
           "testsInside": true
         },
         {
-          "hash": "6f12e26f3f425ca86f22535ef07b7d4552c639e604612edc65c5fb23427cbaa6",
+          "hash": "10a45aed6da998409a13eca2aa1922fa8b4ffbce3b599559f58d51f69357eb23",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4169,7 +4200,7 @@
           "testsInside": true
         },
         {
-          "hash": "1ad3a8d49e17ea7c78205ddf1ab403ba4f61db4a197a3ae24ba7bbaefdfc159a",
+          "hash": "7ca6b8ad9b7be18670f360883ebf7950db836a744c5c4262befe7ff44cd15e40",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4197,7 +4228,7 @@
           "testsInside": true
         },
         {
-          "hash": "3f6918cac6cc7a9326fc3c63138f0536e45e1c0e09425b1acb2aec231d2c017d",
+          "hash": "b1de3f1269a8a2c8b58af465612f9b2f3972101c65067854fef9db459653afb6",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4206,13 +4237,11 @@
             "src/combat/engine.rs",
             "src/state/store.rs",
             "src/content/cedar_wake.rs",
-            "src/content/builders.rs",
             "src/content/prologue.rs"
           ],
           "importsFiles": [
             "src/combat/engine.rs",
             "src/combat/types.rs",
-            "src/content/builders.rs",
             "src/content/cedar_wake.rs",
             "src/content/prologue.rs",
             "src/scene/runner.rs",
@@ -4252,7 +4281,7 @@
             "run_combat",
             "run_scene"
           ],
-          "hash": "cb7764f8214a41fa40e8aa5ee819cdce7add54fe5e9d1892a59ff0b2cdbddbad",
+          "hash": "506919e3cec0dde81e50eedd19eab88768bbacebd1c7967657266e98c419daf6",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4284,7 +4313,7 @@
           "testsInside": true
         },
         {
-          "hash": "6a05c75b7c39772297b00374c76ca498872bba9ab632c2726f941f4387938ba3",
+          "hash": "b9783c7869f6cff608bab75554c3d981f013f984a70c52505a4876561d03aaa4",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4354,7 +4383,7 @@
           "testsInside": true
         },
         {
-          "hash": "dfb377626b57f021d9de6cda3e221fb854b43a44fa378bc33bfb1fb526f82922",
+          "hash": "56e2ada9df669b0cf172a3d4fd45654b50a13cc8ed69b068801a6eff955ca2d8",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4418,7 +4447,7 @@
           "testsInside": true
         },
         {
-          "hash": "15f0fe379adc1234a09b1b3a2780486569ff7ed307ef16629ee4d04d58939ebb",
+          "hash": "f0ca4cf724ceb17d1b3c45eebc1ffe15bcbc8d2d3d075404eb3f17d85a4d0ed0",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4448,7 +4477,7 @@
           "testsInside": true
         },
         {
-          "hash": "135c1a81be447974deae9409a4aa7737ad4c3adb6b0f28047676a2fdcaae061f",
+          "hash": "02f04116866a124bd1e5f3ae835e5c2a1232c2702074f15adb2002c02cebf2e8",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4458,8 +4487,6 @@
             "src/dev/quickstart.rs",
             "src/state/store.rs",
             "src/state/settings.rs",
-            "src/state/types.rs",
-            "src/scene/types.rs",
             "src/ui/mod.rs"
           ],
           "importsFiles": [
@@ -4467,10 +4494,8 @@
             "src/combat/types.rs",
             "src/combat/wounds.rs",
             "src/dev/quickstart.rs",
-            "src/scene/types.rs",
             "src/state/settings.rs",
             "src/state/store.rs",
-            "src/state/types.rs",
             "src/types.rs",
             "src/ui/mod.rs",
             "tests/common/mod.rs"
@@ -4502,7 +4527,7 @@
           "testsInside": true
         },
         {
-          "hash": "a86ffd4056b644062e4e8ee74b9aa9201b68caac9eb490e6b7c0abf702bec63c",
+          "hash": "e175eaf5f5ecc404f2f1497915e3112d659e4392f8b466005194123e41f8f1e5",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4510,7 +4535,6 @@
             "src/scene/runner.rs",
             "src/scene/types.rs",
             "src/state/store.rs",
-            "src/state/types.rs",
             "src/dev/quickstart.rs",
             "src/state/progression.rs"
           ],
@@ -4521,7 +4545,6 @@
             "src/scene/types.rs",
             "src/state/progression.rs",
             "src/state/store.rs",
-            "src/state/types.rs",
             "src/types.rs",
             "tests/common/mod.rs"
           ],
@@ -4530,7 +4553,7 @@
           "testsInside": true
         },
         {
-          "hash": "c445820c49ca75dd44e08b4256b45a82b7b15b469ede8e08e1c3cec889a299a2",
+          "hash": "4bd1febb4541e3ec64474d0515e95aee55f357170e672e72c79bfd345610cfdf",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4558,7 +4581,20 @@
           "testsInside": true
         },
         {
-          "hash": "51fa1db344b2918bbe4013f3cdca7491363ca30cc80bc84e2af5ebdd04e33fb4",
+          "hash": "5f295767d49478ff499d6ebbeea88d6bf976297dbae2c7b9aee016077b3d4132",
+          "importsFiles": [
+            "src/dev/event_log.rs",
+            "src/dev/quickstart.rs",
+            "src/state/settings.rs",
+            "src/state/store.rs",
+            "src/state/types.rs"
+          ],
+          "library": "src/lib.rs",
+          "path": "tests/fuzz_regression.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "80251095dc36689ca1eab7f0fc216a23dfaa97ec7d1f91f0de8365c3e022207b",
           "importOrder": [
             "tests/common/mod.rs",
             "src/types.rs",
@@ -4608,7 +4644,7 @@
           "testsInside": true
         },
         {
-          "hash": "11b38330c41de1384de8a6a7549cecc20cd3733d1fcca39ff479a7961a388451",
+          "hash": "1b14dc30b7d55274b9dc9170ad1b5a8f9dcaadbd1c25878cc4d3b579de29d91a",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4670,15 +4706,13 @@
           "testsInside": true
         },
         {
-          "hash": "a916e875ba9b4ee09ef67c509f51dce00a785b00cbb058a49076a15df894fe50",
+          "hash": "225c770e68e0061ad87465049fbe1ddfb35d11ce43e022ffc5eab6cef3839b80",
           "importOrder": [
             "src/types.rs",
-            "src/pressure/types.rs",
-            "src/scene/types.rs"
+            "src/pressure/types.rs"
           ],
           "importsFiles": [
             "src/pressure/types.rs",
-            "src/scene/types.rs",
             "src/types.rs"
           ],
           "library": "src/lib.rs",
@@ -4724,7 +4758,7 @@
           "testsInside": true
         },
         {
-          "hash": "0b1d32550b718567eb66959259d61f61215ff3761db46b466e06708119b95348",
+          "hash": "433fb69c67d24b39233d01aaa079c4a7da73c49ebcdc02ffd7809692a09f6f2e",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4772,7 +4806,7 @@
           "testsInside": true
         },
         {
-          "hash": "0b0c7a1c2bb567dda748621bc6f344d7166db5c026ce12e9d37728cba013c77e",
+          "hash": "012b8d3316397f6b52df0b0522b3c2984de54c5fc0660e032a80c51786df8df3",
           "importOrder": [
             "src/types.rs",
             "src/scene/types.rs",
@@ -4911,7 +4945,7 @@
           "programs": [
             "cargo"
           ],
-          "step": "4"
+          "step": "Lint (Clippy)"
         },
         {
           "dir": "",
@@ -4919,7 +4953,7 @@
           "programs": [
             "cargo"
           ],
-          "step": "5"
+          "step": "Run test suite"
         }
       ],
       "elsewhere": [],
@@ -4958,7 +4992,9 @@
       "landings": [],
       "mentions": [],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -4969,7 +5005,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 35
+          "files": 36
         }
       ],
       "readers": [],
@@ -5021,14 +5057,14 @@
           "matched": true,
           "path": "src/lib.rs",
           "runKind": "checks",
-          "via": "cargo check"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "src/main.rs",
           "runKind": "checks",
-          "via": "cargo check"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
@@ -5077,241 +5113,248 @@
           "matched": true,
           "path": "tests/adult_act_end.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/black_willow.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/breakwater_junction.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/burned_mission.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/cedar_wake.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/combat_party_defs.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/combat_wounds.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/content_lookup.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/deadwater_trial.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/dev_infrastructure.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/dust_revival.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/feature_wave1.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/feature_wave2.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/feature_wave3.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/feature_wave4.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/fifteen_years_gone.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/full_playthrough.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/fuse_country.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
+        },
+        {
+          "job": "check-test",
+          "matched": true,
+          "path": "tests/fuzz_regression.rs",
+          "runKind": "executes",
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/iron_ledger.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/long_wire.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/morrow_crossing.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/names_in_dust.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/old_friends.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/pressure_encounters.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/prologue.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/reassembly.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/ropehouse_blood.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/saints_mile_again.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/saints_mile_convoy.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/scene_system.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/split_party.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/state_systems.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/ui_logic.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-test",
           "matched": true,
           "path": "tests/version.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         }
       ],
-      "runsCount": 48,
+      "runsCount": 49,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5326,10 +5369,10 @@
       "stages": [],
       "tests": [
         {
-          "files": 46,
+          "files": 47,
           "job": "check-test",
           "runner": "cargo test",
-          "step": "5"
+          "step": "Run test suite"
         }
       ],
       "triggers": [
@@ -5349,10 +5392,12 @@
             "Cargo.lock",
             "Cargo.toml",
             "atlas/**",
+            "fuzz/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
-            "src/**"
+            "src/**",
+            "tests/**"
           ]
         },
         {
@@ -5551,10 +5596,8 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "cargo",
             "echo",
-            "mv",
-            "python3"
+            "mv"
           ],
           "step": "Rename binary"
         },
@@ -5594,10 +5637,6 @@
           "programs": [
             "cat",
             "cd",
-            "echo",
-            "head",
-            "ls",
-            "sed",
             "sha256sum"
           ],
           "step": "Generate checksums"
@@ -5606,9 +5645,15 @@
           "dir": "",
           "job": "release",
           "programs": [
-            "gh"
+            "awk",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "rm"
           ],
-          "step": "Upload to latest release (workflow_dispatch)"
+          "step": "Stage draft GitHub Release with Sigstore bundle and publish atomically"
         },
         {
           "dir": "",
@@ -5624,9 +5669,7 @@
       "gated": [
         {
           "jobs": [
-            "publish-crate",
-            "release",
-            "validate"
+            "publish-crate"
           ],
           "pushes": false,
           "sends": [
@@ -5634,7 +5677,8 @@
           ],
           "stages": [],
           "when": {
-            "event": "release"
+            "event": "push",
+            "tags": true
           }
         }
       ],
@@ -5742,6 +5786,10 @@
       ],
       "mentions": [
         {
+          "job": "release",
+          "path": "CHANGELOG.md"
+        },
+        {
           "job": "validate",
           "path": "CHANGELOG.md"
         },
@@ -5752,7 +5800,10 @@
       ],
       "name": "Release Binaries",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -5820,8 +5871,7 @@
       ],
       "runsCount": 3,
       "secrets": [
-        "CARGO_REGISTRY_TOKEN",
-        "GITHUB_TOKEN"
+        "CARGO_REGISTRY_TOKEN"
       ],
       "sends": {
         "assets": [
@@ -5837,14 +5887,14 @@
         "opensPullRequests": false,
         "publishes": false,
         "publishesTo": [],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -5852,13 +5902,82 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/upload-artifact",
-        "dtolnay/rust-toolchain",
-        "softprops/action-gh-release"
+        "dtolnay/rust-toolchain"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "19 21 * * 6",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -5875,7 +5994,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 58
+          "files": 57
         }
       ],
       "readers": [],
@@ -5901,9 +6020,66 @@
       "triggers": [],
       "uses": [],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_target_1",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "src",
+          "depth": 1,
+          "enters": {
+            "file": "src/dev/event_log.rs",
+            "from": "fuzz/fuzz_targets/fuzz_target_1.rs"
+          },
+          "files": 7
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_target_1.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
     {
       "from": "tests",
       "fromTests": true,
@@ -5913,8 +6089,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "075f546ea31f7e3ff6a6392b4226c82626b4aae3",
-    "tracked": 168
+    "commit": "caf565c79afb1c29f86f27ffb01cfcfcd16a46fd",
+    "tracked": 173
   },
   "landings": [
     {
@@ -5935,6 +6111,17 @@
         }
       ],
       "target": "Cargo.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_target_1.rs",
       "writers": []
     },
     {
@@ -6124,6 +6311,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 47,
+  "testFiles": 48,
   "unassigned": []
 }

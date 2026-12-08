@@ -135,7 +135,7 @@ fn lucien_is_necessary_before_forgivable() {
     run_scene(&mut store_b, "il_read_city", 0);         // read the city
     run_scene(&mut store_b, "il_archive_problem", 0);   // choice 0 = use Eli's con
 
-    assert!(store_b.state().flags.get("used_lucien_in_archive").is_none());
+    assert!(!store_b.state().flags.contains_key("used_lucien_in_archive"));
 
     // Lucien-path sees himself as an expense entry
     run_scene(&mut store_a, "il_archive_entry", 0);     // enter archive
@@ -194,7 +194,7 @@ fn no_clean_institutional_win() {
     assert_eq!(store.state().flags.get("ch7_complete"), Some(&FlagValue::Bool(true)));
 
     // Voss is NOT captured, named, or resolved
-    assert!(store.state().flags.get("voss_captured").is_none(),
+    assert!(!store.state().flags.contains_key("voss_captured"),
         "Voss must NOT be captured in Ch7 — that's Ch15");
 }
 

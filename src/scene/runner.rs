@@ -234,7 +234,7 @@ impl SceneRunner {
                 return match condition {
                     Condition::Flag { id, .. } =>
                         format!("[Requires: {}]", Self::humanize_id(&id.0)),
-                    Condition::Reputation { axis, op, threshold } => {
+                    Condition::Reputation { axis, op, threshold: _ } => {
                         let axis_name = match axis {
                             ReputationAxis::TownLaw => "law standing",
                             ReputationAxis::Railroad => "railroad trust",
@@ -304,7 +304,7 @@ pub struct PreparedScene {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::types::*;
+    
     #[allow(unused_imports)]
     use crate::state::types::*;
     use tempfile::TempDir;

@@ -5,7 +5,7 @@
 //! Leaner than the other pressure screens, but legible.
 
 use ratatui::prelude::*;
-use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph, Table, Row, Cell};
+use ratatui::widgets::{Block, Borders, Paragraph};
 
 use crate::combat::split_party::*;
 use crate::pressure::types::*;
@@ -33,6 +33,12 @@ pub enum TransmissionPhase {
 pub struct TransmissionLogEntry {
     pub text: String,
     pub style: Style,
+}
+
+impl Default for TransmissionUi {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl TransmissionUi {
@@ -99,7 +105,7 @@ pub fn render_transmission_results(
     frame: &mut Frame,
     area: Rect,
     operation: &SplitOperation,
-    ui: &TransmissionUi,
+    _ui: &TransmissionUi,
 ) {
     let chunks = Layout::default()
         .direction(Direction::Vertical)

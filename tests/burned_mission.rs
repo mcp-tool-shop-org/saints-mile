@@ -148,10 +148,10 @@ fn revelation_is_older_not_bigger() {
         Some(&FlagValue::Bool(true)));
 
     // It does NOT name Voss directly (that's Ch10+)
-    assert!(store.state().flags.get("voss_named").is_none());
+    assert!(!store.state().flags.contains_key("voss_named"));
 
     // It does NOT resolve the conspiracy (that's Ch10+)
-    assert!(store.state().flags.get("conspiracy_resolved").is_none());
+    assert!(!store.state().flags.contains_key("conspiracy_resolved"));
 }
 
 // ─── Lucien Reads Himself ──────────────────────────────────────────
@@ -252,7 +252,7 @@ fn chapter_8_full_path() {
     let close_scene = burned_mission::get_scene("bm_chapter_close").unwrap();
     assert!(close_scene.memory_refs.iter().any(|r|
         r.object.0 == "bell_phenomenon" &&
-        r.target_chapter.as_ref().map_or(false, |c| c.0 == "ch15")
+        r.target_chapter.as_ref().is_some_and(|c| c.0 == "ch15")
     ), "bell phenomenon should echo to the final chapter");
 
     // Save round-trip

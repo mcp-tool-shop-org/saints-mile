@@ -772,7 +772,7 @@ pub fn bitter_cut_encounter() -> Encounter {
 }
 
 /// Young Galen's party data for Chapter 1.
-pub fn youth_galen() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn youth_galen() -> Vec<crate::combat::party_defs::CombatPartyTuple> {
     vec![(
         "galen".to_string(), "Galen Rook".to_string(),
         30, 20, 8,   // hp, nerve, ammo — lower than adult

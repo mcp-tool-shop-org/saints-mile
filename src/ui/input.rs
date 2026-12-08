@@ -45,18 +45,16 @@ fn handle_key(app: &mut App, key: KeyEvent) -> InputResult {
     }
 
     // Universal: Ctrl+S saves (when in scene)
-    if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('s') {
-        if matches!(app.screen, AppScreen::Scene { .. }) {
+    if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('s')
+        && matches!(app.screen, AppScreen::Scene { .. }) {
             return InputResult::QuickSave;
         }
-    }
 
     // Universal: Ctrl+P opens pause from Scene or Combat
-    if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('p') {
-        if matches!(app.screen, AppScreen::Scene { .. } | AppScreen::Combat) {
+    if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('p')
+        && matches!(app.screen, AppScreen::Scene { .. } | AppScreen::Combat) {
             return InputResult::OpenPause;
         }
-    }
 
     match &app.screen {
         AppScreen::Title => handle_title_key(app, key),
@@ -116,7 +114,7 @@ fn handle_scene_key(app: &mut App, key: KeyEvent) -> InputResult {
     }
 }
 
-fn handle_standoff_key(app: &mut App, key: KeyEvent) -> InputResult {
+fn handle_standoff_key(_app: &mut App, key: KeyEvent) -> InputResult {
     match key.code {
         KeyCode::Up | KeyCode::Char('k') => InputResult::StandoffCyclePosture(-1),
         KeyCode::Down | KeyCode::Char('j') => InputResult::StandoffCyclePosture(1),

@@ -128,7 +128,7 @@ impl EndingRunState {
     /// Build from game state flags.
     pub fn from_flags(flags: &std::collections::HashMap<String, FlagValue>) -> Self {
         let get_bool = |key: &str| -> bool {
-            flags.get(key).map_or(false, |v| matches!(v, FlagValue::Bool(true)))
+            flags.get(key).is_some_and(|v| matches!(v, FlagValue::Bool(true)))
         };
         let get_text = |key: &str| -> String {
             flags.get(key).and_then(|v| match v {

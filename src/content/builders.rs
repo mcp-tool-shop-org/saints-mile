@@ -210,6 +210,7 @@ pub fn scene(
 }
 
 /// Build a scene with memory refs.
+#[allow(clippy::too_many_arguments)]
 pub fn scene_with_memory(
     id: &str,
     location: &str,
@@ -255,6 +256,7 @@ pub fn enemy(
 }
 
 /// Build an enemy with full stats.
+#[allow(clippy::too_many_arguments)]
 pub fn enemy_full(
     id: &str,
     name: &str,

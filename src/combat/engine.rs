@@ -223,10 +223,8 @@ impl EncounterState {
     pub fn apply_terrain_effects(&mut self, hp_damage: i32, nerve_penalty: i32) {
         // Collect all living combatant IDs
         let mut ids: Vec<String> = Vec::new();
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if !m.down { ids.push(m.id.clone()); }
-            }
+        for m in self.party.iter().flatten() {
+            if !m.down { ids.push(m.id.clone()); }
         }
         for e in &self.enemies {
             if !e.down { ids.push(e.id.clone()); }
@@ -433,7 +431,7 @@ impl EncounterState {
     /// The `age_phase` determines which skill variant is looked up.
     pub fn new(
         encounter: &Encounter,
-        party_members: Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)>,
+        party_members: Vec<crate::combat::party_defs::CombatPartyTuple>,
     ) -> Self {
         Self::with_registries(encounter, party_members, SkillRegistry::new(), DuoTechRegistry::new(), AgePhase::Adult)
     }
@@ -441,7 +439,7 @@ impl EncounterState {
     /// Create with explicit registries and age phase for full skill/duo-tech resolution.
     pub fn with_registries(
         encounter: &Encounter,
-        party_members: Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)>,
+        party_members: Vec<crate::combat::party_defs::CombatPartyTuple>,
         skill_registry: SkillRegistry,
         duo_tech_registry: DuoTechRegistry,
         age_phase: AgePhase,
@@ -691,31 +689,29 @@ impl EncounterState {
         let standoff_mods = self.standoff_result.as_ref();
 
         // Add party members
-        for slot in &self.party {
-            if let Some(member) = slot {
-                if member.down || member.panicked { continue; }
-                let init_mod = standoff_mods
-                    .and_then(|sr| sr.initiative_mods.iter()
-                        .find(|(id, _)| id == &member.id)
-                        .map(|(_, m)| *m))
-                    .unwrap_or(0);
+        for member in self.party.iter().flatten() {
+            if member.down || member.panicked { continue; }
+            let init_mod = standoff_mods
+                .and_then(|sr| sr.initiative_mods.iter()
+                    .find(|(id, _)| id == &member.id)
+                    .map(|(_, m)| *m))
+                .unwrap_or(0);
 
-                // FT-006: Apply best speed_priority bonus from age-variant skills.
-                // Each character's effective speed is their base + the highest
-                // speed_priority among their available skills for the current age phase.
-                let speed_bonus: i32 = member.skills.iter()
-                    .filter_map(|sid| self.skill_registry.get_variant(sid, self.age_phase))
-                    .map(|v| v.speed_priority)
-                    .max()
-                    .unwrap_or(0);
+            // FT-006: Apply best speed_priority bonus from age-variant skills.
+            // Each character's effective speed is their base + the highest
+            // speed_priority among their available skills for the current age phase.
+            let speed_bonus: i32 = member.skills.iter()
+                .filter_map(|sid| self.skill_registry.get_variant(sid, self.age_phase))
+                .map(|v| v.speed_priority)
+                .max()
+                .unwrap_or(0);
 
-                self.turn_queue.push(TurnEntry {
-                    combatant_id: member.id.clone(),
-                    side: CombatSide::Party,
-                    speed: member.speed + speed_bonus,
-                    initiative_mod: init_mod,
-                });
-            }
+            self.turn_queue.push(TurnEntry {
+                combatant_id: member.id.clone(),
+                side: CombatSide::Party,
+                speed: member.speed + speed_bonus,
+                initiative_mod: init_mod,
+            });
         }
 
         // Add enemies
@@ -741,7 +737,7 @@ impl EncounterState {
         }
 
         // Sort by effective speed, descending (fastest acts first)
-        self.turn_queue.sort_by(|a, b| b.effective_speed().cmp(&a.effective_speed()));
+        self.turn_queue.sort_by_key(|b| std::cmp::Reverse(b.effective_speed()));
 
         debug!(
             round = self.round,
@@ -1161,7 +1157,7 @@ impl EncounterState {
             }
 
             // Resolve secondary objectives based on HOW enemies were neutralized
-            let any_killed = self.enemies.iter().any(|e| e.down); // hp = 0
+            let _any_killed = self.enemies.iter().any(|e| e.down); // hp = 0
             let all_broke = self.enemies.iter().all(|e| e.panicked && !e.down); // all nerve-broken, none killed
 
             for obj in &mut self.objectives {
@@ -1236,6 +1232,7 @@ impl EncounterState {
     /// - If the encounter was a Victory, Active secondaries succeed (General behavior)
     ///   or are evaluated by their behavior type.
     /// - If the encounter was a Defeat or Fled, Active objectives fail.
+    ///
     /// Must be called after `check_resolution` has set `self.outcome`.
     pub fn resolve_remaining_objectives(&mut self) {
         let outcome_result = match &self.outcome {
@@ -1302,11 +1299,9 @@ impl EncounterState {
 
     fn get_actor_stats(&self, id: &str) -> Option<(i32, i32, i32)> {
         // Check party
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == id {
-                    return Some((m.damage, m.accuracy, m.ammo));
-                }
+        for m in self.party.iter().flatten() {
+            if m.id == id {
+                return Some((m.damage, m.accuracy, m.ammo));
             }
         }
         // Check enemies
@@ -1325,12 +1320,10 @@ impl EncounterState {
     }
 
     fn modify_ammo(&mut self, id: &str, delta: i32) {
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                if m.id == id {
-                    m.ammo = (m.ammo + delta).max(0);
-                    return;
-                }
+        for m in self.party.iter_mut().flatten() {
+            if m.id == id {
+                m.ammo = (m.ammo + delta).max(0);
+                return;
             }
         }
     }
@@ -1364,15 +1357,13 @@ impl EncounterState {
             }
         }
         // Apply to party
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                if m.id == target_id {
-                    m.hp = (m.hp - actual_damage).max(0);
-                    if m.hp == 0 {
-                        m.down = true;
-                    }
-                    return m.down;
+        for m in self.party.iter_mut().flatten() {
+            if m.id == target_id {
+                m.hp = (m.hp - actual_damage).max(0);
+                if m.hp == 0 {
+                    m.down = true;
                 }
+                return m.down;
             }
         }
         false
@@ -1394,17 +1385,15 @@ impl EncounterState {
                 return (broke, panicked);
             }
         }
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                if m.id == target_id {
-                    m.nerve = (m.nerve - amount).max(0);
-                    let panicked = m.nerve == 0;
-                    if panicked && !m.panicked {
-                        m.panicked = true;
-                    }
-                    // Party members don't have a nerve_threshold, so broke is always false
-                    return (false, panicked);
+        for m in self.party.iter_mut().flatten() {
+            if m.id == target_id {
+                m.nerve = (m.nerve - amount).max(0);
+                let panicked = m.nerve == 0;
+                if panicked && !m.panicked {
+                    m.panicked = true;
                 }
+                // Party members don't have a nerve_threshold, so broke is always false
+                return (false, panicked);
             }
         }
         (false, false)
@@ -1412,10 +1401,8 @@ impl EncounterState {
 
     /// Get an actor's current nerve value.
     fn get_actor_nerve(&self, id: &str) -> Option<i32> {
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == id { return Some(m.nerve); }
-            }
+        for m in self.party.iter().flatten() {
+            if m.id == id { return Some(m.nerve); }
         }
         for e in &self.enemies {
             if e.id == id { return Some(e.nerve); }
@@ -1427,10 +1414,8 @@ impl EncounterState {
     }
 
     fn get_position(&self, id: &str) -> Option<PositionState> {
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == id { return Some(m.position); }
-            }
+        for m in self.party.iter().flatten() {
+            if m.id == id { return Some(m.position); }
         }
         for e in &self.enemies {
             if e.id == id { return Some(e.position); }
@@ -1439,10 +1424,8 @@ impl EncounterState {
     }
 
     fn set_position(&mut self, id: &str, pos: PositionState) {
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                if m.id == id { m.position = pos; return; }
-            }
+        for m in self.party.iter_mut().flatten() {
+            if m.id == id { m.position = pos; return; }
         }
         for e in &mut self.enemies {
             if e.id == id { e.position = pos; return; }
@@ -1711,10 +1694,8 @@ impl EncounterState {
 
     /// Get an actor's current and max ammo.
     fn get_actor_ammo(&self, id: &str) -> Option<(i32, i32)> {
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == id { return Some((m.ammo, m.max_ammo)); }
-            }
+        for m in self.party.iter().flatten() {
+            if m.id == id { return Some((m.ammo, m.max_ammo)); }
         }
         for e in &self.enemies {
             if e.id == id { return Some((e.ammo, e.max_ammo)); }
@@ -1736,17 +1717,15 @@ impl EncounterState {
     /// Apply a status effect to a combatant.
     pub fn apply_status_effect(&mut self, combatant_id: &str, effect: StatusEffect, duration: u8) {
         // Helper closure pattern — find combatant and add effect
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                if m.id == combatant_id {
-                    // Replace existing effect of same type or add new
-                    if let Some(existing) = m.active_effects.iter_mut().find(|(e, _)| *e == effect) {
-                        existing.1 = duration; // refresh duration
-                    } else {
-                        m.active_effects.push((effect, duration));
-                    }
-                    return;
+        for m in self.party.iter_mut().flatten() {
+            if m.id == combatant_id {
+                // Replace existing effect of same type or add new
+                if let Some(existing) = m.active_effects.iter_mut().find(|(e, _)| *e == effect) {
+                    existing.1 = duration; // refresh duration
+                } else {
+                    m.active_effects.push((effect, duration));
                 }
+                return;
             }
         }
         for e in &mut self.enemies {
@@ -1773,11 +1752,9 @@ impl EncounterState {
 
     /// Check if a combatant has a specific status effect active.
     pub fn has_status_effect(&self, combatant_id: &str, effect: StatusEffect) -> bool {
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == combatant_id {
-                    return m.active_effects.iter().any(|(e, d)| *e == effect && *d > 0);
-                }
+        for m in self.party.iter().flatten() {
+            if m.id == combatant_id {
+                return m.active_effects.iter().any(|(e, d)| *e == effect && *d > 0);
             }
         }
         for e in &self.enemies {
@@ -1832,13 +1809,11 @@ impl EncounterState {
 
     /// Tick status effect durations down by 1 and remove expired ones.
     pub fn tick_status_effects(&mut self) {
-        for slot in &mut self.party {
-            if let Some(m) = slot {
-                for effect in &mut m.active_effects {
-                    effect.1 = effect.1.saturating_sub(1);
-                }
-                m.active_effects.retain(|(_, d)| *d > 0);
+        for m in self.party.iter_mut().flatten() {
+            for effect in &mut m.active_effects {
+                effect.1 = effect.1.saturating_sub(1);
             }
+            m.active_effects.retain(|(_, d)| *d > 0);
         }
         for e in &mut self.enemies {
             for effect in &mut e.active_effects {
@@ -1856,10 +1831,8 @@ impl EncounterState {
 
     /// Find a combatant by ID (immutable reference to their LiveCombatant).
     fn find_combatant(&self, id: &str) -> Option<&LiveCombatant> {
-        for slot in &self.party {
-            if let Some(m) = slot {
-                if m.id == id { return Some(m); }
-            }
+        for m in self.party.iter().flatten() {
+            if m.id == id { return Some(m); }
         }
         for e in &self.enemies {
             if e.id == id { return Some(e); }
@@ -1999,7 +1972,7 @@ mod tests {
         }
     }
 
-    fn prologue_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+    fn prologue_party() -> Vec<crate::combat::party_defs::CombatPartyTuple> {
         vec![
             (
                 "galen".to_string(), "Galen Rook".to_string(),
@@ -2554,10 +2527,8 @@ mod tests {
         state.resolve_standoff(StandoffPosture::SteadyHand, None);
 
         // Down all party members
-        for slot in &mut state.party {
-            if let Some(m) = slot {
-                m.down = true;
-            }
+        for m in state.party.iter_mut().flatten() {
+            m.down = true;
         }
 
         state.evaluate_objectives();
@@ -2805,7 +2776,7 @@ mod tests {
             .position(|t| t.combatant_id == "galen").unwrap();
         state.current_turn = galen_turn;
 
-        let hp_before = state.enemies[0].hp;
+        let _hp_before = state.enemies[0].hp;
         let result = state.execute_action(&CombatAction::UseSkill {
             skill: SkillId::new("quick_draw"),
             target: TargetSelection::Single("raider_0".to_string()),
@@ -3336,7 +3307,7 @@ mod tests {
         // Set Eli's nerve very low so cascade from Galen will panic him
         state.party[1].as_mut().unwrap().nerve = 5;
 
-        let events = state.fear_cascade("galen");
+        let _events = state.fear_cascade("galen");
 
         // Eli took 7 nerve damage from 5 → 0, should be panicked
         let eli = state.party[1].as_ref().unwrap();

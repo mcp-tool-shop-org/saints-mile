@@ -5,7 +5,7 @@
 //! you can only decide what to sacrifice next.
 
 use ratatui::prelude::*;
-use ratatui::widgets::{Block, Borders, Gauge, List, ListItem, Paragraph};
+use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
 
 use crate::pressure::types::*;
 use crate::ui::theme;
@@ -22,6 +22,12 @@ pub struct EscortUi {
 pub struct EscortLogEntry {
     pub text: String,
     pub style: Style,
+}
+
+impl Default for EscortUi {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl EscortUi {

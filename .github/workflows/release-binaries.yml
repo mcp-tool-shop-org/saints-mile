@@ -1,36 +1,53 @@
 name: Release Binaries
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing v* tag to package into a signed draft release (e.g. v1.0.2).'
+        required: true
+        type: string
 
 env:
   TOOL_NAME: saints-mile
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Extract expected version from tag
-        if: github.event_name == 'release'
         shell: bash
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          VERSION="${TAG#v}"
+          set -euo pipefail
+          if [ -z "${RELEASE_TAG}" ] || [[ "${RELEASE_TAG}" != v* ]]; then
+            echo "::error::Release tag must start with 'v' (e.g. v1.0.2); got '${RELEASE_TAG}'"
+            exit 1
+          fi
+          VERSION="${RELEASE_TAG#v}"
           echo "EXPECTED_VERSION=${VERSION}" >> "$GITHUB_ENV"
           echo "Expected version from tag: ${VERSION}"
 
       - name: Validate Cargo.toml version matches tag
-        if: github.event_name == 'release'
         shell: bash
         run: |
+          set -euo pipefail
           CARGO_VERSION=$(grep '^version' Cargo.toml | head -1 | sed 's/.*"\(.*\)"/\1/')
           echo "Cargo.toml version: ${CARGO_VERSION}"
           echo "Tag version: ${EXPECTED_VERSION}"
@@ -41,9 +58,9 @@ jobs:
           echo "Version alignment confirmed: ${CARGO_VERSION}"
 
       - name: Validate CHANGELOG.md has entry for this version
-        if: github.event_name == 'release'
         shell: bash
         run: |
+          set -euo pipefail
           if ! grep -q "\[${EXPECTED_VERSION}\]" CHANGELOG.md; then
             echo "::error::CHANGELOG.md has no entry for version ${EXPECTED_VERSION}"
             exit 1
@@ -52,7 +69,10 @@ jobs:
 
   build:
     needs: [validate]
+    permissions:
+      contents: read
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -67,9 +87,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
 
       - name: Build release binary
         run: cargo build --release
@@ -77,35 +101,38 @@ jobs:
       - name: Rename binary
         shell: bash
         run: |
-          set -e
-          VERSION=${GITHUB_REF_NAME#v}
-          if [ -z "$VERSION" ] || [ "$VERSION" = "$GITHUB_REF_NAME" ]; then
-            echo "Tag-based version not available, falling back to cargo metadata..."
-            VERSION=$(cargo metadata --no-deps --format-version 1 | python3 -c "import sys,json; print(json.load(sys.stdin)['packages'][0]['version'])")
-          fi
+          set -euo pipefail
+          VERSION="${RELEASE_TAG#v}"
           if [ -z "$VERSION" ]; then
             echo "ERROR: Failed to extract version"
             exit 1
           fi
           echo "Extracted version: ${VERSION}"
-          OUTNAME="${{ env.TOOL_NAME }}-${VERSION}-${{ matrix.target }}${{ matrix.ext }}"
-          mv "target/release/${{ env.TOOL_NAME }}${{ matrix.ext }}" "target/release/${OUTNAME}"
+          OUTNAME="${TOOL_NAME}-${VERSION}-${{ matrix.target }}${{ matrix.ext }}"
+          mv "target/release/${TOOL_NAME}${{ matrix.ext }}" "target/release/${OUTNAME}"
           echo "ASSET_NAME=${OUTNAME}" >> "$GITHUB_ENV"
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binary-${{ matrix.target }}
           path: target/release/${{ env.ASSET_NAME }}
+          if-no-files-found: error
 
   msix:
     needs: [validate]
     runs-on: windows-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
 
       - name: Build release binary
         run: cargo build --release
@@ -132,18 +159,25 @@ jobs:
 
           & $MakeAppx pack /d $LayoutDir /p "msix\SaintsMile.msix" /o
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: msix
           path: msix/SaintsMile.msix
+          if-no-files-found: error
 
   release:
     needs: [build, msix]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      attestations: write
+      id-token: write
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           path: artifacts
           merge-multiple: true
@@ -151,46 +185,88 @@ jobs:
       - name: Generate checksums
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
+          VERSION="${RELEASE_TAG#v}"
           cd artifacts
-          VERSION=$(ls | head -1 | sed "s/${TOOL_NAME}-//;s/-.*//" )
-          if [ -z "$VERSION" ]; then
-            echo "ERROR: Failed to extract version from artifact names"
-            exit 1
-          fi
-          echo "Extracted version for checksums: ${VERSION}"
           sha256sum * > "checksums-${VERSION}.txt"
           cat "checksums-${VERSION}.txt"
-        env:
-          TOOL_NAME: saints-mile
 
-      - name: Upload to release
-        if: github.event_name == 'release'
-        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
+      - name: Attest staged release artifacts (SLSA build provenance)
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          files: artifacts/*
+          subject-path: artifacts/*
 
-      - name: Upload to latest release (workflow_dispatch)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Stage draft GitHub Release with Sigstore bundle and publish atomically
         shell: bash
-        run: |
-          TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
-          for f in artifacts/*; do
-            gh release upload "$TAG" "$f" --clobber
-          done
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          TAG="${RELEASE_TAG}"
+          VERSION="${TAG#v}"
+          if [ -z "${BUNDLE_PATH}" ] || [ ! -f "${BUNDLE_PATH}" ]; then
+            echo "::error::actions/attest-build-provenance did not emit bundle-path ('${BUNDLE_PATH}')"
+            exit 1
+          fi
+          cp "${BUNDLE_PATH}" "artifacts/${TOOL_NAME}-${VERSION}.sigstore.json"
+          ls -la artifacts
+
+          IS_DRAFT=$(gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" --json isDraft --jq '.isDraft' 2>/dev/null || echo "none")
+          if [ "${IS_DRAFT}" = "false" ]; then
+            echo "::error::GitHub Release ${TAG} is already published; refusing to mutate an immutable release."
+            exit 1
+          elif [ "${IS_DRAFT}" = "true" ]; then
+            echo "Updating existing draft release ${TAG}..."
+            gh release upload "$TAG" artifacts/* --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            NOTES_FILE="$(mktemp)"
+            awk -v hdr="## [${VERSION}]" '
+              index($0, hdr) == 1 {capture=1; next}
+              capture && /^## / {exit}
+              capture {print}
+            ' CHANGELOG.md > "${NOTES_FILE}"
+
+            if [ ! -s "${NOTES_FILE}" ]; then
+              echo "Saint's Mile ${TAG}" > "${NOTES_FILE}"
+              echo "" >> "${NOTES_FILE}"
+              echo "See CHANGELOG.md for details." >> "${NOTES_FILE}"
+            fi
+
+            PRERELEASE_FLAG=""
+            if [[ "${TAG}" == *-* ]]; then
+              PRERELEASE_FLAG="--prerelease"
+            fi
+
+            gh release create "$TAG" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --draft \
+              --verify-tag \
+              --title "Saint's Mile ${TAG}" \
+              --notes-file "${NOTES_FILE}" \
+              ${PRERELEASE_FLAG:+"$PRERELEASE_FLAG"} \
+              artifacts/*
+            rm -f "${NOTES_FILE}"
+          fi
+
+          gh release edit "$TAG" --repo "${GITHUB_REPOSITORY}" --draft=false
 
   publish-crate:
-    needs: [validate]
-    if: github.event_name == 'release'
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
 
       - name: Publish to crates.io
         run: cargo publish --allow-dirty
