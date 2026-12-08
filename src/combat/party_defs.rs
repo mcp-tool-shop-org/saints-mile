@@ -144,9 +144,25 @@ pub fn ada() -> PartyTemplate {
     }
 }
 
+/// Initialization tuple for a single combat party slot:
+/// `(id, name, hp, nerve, ammo, speed, accuracy, damage, skills, duo_techs, wounds)`.
+pub type CombatPartyTuple = (
+    String,
+    String,
+    i32,
+    i32,
+    i32,
+    i32,
+    i32,
+    i32,
+    Vec<SkillId>,
+    Vec<DuoTechId>,
+    Vec<Wound>,
+);
+
 impl PartyTemplate {
     /// Convert to the tuple format the combat engine expects.
-    pub fn to_combat_tuple(&self) -> (String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>) {
+    pub fn to_combat_tuple(&self) -> CombatPartyTuple {
         (
             self.id.to_string(),
             self.name.to_string(),
@@ -160,7 +176,7 @@ impl PartyTemplate {
 }
 
 /// Build the Ch3 adult party (Galen + Eli + Ada after join).
-pub fn ch3_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn ch3_party() -> Vec<CombatPartyTuple> {
     vec![
         galen(AgePhase::Adult).to_combat_tuple(),
         eli_adult().to_combat_tuple(),
@@ -169,7 +185,7 @@ pub fn ch3_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<Ski
 }
 
 /// Build the Ch3 party before Ada joins (Galen + Eli only).
-pub fn ch3_party_pre_ada() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn ch3_party_pre_ada() -> Vec<CombatPartyTuple> {
     vec![
         galen(AgePhase::Adult).to_combat_tuple(),
         eli_adult().to_combat_tuple(),
@@ -223,7 +239,7 @@ pub fn miriam() -> PartyTemplate {
 
 /// Build the Ch5 roster: Galen + Eli + Ada + Rosa + Miriam.
 /// 5 members, 4 active slots. First swap decision.
-pub fn ch5_roster() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn ch5_roster() -> Vec<CombatPartyTuple> {
     vec![
         galen(AgePhase::Adult).to_combat_tuple(),
         eli_adult().to_combat_tuple(),
@@ -258,7 +274,7 @@ pub fn lucien() -> PartyTemplate {
 
 /// Build the Ch4 full party: Galen + Eli + Ada + Rosa.
 /// This is the 90s JRPG party in full.
-pub fn ch4_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn ch4_party() -> Vec<CombatPartyTuple> {
     vec![
         galen(AgePhase::Adult).to_combat_tuple(),
         eli_adult().to_combat_tuple(),

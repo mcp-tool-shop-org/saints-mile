@@ -5,7 +5,6 @@
 //! against institutional records.
 
 use serde::{Deserialize, Serialize};
-use crate::types::*;
 
 /// A piece of verifiable evidence in the archive.
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -8,20 +8,19 @@ use crate::ui::theme;
 
 /// Render the status screen showing party, skills, memory objects, and reputation.
 pub fn render_status(frame: &mut Frame, area: Rect, state: &GameState) {
-    let mut lines: Vec<Line> = Vec::new();
-
-    lines.push(Line::from(""));
-    lines.push(Line::from(Span::styled(
-        "  STATUS",
-        Style::default().fg(Color::Rgb(200, 180, 140)).add_modifier(Modifier::BOLD),
-    )));
-    lines.push(Line::from(""));
-
-    // --- Party members ---
-    lines.push(Line::from(Span::styled(
-        "  PARTY",
-        Style::default().fg(Color::White).add_modifier(Modifier::BOLD),
-    )));
+    let mut lines: Vec<Line> = vec![
+        Line::from(""),
+        Line::from(Span::styled(
+            "  STATUS",
+            Style::default().fg(Color::Rgb(200, 180, 140)).add_modifier(Modifier::BOLD),
+        )),
+        Line::from(""),
+        // --- Party members ---
+        Line::from(Span::styled(
+            "  PARTY",
+            Style::default().fg(Color::White).add_modifier(Modifier::BOLD),
+        )),
+    ];
     for member in &state.party.members {
         let skills_text = if member.unlocked_skills.is_empty() {
             "no skills".to_string()

@@ -6,7 +6,7 @@
 use ratatui::prelude::*;
 use ratatui::widgets::{Block, Borders, Gauge, List, ListItem, Paragraph};
 
-use crate::combat::engine::{EncounterState, EncounterPhase, LiveCombatant};
+use crate::combat::engine::{EncounterState, LiveCombatant};
 use crate::combat::types::StandoffPosture;
 use crate::ui::theme;
 

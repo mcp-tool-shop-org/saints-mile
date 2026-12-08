@@ -59,12 +59,12 @@ fn test_encounter() -> Encounter {
 }
 
 /// Build a minimal party of one member (Galen).
-fn solo_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+fn solo_party() -> Vec<party_defs::CombatPartyTuple> {
     vec![party_defs::galen(AgePhase::Adult).to_combat_tuple()]
 }
 
 /// Build a two-member party (Galen + Eli) for duo-tech tests.
-fn duo_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+fn duo_party() -> Vec<party_defs::CombatPartyTuple> {
     vec![
         party_defs::galen(AgePhase::Adult).to_combat_tuple(),
         party_defs::eli_adult().to_combat_tuple(),
@@ -276,12 +276,10 @@ fn duo_tech_dead_member_blocks_execution() {
     state.phase = EncounterPhase::Combat;
 
     // Kill Eli — set hp to 0 and mark as down
-    for slot in &mut state.party {
-        if let Some(m) = slot {
-            if m.id == "eli" {
-                m.hp = 0;
-                m.down = true;
-            }
+    for m in state.party.iter_mut().flatten() {
+        if m.id == "eli" {
+            m.hp = 0;
+            m.down = true;
         }
     }
 
@@ -719,7 +717,7 @@ fn early_chapters_accessible_from_game_start() {
 
     // The state store starts clean — no flags set means no prerequisites met
     assert!(
-        store.state().flags.get("prologue_complete").is_none(),
+        !store.state().flags.contains_key("prologue_complete"),
         "fresh game should not have prologue_complete flag",
     );
 }

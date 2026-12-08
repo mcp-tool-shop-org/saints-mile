@@ -81,6 +81,12 @@ pub enum EnvironmentAction {
     CollapseStructure { structure_id: String },
 }
 
+impl Default for EnvironmentState {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl EnvironmentState {
     pub fn new() -> Self {
         Self {
@@ -198,7 +204,7 @@ impl EnvironmentState {
                         if charge.turns_remaining > 1 {
                             charge.turns_remaining -= 1;
                         }
-                        EnvironmentActionResult::Failed(format!("Missed the fuse — charge accelerated"))
+                        EnvironmentActionResult::Failed("Missed the fuse — charge accelerated".to_string())
                     }
                 } else {
                     EnvironmentActionResult::Failed("charge not found".to_string())

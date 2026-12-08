@@ -2,7 +2,6 @@
 
 use saints_mile::types::*;
 use saints_mile::pressure::types::*;
-use saints_mile::scene::types::{Condition, StateEffect};
 
 #[test]
 fn escort_pressure_has_cargo() {

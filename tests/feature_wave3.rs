@@ -104,7 +104,7 @@ fn multi_enemy_encounter() -> Encounter {
 }
 
 /// Build a minimal party of one member (Galen).
-fn solo_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+fn solo_party() -> Vec<party_defs::CombatPartyTuple> {
     vec![party_defs::galen(AgePhase::Adult).to_combat_tuple()]
 }
 

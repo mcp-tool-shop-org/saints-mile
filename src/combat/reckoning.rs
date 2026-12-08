@@ -7,7 +7,6 @@
 use serde::{Deserialize, Serialize};
 use tracing::{debug, info};
 
-use crate::types::*;
 
 /// Live state of the Deadwater reckoning.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -187,7 +186,6 @@ pub fn eli_defining_act() -> ReckoningAction {
             witness_integrity: 15,  // his testimony validates other witnesses
             evidence_continuity: 10, // connects the ledger to everything else
             procedural_control: -5, // the room is less controlled after
-            ..Default::default()
         },
     }
 }

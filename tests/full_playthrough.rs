@@ -12,7 +12,6 @@ use saints_mile::content;
 use saints_mile::scene::runner::SceneRunner;
 use saints_mile::scene::types::*;
 use saints_mile::state::store::StateStore;
-use saints_mile::state::types::GameState;
 use saints_mile::dev::quickstart::JumpPoint;
 use tempfile::TempDir;
 

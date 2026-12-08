@@ -14,8 +14,8 @@ pub mod mod_types {
     pub use super::{App, AppScreen, InputResult, QuitOption, PauseOption};
 }
 
-use crate::combat::engine::{EncounterState, EncounterPhase, CombatSide, ActionResult};
-use crate::combat::types::{Encounter, StandoffPosture, SkillLine};
+use crate::combat::engine::{EncounterState, CombatSide};
+use crate::combat::types::{Encounter, StandoffPosture};
 use crate::scene::runner::{PreparedScene, SceneRunner};
 use crate::scene::types::{Scene, SceneTransition};
 use crate::state::store::StateStore;
@@ -319,9 +319,9 @@ impl App {
         self.encounter_def = Some(encounter.clone());
         self.combat_ui = CombatUi::new();
 
-        if encounter.standoff.is_some() {
+        if let Some(standoff) = &encounter.standoff {
             // Enter standoff phase
-            let postures = encounter.standoff.as_ref().unwrap().postures.clone();
+            let postures = standoff.postures.clone();
             let enemy_count = state.enemies.len();
             self.standoff_ui = Some(StandoffUi::new(postures, enemy_count));
             self.encounter_state = Some(state);
@@ -710,7 +710,7 @@ fn lookup_encounter(id: &str) -> Option<Encounter> {
 /// Derives combat tuples from the live PartyState, using PartyTemplate base stats
 /// for the current age phase and overlaying state-tracked skills and injuries.
 /// Falls back to prologue_party() only if the state party is empty (new game).
-fn build_party_data(store: &StateStore) -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<crate::types::SkillId>, Vec<crate::types::DuoTechId>, Vec<crate::combat::types::Wound>)> {
+fn build_party_data(store: &StateStore) -> Vec<crate::combat::party_defs::CombatPartyTuple> {
     use crate::combat::party_defs;
     use crate::combat::wounds;
 
@@ -777,7 +777,7 @@ fn build_party_data(store: &StateStore) -> Vec<(String, String, i32, i32, i32, i
 }
 
 /// Simple enemy AI: attack the first living party member.
-fn build_enemy_action(state: &EncounterState, entry: &crate::combat::engine::TurnEntry) -> crate::combat::engine::CombatAction {
+fn build_enemy_action(state: &EncounterState, _entry: &crate::combat::engine::TurnEntry) -> crate::combat::engine::CombatAction {
     use crate::combat::engine::{CombatAction, TargetSelection};
 
     let target = state.party.iter().flatten()
@@ -792,7 +792,7 @@ fn build_enemy_action(state: &EncounterState, entry: &crate::combat::engine::Tur
 }
 
 /// Check if a duo tech partner is active in the encounter.
-fn is_duo_partner_active(state: &EncounterState, actor_id: &str, duo_id: &str) -> bool {
+fn is_duo_partner_active(state: &EncounterState, _actor_id: &str, duo_id: &str) -> bool {
     // Loaded Deck requires both galen and eli
     match duo_id {
         "loaded_deck" => {

@@ -23,6 +23,12 @@ pub struct ReckoningLogEntry {
     pub style: Style,
 }
 
+impl Default for ReckoningUi {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ReckoningUi {
     pub fn new() -> Self {
         Self { action_cursor: 0, log: Vec::new() }

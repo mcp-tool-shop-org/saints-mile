@@ -1,25 +1,34 @@
 # saints-mile: how it works
 
-Mapped at 2026-12-05 from commit 075f546 by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit caf565c by Atlas 1.28.0.
 
 ## What this is
 
-6 parts, mostly Rust (109 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 4 doors; CI and Release Binaries each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile.
+7 parts, mostly Rust (111 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
 
-## What changed since 2026-11-11 (7164c2f)
+## What changed since 2026-12-05 (075f546)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- fuzz now imports src.
+- CI's push trigger now also names `fuzz/**` and `tests/**`.
+- CI now also runs tests/fuzz_regression.rs.
+- Release Binaries now also starts when a tag matching `v*` is pushed.
+- And 3 more changes to doors.
+- fuzz/fuzz_targets/fuzz_target_1.rs is now read by fuzz/Cargo.toml.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 5 files added and 54 changed content, across 5 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 8 paths; or by hand. Runs src/combat/convoy.rs, src/combat/crowd.rs, src/combat/engine.rs and 43 more; checks src/lib.rs and src/main.rs.
-2. **Release Binaries.** When a release is published; or by hand. Runs msix/gen-assets.mjs; builds src/main.rs; checks src/lib.rs.
+1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs src/combat/convoy.rs, src/combat/crowd.rs, src/combat/engine.rs and 44 more; checks src/lib.rs and src/main.rs.
+2. **Release Binaries.** When a tag matching `v*` is pushed; or by hand. Runs msix/gen-assets.mjs; builds src/main.rs; checks src/lib.rs.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **saints-mile** (a command people run). Runs src/main.rs.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 21 * * 6`), Saturday at 21:19 UTC; or by hand. Runs no file this map can see.
+5. **fuzz_target_1** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_target_1.rs.
+6. **saints-mile** (a command people run). Runs src/main.rs.
 
 ## What happens through CI
 
-1. The workflow runs 12 files in src and 34 files in tests; it checks src/lib.rs and src/main.rs in src.
+1. The workflow runs 12 files in src and 35 files in tests; it checks src/lib.rs and src/main.rs in src.
 
 ## Who reads the results
 
@@ -27,15 +36,19 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release Binaries** runs msix/gen-assets.mjs, checks src/lib.rs, writes to msix/Assets/, builds src/main.rs into an MSIX package and binaries for darwin-arm64, linux-x64 and win-x64, and uploads them to the release, and publishes to crates.io on a release event.
+**Release Binaries** runs msix/gen-assets.mjs, checks src/lib.rs, writes to msix/Assets/, creates a GitHub release, builds src/main.rs into an MSIX package and binaries for darwin-arm64, linux-x64 and win-x64, and uploads them to the release, and publishes to crates.io on a tag push.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**fuzz_target_1** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_target_1.rs and reaches src.
 
 **saints-mile** (a command people run) runs src/main.rs.
 
 ## What breaks what
 
-- **src** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
+- **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
 - **msix/Assets/** is written by msix and read by msix; a hand edit reaches every reader.
 
 ## What tends to change together
@@ -68,9 +81,7 @@ People write .github/, the repository root and site/. Nothing in this repository
 
 ## Where to start
 
-src/main.rs → src/lib.rs → src/scene/mod.rs → src/scene/types.rs → src/types.rs
-
-Read those in order to follow one run of saints-mile end to end. This path follows saints-mile (a command people run) from its entry, since CI runs only tests and checks.
+Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to src/dev/event_log.rs, src/state/settings.rs, src/state/store.rs and src/state/types.rs; this map records no order among them, so the path ends there. This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests and checks.
 
 ## What this map cannot see
 
