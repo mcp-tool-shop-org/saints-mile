@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-08
+
+### Added
+- OpenSSF Scorecard workflow and OpenSSF Best Practices passing badge
+- `cargo-fuzz` target (`fuzz_target_1`) and fuzz regression test suite
+- Dependabot configuration (`.github/dependabot.yml`)
+- Atlas repository map adoption and CI verification (`@dogfood-lab/atlas@1.28.0`)
+
+### Changed
+- Hardened GitHub Actions workflows with SHA-pinned Node 24-compatible actions, explicit permissions, `persist-credentials: false`, and SLSA build provenance attestation on release artifacts
+- Migrated `site/` to Astro 7 and resolved npm audit vulnerabilities in `site/package-lock.json`
+- Enabled strict Clippy checks in CI and ran CI checks across all pull requests
+
+### Fixed
+- Resolved Clippy warnings and improved state persistence and UI error handling
+
 ## [1.0.2] - 2026-04-06
 
 ### Added
