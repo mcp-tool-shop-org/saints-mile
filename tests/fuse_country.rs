@@ -65,7 +65,7 @@ fn environmental_combat_is_real_system() {
     assert_eq!(env.active_charges(), 2);
 
     // Detonation destroys cover
-    assert!(env.intact_cover() < 3 || events[0].cover_destroyed.is_empty() == false
+    assert!(env.intact_cover() < 3 || !events[0].cover_destroyed.is_empty()
         || events[0].chain_reaction,
         "detonation should affect the environment");
 

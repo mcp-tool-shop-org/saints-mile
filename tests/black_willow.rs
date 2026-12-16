@@ -77,7 +77,7 @@ fn run_combat(store: &mut StateStore, encounter_id: &str) {
             if !combat.advance_turn() { break; }
         }
     }
-    assert!(false, "combat must resolve within 30 rounds");
+    panic!("combat must resolve within 30 rounds");
 }
 
 /// Set up a store at Ch3 start with a specific relay branch.
@@ -210,13 +210,13 @@ fn wound_persistence_and_triage() {
     assert!(wound.penalties.iter().any(|p| p.stat == "accuracy" && p.amount < 0));
 
     // Triage heals treatable wounds
-    let result = wounds::triage(&[wound.clone()], false);
+    let result = wounds::triage(std::slice::from_ref(&wound), false);
     assert_eq!(result.healed.len(), 1);
     assert!(result.hp_restored > 0 || result.nerve_restored > 0);
     assert!(result.time_cost > 0, "triage should cost time");
 
     // Thorough triage costs more time but heals more
-    let quick = wounds::triage(&[wound.clone()], false);
+    let quick = wounds::triage(std::slice::from_ref(&wound), false);
     let thorough = wounds::triage(&[wound], true);
     assert!(thorough.time_cost > quick.time_cost, "thorough triage costs more time");
 }
@@ -297,7 +297,7 @@ fn care_versus_pursuit_tension() {
     run_scene(&mut store_b, "bw_road", 0);
     run_scene(&mut store_b, "bw_district", 1); // choice 1 = pursue first
     assert_eq!(store_b.state().flags.get("pursued_first"), Some(&FlagValue::Bool(true)));
-    assert!(store_b.state().flags.get("care_before_pursuit").is_none());
+    assert!(!store_b.state().flags.contains_key("care_before_pursuit"));
 
     // Care-first path: Ada's chapter-close line acknowledges it
     run_scene(&mut store_a, "bw_triage", 0);
@@ -356,7 +356,7 @@ fn chapter_3_full_path() {
     // Triage — help patients
     run_scene(&mut store, "bw_triage", 0);
     assert!(store.state().party.relationships.get("galen:ada")
-        .map_or(false, |v| *v > 0),
+        .is_some_and(|v| *v > 0),
         "helping patients should build Ada trust");
 
     // Sheriff trail

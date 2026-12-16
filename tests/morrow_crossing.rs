@@ -4,7 +4,7 @@
 //! combat result feeds social state, social state feeds memory.
 
 use saints_mile::types::{
-    CharacterId, SkillId, FlagValue, ReputationAxis, AgePhase,
+    CharacterId, SkillId, FlagValue, ReputationAxis,
 };
 use saints_mile::scene::types::SceneTransition;
 use saints_mile::scene::runner::SceneRunner;
@@ -88,7 +88,7 @@ fn run_combat_to_victory(store: &mut StateStore, encounter_id: &str) {
         }
     }
 
-    assert!(false, "combat must resolve within 30 rounds");
+    panic!("combat must resolve within 30 rounds");
 }
 
 // ─── Golden Path ───────────────────────────────────────────────────
@@ -200,7 +200,7 @@ fn divergent_path_homestead_first() {
     let next = run_scene(&mut store, "prologue_poster", 1);
     assert!(matches!(next, SceneTransition::Scene(ref id) if id.0 == "eli_intro"));
     assert_eq!(store.state().flags.get("left_poster"), Some(&FlagValue::Bool(true)));
-    assert!(store.state().flags.get("tore_poster").is_none());
+    assert!(!store.state().flags.contains_key("tore_poster"));
 
     // P3 — Eli intro: keep distance
     let next = run_scene(&mut store, "eli_intro", 1);
@@ -313,8 +313,8 @@ fn two_paths_different_biographies() {
 
     // Different poster choices
     assert_eq!(store_a.state().flags.get("tore_poster"), Some(&FlagValue::Bool(true)));
-    assert!(store_a.state().flags.get("left_poster").is_none());
-    assert!(store_b.state().flags.get("tore_poster").is_none());
+    assert!(!store_a.state().flags.contains_key("left_poster"));
+    assert!(!store_b.state().flags.contains_key("tore_poster"));
     assert_eq!(store_b.state().flags.get("left_poster"), Some(&FlagValue::Bool(true)));
 
     // Different square stances

@@ -5,7 +5,7 @@
 //! The emotional grammar is heat — momentum, surge, breaking point.
 
 use ratatui::prelude::*;
-use ratatui::widgets::{Block, Borders, Gauge, List, ListItem, Paragraph};
+use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
 
 use crate::combat::crowd::*;
 use crate::ui::theme;
@@ -22,6 +22,12 @@ pub struct CrowdUi {
 pub struct CrowdLogEntry {
     pub text: String,
     pub style: Style,
+}
+
+impl Default for CrowdUi {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl CrowdUi {

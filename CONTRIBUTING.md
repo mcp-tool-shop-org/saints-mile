@@ -22,13 +22,29 @@ cargo run
 
 Pass `--help` for usage or `--version` for version info.
 
-## Testing
+## Testing & Linting
 
 ```bash
+# Run the full unit + integration + parser regression suite
 cargo test
+
+# Enforce zero Clippy warnings across all targets (required by CI)
+cargo clippy --all-targets -- -D warnings
 ```
 
-Every pull request must include tests for the code it touches. There are no exceptions to this rule. Tests live in the `tests/` directory as integration tests.
+Every pull request must include tests for the code it touches and pass `cargo clippy --all-targets -- -D warnings` with zero warnings. Tests live in the `tests/` directory as integration tests (plus module unit tests in `src/`).
+
+## Fuzzing
+
+Parser and save/settings deserialization entrypoints (`SaveEnvelope::parse_ron`, `GameSettings::parse_ron`, `EventLog` RON records, and `is_valid_slot_name`) are covered by an isolated [`cargo-fuzz`](https://rust-fuzz.github.io/book/cargo-fuzz.html) crate in `fuzz/` alongside deterministic mutation tests in `tests/fuzz_regression.rs`:
+
+```bash
+# Deterministic seed-corpus & mutation regression checks (runs on stable Rust)
+cargo test --test fuzz_regression
+
+# Continuous libFuzzer target (requires nightly Rust + cargo-fuzz)
+cargo +nightly fuzz run fuzz_target_1 -- -max_total_time=60
+```
 
 ## Code Structure
 
@@ -48,7 +64,8 @@ src/
   pressure/        # Nonstandard encounter types (escort, crowd, reckoning)
   ui/              # TUI presentation layer (screens, widgets, input)
   dev/             # Test infrastructure (quickstart, fixtures, event log)
-tests/             # Integration tests (one file per chapter + system tests)
+tests/             # Integration & deterministic parser regression tests
+fuzz/              # Standalone cargo-fuzz crate for RON/slot parsing targets
 ```
 
 ## File Ownership Domains
@@ -60,8 +77,8 @@ This project uses a swarm protocol where parallel contributors have exclusive fi
 | **Engine** | `src/combat/`, `src/scene/`, `src/pressure/` | Combat engine, scene runner, pressure encounters |
 | **Content** | `src/content/` | Authored chapter content (scenes, encounters, dialogue) |
 | **State** | `src/state/`, `src/types.rs` | Game state, persistence, progression, shared types |
-| **Tests** | `tests/` | All integration tests |
-| **CI/Docs** | `.github/`, `*.md` (root), `Cargo.toml`, `site/`, `.gitignore` | CI workflows, documentation, packaging |
+| **Tests** | `tests/`, `fuzz/` | Integration tests, fuzz targets, and parser regression tests |
+| **CI/Docs** | `.github/`, `atlas/`, `*.md` (root), `Cargo.toml`, `site/`, `.gitignore` | CI workflows, architecture map, documentation, packaging |
 
 If you are working in a swarm, only edit files in your assigned domain. If you need changes in another domain, coordinate with that domain's owner.
 
@@ -71,10 +88,11 @@ If you are working in a swarm, only edit files in your assigned domain. If you n
 2. Make your changes in your owned files only.
 3. Run `cargo fmt` to format your code.
 4. Run `cargo test` to verify all tests pass.
-5. Run `cargo clippy` to check for common issues.
-6. Write or update tests for every code change.
-7. Push your branch and open a pull request against `main`.
-8. Describe what changed and why in the PR description.
+5. Run `cargo clippy --all-targets -- -D warnings` to ensure zero lint warnings.
+6. If adding or removing files, regenerate the Atlas map with `npx --yes @dogfood-lab/atlas@1.28.0 map`.
+7. Write or update tests for every code change.
+8. Push your branch and open a pull request against `main`.
+9. Describe what changed and why in the PR description.
 
 ## Commit Message Conventions
 

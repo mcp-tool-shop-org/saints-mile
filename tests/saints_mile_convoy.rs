@@ -35,8 +35,6 @@ fn run_combat(store: &mut StateStore, encounter_id: &str) {
         combat.phase = EncounterPhase::Combat;
     }
 
-    let mut resolved = false;
-
     for _ in 0..30 {
         combat.build_turn_queue();
         if combat.turn_queue.is_empty() { break; }
@@ -68,7 +66,6 @@ fn run_combat(store: &mut StateStore, encounter_id: &str) {
 
             if let Some(outcome) = combat.check_resolution() {
                 store.apply_effects(&outcome.effects);
-                resolved = true;
                 return;
             }
 
@@ -76,7 +73,7 @@ fn run_combat(store: &mut StateStore, encounter_id: &str) {
         }
     }
 
-    assert!(resolved, "combat must resolve within 30 rounds");
+    panic!("combat must resolve within 30 rounds");
 }
 
 // ─── Convoy Full Path ──────────────────────────────────────────────
@@ -235,10 +232,10 @@ fn relay_three_branches_diverge() {
 
     // Different survival states
     assert!(store_tom.state().flags.get("nella_died") == Some(&FlagValue::Bool(true)));
-    assert!(store_tom.state().flags.get("tom_died").is_none());
+    assert!(!store_tom.state().flags.contains_key("tom_died"));
 
     assert!(store_nella.state().flags.get("tom_died") == Some(&FlagValue::Bool(true)));
-    assert!(store_nella.state().flags.get("nella_died").is_none());
+    assert!(!store_nella.state().flags.contains_key("nella_died"));
 
     assert!(store_papers.state().flags.get("tom_died") == Some(&FlagValue::Bool(true)));
     assert!(store_papers.state().flags.get("nella_died") == Some(&FlagValue::Bool(true)));

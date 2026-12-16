@@ -9,7 +9,6 @@ use anyhow::Result;
 use crate::types::*;
 use crate::scene::types::StateEffect;
 use crate::state::store::StateStore;
-use crate::state::types::GameState;
 use super::quickstart::JumpPoint;
 
 /// Generate all fixture saves in a directory.

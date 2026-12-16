@@ -164,7 +164,7 @@ fn no_clean_institutional_win() {
         Some(&FlagValue::Bool(true)));
 
     // But Voss is NOT captured
-    assert!(store.state().flags.get("voss_captured").is_none(),
+    assert!(!store.state().flags.contains_key("voss_captured"),
         "Voss must NOT be captured at Deadwater");
 
     // Voss is threatened, not defeated

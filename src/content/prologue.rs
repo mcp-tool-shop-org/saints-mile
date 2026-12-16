@@ -591,7 +591,7 @@ pub fn glass_arroyo_encounter() -> Encounter {
 }
 
 /// Prologue party data for Galen + Eli.
-pub fn prologue_party() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn prologue_party() -> Vec<crate::combat::party_defs::CombatPartyTuple> {
     vec![
         (
             "galen".to_string(), "Galen Rook".to_string(),

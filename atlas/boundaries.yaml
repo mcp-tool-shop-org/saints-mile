@@ -4,6 +4,10 @@ boundaries:
     globs:
       - .github/**
     role: config
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test
   - name: msix
     globs:
       - msix/**

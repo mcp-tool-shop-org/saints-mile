@@ -5,7 +5,6 @@
 
 use crate::types::*;
 use crate::scene::types::StateEffect;
-use crate::state::store::StateStore;
 use crate::state::types::GameState;
 
 /// Named jump points in the opening arc.

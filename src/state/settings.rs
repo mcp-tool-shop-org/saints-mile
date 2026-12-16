@@ -33,9 +33,22 @@ impl Default for GameSettings {
 }
 
 impl GameSettings {
-    /// Clamp text_speed_multiplier to valid range.
+    /// Clamp text_speed_multiplier to valid range, resetting non-finite values to default.
     pub fn validate(&mut self) {
-        self.text_speed_multiplier = self.text_speed_multiplier.clamp(TEXT_SPEED_MIN, TEXT_SPEED_MAX);
+        if !self.text_speed_multiplier.is_finite() {
+            self.text_speed_multiplier = TEXT_SPEED_DEFAULT;
+        } else {
+            self.text_speed_multiplier =
+                self.text_speed_multiplier.clamp(TEXT_SPEED_MIN, TEXT_SPEED_MAX);
+        }
+    }
+
+    /// Parse settings from a RON string and validate bounds.
+    pub fn parse_ron(contents: &str) -> Result<Self> {
+        let mut settings: GameSettings =
+            ron::from_str(contents).context("invalid settings RON")?;
+        settings.validate();
+        Ok(settings)
     }
 
     /// Load settings from the save directory. Returns defaults if file missing or corrupt.
@@ -46,15 +59,7 @@ impl GameSettings {
         }
 
         match std::fs::read_to_string(&path) {
-            Ok(contents) => {
-                match ron::from_str::<GameSettings>(&contents) {
-                    Ok(mut settings) => {
-                        settings.validate();
-                        settings
-                    }
-                    Err(_) => Self::default(),
-                }
-            }
+            Ok(contents) => Self::parse_ron(&contents).unwrap_or_default(),
             Err(_) => Self::default(),
         }
     }
@@ -80,7 +85,12 @@ impl GameSettings {
         if base_ms == 0 {
             return 0; // Crisis pacing stays instant
         }
-        let adjusted = base_ms as f64 / self.text_speed_multiplier as f64;
+        let mult = if self.text_speed_multiplier.is_finite() {
+            self.text_speed_multiplier.clamp(TEXT_SPEED_MIN, TEXT_SPEED_MAX)
+        } else {
+            TEXT_SPEED_DEFAULT
+        };
+        let adjusted = base_ms as f64 / mult as f64;
         (adjusted.round() as u64).max(1) // At least 1ms
     }
 }

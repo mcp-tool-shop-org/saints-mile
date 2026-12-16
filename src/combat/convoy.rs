@@ -289,7 +289,7 @@ impl ConvoyState {
 
     /// Check if a specific member is alive.
     pub fn is_alive(&self, id: &str) -> bool {
-        self.member(id).map_or(false, |m| m.alive)
+        self.member(id).is_some_and(|m| m.alive)
     }
 
     /// Write the convoy's final state into game state effects.

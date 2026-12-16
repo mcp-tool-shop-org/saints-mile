@@ -5,7 +5,6 @@
 //! a real state into the older-years gap.
 
 use saints_mile::types::*;
-use saints_mile::scene::types::SceneTransition;
 use saints_mile::scene::runner::SceneRunner;
 use saints_mile::combat::types::StandoffPosture;
 use saints_mile::combat::engine::{EncounterState, EncounterPhase, CombatSide, CombatAction, TargetSelection};

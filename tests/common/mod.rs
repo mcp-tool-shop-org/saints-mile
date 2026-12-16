@@ -3,6 +3,8 @@
 //! Eliminates duplication of run_scene / run_combat across chapter test files.
 //! Usage: add `mod common;` to your test file, then call `common::run_scene(...)`.
 
+#![allow(dead_code)]
+
 use saints_mile::types::*;
 use saints_mile::scene::types::SceneTransition;
 use saints_mile::scene::runner::SceneRunner;

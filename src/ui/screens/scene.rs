@@ -15,6 +15,7 @@ use crate::ui::text_reveal::TextReveal;
 use crate::ui::widgets::{dialogue, choice_menu, memory_echo};
 
 /// Render the scene screen.
+#[allow(clippy::too_many_arguments)]
 pub fn render_scene(
     frame: &mut Frame,
     area: Rect,
@@ -139,6 +140,7 @@ fn render_dialogue_area(
 }
 
 /// Render a scene that has no choices (end scene — just dialogue, then press any key).
+#[allow(clippy::too_many_arguments)]
 pub fn render_end_scene(
     frame: &mut Frame,
     area: Rect,

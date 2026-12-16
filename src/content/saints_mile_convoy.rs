@@ -643,7 +643,7 @@ pub fn saints_mile_relay_encounter() -> Encounter {
 }
 
 /// Young-man Galen for Chapter 2 (age 24, more skills than youth).
-pub fn young_man_galen() -> Vec<(String, String, i32, i32, i32, i32, i32, i32, Vec<SkillId>, Vec<DuoTechId>, Vec<Wound>)> {
+pub fn young_man_galen() -> Vec<crate::combat::party_defs::CombatPartyTuple> {
     vec![(
         "galen".to_string(), "Galen Rook".to_string(),
         35, 25, 10,  // hp, nerve, ammo

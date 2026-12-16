@@ -6,7 +6,7 @@
 //! biography-aware, text-first but not vague.
 
 use ratatui::prelude::*;
-use ratatui::widgets::{Block, Borders, Gauge, List, ListItem, Paragraph, Table, Row, Cell};
+use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
 
 use crate::combat::engine::*;
 use crate::combat::types::*;
@@ -30,6 +30,12 @@ pub struct CombatUi {
 pub struct CombatLogEntry {
     pub text: String,
     pub style: Style,
+}
+
+impl Default for CombatUi {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl CombatUi {
@@ -264,7 +270,7 @@ fn render_combatant_card(frame: &mut Frame, area: Rect, c: &LiveCombatant, is_pa
 
     // HP bar
     let hp_color = if c.down { Color::Red } else { theme::gauge_color(c.hp, c.max_hp) };
-    let hp_text = format!(" HP {}/{}  ", c.hp, c.max_hp);
+    let _hp_text = format!(" HP {}/{}  ", c.hp, c.max_hp);
     lines.push(Line::from(vec![
         Span::styled(" HP ", Style::default().fg(hp_color)),
         Span::styled(
@@ -462,13 +468,11 @@ fn render_combat_footer(frame: &mut Frame, area: Rect, encounter: &EncounterStat
     let mut total_nerve: i32 = 0;
     let mut wound_count: usize = 0;
 
-    for slot in &encounter.party {
-        if let Some(member) = slot {
-            if !member.down {
-                total_ammo += member.ammo;
-                total_nerve += member.nerve;
-                wound_count += member.wounds.len();
-            }
+    for member in encounter.party.iter().flatten() {
+        if !member.down {
+            total_ammo += member.ammo;
+            total_nerve += member.nerve;
+            wound_count += member.wounds.len();
         }
     }
 
@@ -499,12 +503,10 @@ fn render_separator(frame: &mut Frame, area: Rect) {
 /// Get a short display name for a combatant.
 fn short_name(id: &str, encounter: &EncounterState) -> String {
     // Check party
-    for slot in &encounter.party {
-        if let Some(member) = slot {
-            if member.id == id {
-                return member.name.split_whitespace().next()
-                    .unwrap_or(&member.name).to_string();
-            }
+    for member in encounter.party.iter().flatten() {
+        if member.id == id {
+            return member.name.split_whitespace().next()
+                .unwrap_or(&member.name).to_string();
         }
     }
     // Check enemies
