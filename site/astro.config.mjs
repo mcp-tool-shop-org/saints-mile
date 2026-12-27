@@ -10,11 +10,17 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Saint's Mile",
+      description: "Saint's Mile handbook — player's guide, frontier JRPG design bible, and build constitution",
       disable404Route: true,
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/mcp-tool-shop-org/saints-mile' },
       ],
+      components: {
+        Search: './src/components/Search.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
       sidebar: [
+        { label: "← Saint's Mile Home", link: '/' },
         { label: 'Handbook', items: [{ autogenerate: { directory: 'handbook' } }] },
       ],
       customCss: ['./src/styles/starlight-custom.css'],

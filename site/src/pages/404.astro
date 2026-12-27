@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
+import { config } from '../site-config';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+const handbookHref = `${base}handbook/`;
+const beginnersHref = `${base}handbook/beginners/`;
+const nav = [
+  { href: `${base}#install`, label: 'Install' },
+  { href: `${base}#features`, label: 'The Game' },
+  { href: `${base}#world`, label: 'Cinder Basin' },
+  { href: `${base}#party`, label: 'The Party' },
+];
+---
+
+<BaseLayout
+  title="Page not found — Saint's Mile"
+  description="That trail leads nowhere. Head back to the Saint's Mile landing page or open the Handbook."
+  logoBadge={config.logoBadge}
+  brandName={config.brandName}
+  repoUrl={config.repoUrl}
+  packageUrl={config.packageUrl}
+  packageLabel={config.packageLabel}
+  handbookUrl={handbookHref}
+  handbookLabel={config.handbookLabel}
+  footerText={config.footerText}
+  nav={nav}
+>
+  <section class="mx-auto max-w-2xl py-20 md:py-28">
+    <p class="text-xs font-medium uppercase tracking-widest text-muted">Error 404</p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-heading md:text-5xl">
+      Trail ends here.
+    </h1>
+    <p class="mt-4 text-lg text-body">
+      That URL isn't on the Saint's Mile site — the page may have moved or the link may be out of date.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={base}
+        class="inline-flex rounded-xl bg-action px-5 py-2.5 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Back to home
+      </a>
+      <a
+        href={handbookHref}
+        class="inline-flex rounded-xl border border-edge px-5 py-2.5 text-sm text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Open the Handbook →
+      </a>
+      <a
+        href={beginnersHref}
+        class="inline-flex rounded-xl border border-edge px-5 py-2.5 text-sm text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Beginner's Guide
+      </a>
+    </div>
+  </section>
+</BaseLayout>

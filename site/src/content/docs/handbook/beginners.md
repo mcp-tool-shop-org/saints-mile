@@ -2,22 +2,35 @@
 title: Beginner's Guide
 description: How to install, run, and start playing Saint's Mile
 sidebar:
-  order: 99
+  order: 1
 ---
 
 Everything you need to get Saint's Mile running and understand what you are walking into.
 
 ## 1. Installation
 
-Saint's Mile is a Rust terminal application. You need a working Rust toolchain (1.80 or newer) and any terminal with 256-color support.
+Saint's Mile is a standalone Rust terminal application (`ratatui` + `crossterm`) that runs in any terminal with 256-color support.
 
-**Install Rust** (if you do not have it):
+### Option A: Install from crates.io (fastest)
+
+```bash
+cargo install saints-mile
+saints-mile
+```
+
+### Option B: Pre-built binaries (no Rust toolchain required)
+
+Download the latest release archive for **Linux x64**, **macOS ARM64**, or **Windows x64 / MSIX** from [GitHub Releases](https://github.com/mcp-tool-shop-org/saints-mile/releases), extract it, and run `saints-mile` (or `saints-mile.exe`) from your terminal.
+
+### Option C: Build from source (Rust 1.80+)
+
+If you do not have Rust installed yet:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-**Clone and build the game:**
+Clone and build the release binary:
 
 ```bash
 git clone https://github.com/mcp-tool-shop-org/saints-mile.git
@@ -30,11 +43,11 @@ The release binary lands at `target/release/saints-mile` (or `saints-mile.exe` o
 ## 2. Running the Game
 
 ```bash
-# Run directly through cargo
-cargo run --release
+# If installed via cargo install or PATH
+saints-mile
 
-# Or run the built binary
-./target/release/saints-mile
+# Or run directly from a source checkout
+cargo run --release
 
 # CLI flags
 saints-mile --version   # Print version and exit

@@ -8,6 +8,17 @@ import DataTable from '@mcptoolshop/site-theme/components/DataTable.astro';
 import CodeCardGrid from '@mcptoolshop/site-theme/components/CodeCardGrid.astro';
 import ApiList from '@mcptoolshop/site-theme/components/ApiList.astro';
 import { config } from '../site-config';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+const releasesUrl = `${config.repoUrl}/releases`;
+const nav = [
+  { href: '#install', label: 'Install' },
+  { href: '#features', label: 'The Game' },
+  { href: '#world', label: 'Cinder Basin' },
+  { href: '#party', label: 'The Party' },
+];
 ---
 
 <BaseLayout
@@ -16,9 +27,12 @@ import { config } from '../site-config';
   logoBadge={config.logoBadge}
   brandName={config.brandName}
   repoUrl={config.repoUrl}
-
+  packageUrl={config.packageUrl}
+  packageLabel={config.packageLabel}
+  handbookUrl={`${base}handbook/`}
+  handbookLabel={config.handbookLabel}
   footerText={config.footerText}
-  nav={config.sections.map(s => ({ href: `#${s.id}`, label: s.title }))}
+  nav={nav}
 >
   <Hero {...config.hero} />
 
@@ -28,6 +42,25 @@ import { config } from '../site-config';
       {s.kind === 'data-table' && <DataTable columns={s.columns} rows={s.rows} />}
       {s.kind === 'code-cards' && <CodeCardGrid cards={s.cards} />}
       {s.kind === 'api' && <ApiList apis={s.apis} />}
+
+      {s.id === 'install' && (
+        <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-edge-subtle bg-surface-raised px-6 py-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-sm font-semibold text-heading">No Rust toolchain? Download pre-built binaries</p>
+            <p class="mt-1 text-sm text-muted">
+              Standalone builds for Linux x64, macOS ARM64, and Windows x64 + MSIX with SLSA provenance.
+            </p>
+          </div>
+          <a
+            href={releasesUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="shrink-0 rounded-xl border border-edge px-4 py-2 text-sm font-medium text-heading hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            GitHub Releases →
+          </a>
+        </div>
+      )}
     </Section>
   ))}
 </BaseLayout>
