@@ -1,0 +1,16 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<div class="sm-site-title">
+  <a href={`${base}handbook/`} class="sm-brand">
+    <span class="sm-badge" aria-hidden="true">SM</span>
+    <span>Saint's Mile</span>
+  </a>
+  <span class="sm-sep" aria-hidden="true">/</span>
+  <a href={base} class="sm-home-return">
+    <span aria-hidden="true">←</span> Saint's Mile Home
+  </a>
+</div>

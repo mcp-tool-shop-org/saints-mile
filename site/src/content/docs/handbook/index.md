@@ -5,29 +5,44 @@ sidebar:
   order: 0
 ---
 
-Saint's Mile is a frontier JRPG for the adults who loved those games first. This handbook contains the complete design reference for building the game — from product thesis through implementation contracts.
+Saint's Mile is a frontier JRPG for the adults who loved those games first. This handbook contains the player's guide and the complete design reference behind the game — from product thesis and combat systems through implementation contracts.
 
-## What This Handbook Contains
+## Chapter directory
 
-### Getting Started
-- [Beginner's Guide](/saints-mile/handbook/beginners/) — install, first run, controls, and what to expect
+All ten guides in the handbook, grouped from first launch through production architecture:
 
-### Design Foundation
-- [Product Thesis](/saints-mile/handbook/product-thesis/) — what the game is, who it's for, what it must never become
-- [Combat System](/saints-mile/handbook/combat/) — party-based JRPG spine with frontier expression
-- [The Party](/saints-mile/handbook/party/) — six characters, six roles, six frontier truths
-
-### The Campaign
-- [Chapter Guide](/saints-mile/handbook/chapters/) — Prologue + 15 chapters across four life phases
-- [Opening Arc](/saints-mile/handbook/opening-arc/) — Prologue through Chapter 2: the sequence that proves the thesis
-
-### Production
-- [Build Constitution](/saints-mile/handbook/build-constitution/) — anti-drift laws and runtime contracts
-- [Implementation Guide](/saints-mile/handbook/implementation/) — milestones, success tests, what to build first
-
-### Reference
-- [Troubleshooting](/saints-mile/handbook/troubleshooting/) — build errors, terminal setup, platform issues
-- [FAQ](/saints-mile/handbook/faq/) — common questions about gameplay, modding, and contributing
+<div class="sm-dir-grid">
+  <div class="sm-dir-card">
+    <h3>Start &amp; Play</h3>
+    <ul>
+      <li><a href="./beginners/">Beginner's Guide</a> — install, pre-built binaries, controls, and your first hour</li>
+      <li><a href="./troubleshooting/">Troubleshooting</a> — build errors, terminal setup, and platform fixes</li>
+      <li><a href="./faq/">FAQ</a> — gameplay, saves, terminals, modding, and contributing</li>
+    </ul>
+  </div>
+  <div class="sm-dir-card">
+    <h3>Design Foundation</h3>
+    <ul>
+      <li><a href="./product-thesis/">Product Thesis</a> — what the game is, who it's for, what it must never become</li>
+      <li><a href="./combat/">Combat System</a> — party-based JRPG spine with frontier expression</li>
+      <li><a href="./party/">The Party</a> — six characters, six roles, six frontier truths</li>
+    </ul>
+  </div>
+  <div class="sm-dir-card">
+    <h3>The Campaign</h3>
+    <ul>
+      <li><a href="./chapters/">Chapter Guide</a> — Prologue + 15 chapters across four life phases</li>
+      <li><a href="./opening-arc/">Opening Arc</a> — Prologue through Chapter 2: the sequence that proves the thesis</li>
+    </ul>
+  </div>
+  <div class="sm-dir-card">
+    <h3>Production &amp; Contracts</h3>
+    <ul>
+      <li><a href="./build-constitution/">Build Constitution</a> — anti-drift laws and runtime contracts</li>
+      <li><a href="./implementation/">Implementation Guide</a> — milestones, success tests, and build order</li>
+    </ul>
+  </div>
+</div>
 
 ## The Core Promise
 
@@ -35,4 +50,4 @@ A weathered frontier road story with sharp banter, real consequences, and just e
 
 ## Status
 
-**v1.0.1 — Release Candidate.** Full campaign implemented (Prologue + 15 chapters). Combat engine, standoff system, pressure encounters, state management, save/load, and TUI presentation layer all operational. 151 tests passing.
+**v1.0.3 — Shipped.** Full campaign implemented (Prologue + 15 chapters across four life phases). Combat engine, standoff system, pressure encounters, state management, RON save/load, word-wrapped terminal prose, and ratatui TUI presentation layer all live on [crates.io](https://crates.io/crates/saints-mile) and [GitHub Releases](https://github.com/mcp-tool-shop-org/saints-mile/releases).

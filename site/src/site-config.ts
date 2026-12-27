@@ -6,10 +6,14 @@ export const config: SiteConfig = {
   logoBadge: 'SM',
   brandName: "Saint's Mile",
   repoUrl: 'https://github.com/mcp-tool-shop-org/saints-mile',
+  packageUrl: 'https://crates.io/crates/saints-mile',
+  packageLabel: 'crates.io',
+  handbookUrl: 'handbook/',
+  handbookLabel: 'Handbook',
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',
 
   hero: {
-    badge: 'Rust TUI',
+    badge: 'v1.0.3 · Rust TUI',
     headline: "Saint's Mile",
     headlineAccent: 'A frontier JRPG.',
     description: 'A weathered frontier road story with sharp banter, real consequences, and just enough mystery to make the horizon feel haunted. Built for the generation that grew up on 90s classics.',
@@ -18,7 +22,7 @@ export const config: SiteConfig = {
     previews: [
       { label: 'Install', code: 'cargo install saints-mile' },
       { label: 'Play', code: 'saints-mile' },
-      { label: 'From source', code: 'git clone https://github.com/mcp-tool-shop-org/saints-mile\ncd saints-mile && cargo run' },
+      { label: 'From source', code: 'git clone https://github.com/mcp-tool-shop-org/saints-mile && cd saints-mile && cargo run' },
     ],
   },
 
@@ -27,11 +31,10 @@ export const config: SiteConfig = {
       kind: 'code-cards',
       id: 'install',
       title: 'Install',
-      subtitle: 'Get playing in one command.',
+      subtitle: 'Get playing in one command — or grab a pre-built release binary below.',
       cards: [
         { title: 'From crates.io', code: 'cargo install saints-mile\nsaints-mile' },
-        { title: 'From source', code: 'git clone https://github.com/mcp-tool-shop-org/saints-mile\ncd saints-mile\ncargo run --release' },
-        { title: 'Pre-built binaries', code: '# Download from GitHub Releases:\n# github.com/mcp-tool-shop-org/saints-mile/releases\n# Linux x64, macOS ARM64, Windows x64 + MSIX' },
+        { title: 'From source (Rust 1.80+)', code: 'git clone https://github.com/mcp-tool-shop-org/saints-mile\ncd saints-mile\ncargo run --release' },
       ],
     },
     {
@@ -57,16 +60,35 @@ export const config: SiteConfig = {
       ],
     },
     {
-      kind: 'code-cards',
+      kind: 'features',
       id: 'party',
       title: 'The Party',
-      cards: [
-        { title: 'Galen Rook — Gunhand', code: 'Precision • Called shots • Field command\nEvolves across four life phases:\n  Youth → speed and pride\n  Young man → harder choices\n  Adult → setup and command\n  Older → judgment and certainty' },
-        { title: 'Eli Winter — Grifter', code: 'Nerve attacks • Disruption • Cheap tricks\n"Me? I\'m being charming.\n Nobody should trust that."\n\nLoyalty line unlocks late —\nthrough deed, never speeches.' },
-        { title: 'Dr. Ada Mercer — Sawbones', code: 'Healing • Wound management • Diagnosis\n"He\'s one of the men bleeding\n in front of me."\n\nThe wound system matters\nbecause she exists.' },
-        { title: 'Rosa Varela — Ranch Hand', code: 'Lasso CC • Front-line tanking • Guard\n"Fence doesn\'t hold itself."\n\nShe knows every fence post,\nwater point, and cattle trail.' },
-        { title: 'Rev. Miriam Slate — Preacher', code: 'Channeled buffs • Nerve support • Sermon\nHer abilities work in ways that\nresist clean categorization.\n\nFaith, cadence, timing —\nor something the frontier\nhas no name for.' },
-        { title: 'Lucien "Fuse" Marr — Dynamiter', code: 'Delayed AOE • Terrain reshaping\n"Every road costs somebody.\n I\'m just the cost you can see."\n\nThe player hates him first.\nThat is correct.' },
+      subtitle: 'Six damaged specialists crossing a dying basin — four active in combat, each load-bearing.',
+      features: [
+        {
+          title: 'Galen Rook — Gunhand',
+          desc: 'Precision, called shots, and field command. Evolves across four life phases — from youthful speed and pride to older judgment and certainty.',
+        },
+        {
+          title: 'Eli Winter — Grifter',
+          desc: 'Nerve attacks, disruption, and cheap tricks. "Me? I\'m being charming. Nobody should trust that." Loyalty unlocks late — through deed, never speeches.',
+        },
+        {
+          title: 'Dr. Ada Mercer — Sawbones',
+          desc: 'Healing, wound management, and weakness diagnosis. "He\'s one of the men bleeding in front of me." The wound system matters because she exists.',
+        },
+        {
+          title: 'Rosa Varela — Ranch Hand',
+          desc: 'Lasso crowd control, front-line tanking, and positional guard. "Fence doesn\'t hold itself." She knows every fence post, water point, and cattle trail.',
+        },
+        {
+          title: 'Rev. Miriam Slate — Preacher',
+          desc: 'Channeled buffs, nerve support, and sermons that resist clean categorization — faith, cadence, timing, or something the frontier has no name for.',
+        },
+        {
+          title: 'Lucien "Fuse" Marr — Dynamiter',
+          desc: 'Delayed AOE and terrain reshaping. "Every road costs somebody. I\'m just the cost you can see." The player hates him first. That is correct.',
+        },
       ],
     },
   ],
