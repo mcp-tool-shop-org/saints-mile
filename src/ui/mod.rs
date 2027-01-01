@@ -365,7 +365,13 @@ impl App {
 
         // Build party from current state
         let party_data = build_party_data(&self.store);
-        let mut state = EncounterState::new(&encounter, party_data);
+        let mut state = EncounterState::with_registries(
+            &encounter,
+            party_data,
+            crate::combat::party_defs::default_skill_registry(),
+            crate::combat::party_defs::default_duo_tech_registry(),
+            self.store.state().age_phase,
+        );
 
         // Assign state early so build_combat_actions_from_current can access it
         self.encounter_def = Some(encounter.clone());
@@ -383,9 +389,12 @@ impl App {
             // Skip to combat
             state.build_turn_queue();
             self.encounter_state = Some(state);
-            self.build_combat_actions_from_current();
             self.transition_frames = 3;
             self.screen = AppScreen::Combat;
+            self.auto_execute_enemy_turns();
+            if matches!(self.screen, AppScreen::Combat) {
+                self.build_combat_actions_from_current();
+            }
         }
     }
 
@@ -430,8 +439,11 @@ impl App {
         };
         state.build_turn_queue();
         self.combat_ui.showing_standoff_result = false;
-        self.build_combat_actions_from_current();
         self.screen = AppScreen::Combat;
+        self.auto_execute_enemy_turns();
+        if matches!(self.screen, AppScreen::Combat) {
+            self.build_combat_actions_from_current();
+        }
     }
 
     /// Execute the selected combat action.
@@ -454,7 +466,16 @@ impl App {
                 self.combat_ui.push_result(&result);
 
                 let Some(state) = self.encounter_state.as_mut() else { return; };
+                let prev_phase = state.combat_phase_index;
                 state.evaluate_objectives();
+                if state.combat_phase_index > prev_phase {
+                    if let Some(phase) = state.phases.get(state.combat_phase_index) {
+                        self.combat_ui.log.push(self::screens::combat::CombatLogEntry {
+                            text: format!("  — {} —", phase.description),
+                            style: ratatui::style::Style::default().fg(ratatui::style::Color::Yellow),
+                        });
+                    }
+                }
 
                 if let Some(outcome) = state.check_resolution() {
                     let effects = outcome.effects.clone();
@@ -468,7 +489,9 @@ impl App {
                 }
 
                 self.auto_execute_enemy_turns();
-                self.build_combat_actions_from_current();
+                if matches!(self.screen, AppScreen::Combat) {
+                    self.build_combat_actions_from_current();
+                }
             }
         }
     }
@@ -480,7 +503,12 @@ impl App {
             None => return,
         };
 
+        let mut safety_turns = 0usize;
         loop {
+            safety_turns += 1;
+            if safety_turns > 64 {
+                break;
+            }
             let entry = state.current_turn_entry().cloned();
             match entry {
                 Some(entry) if entry.side != CombatSide::Party => {
@@ -494,17 +522,29 @@ impl App {
                     };
                     let result = state.execute_action(&action);
                     self.combat_ui.push_result(&result);
+                    let prev_phase = state.combat_phase_index;
                     state.evaluate_objectives();
+                    if state.combat_phase_index > prev_phase {
+                        if let Some(phase) = state.phases.get(state.combat_phase_index) {
+                            self.combat_ui.log.push(self::screens::combat::CombatLogEntry {
+                                text: format!("  — {} —", phase.description),
+                                style: ratatui::style::Style::default().fg(ratatui::style::Color::Yellow),
+                            });
+                        }
+                    }
 
-                    if state.check_resolution().is_some() {
-                        let outcome = state.outcome.as_ref().unwrap();
-                        self.store.apply_effects(&outcome.effects);
+                    if let Some(outcome) = state.check_resolution() {
+                        let effects = outcome.effects.clone();
+                        self.store.apply_effects(&effects);
                         self.screen = AppScreen::CombatOutcome;
                         return;
                     }
 
                     if !state.advance_turn() {
                         state.build_turn_queue();
+                        if state.turn_queue.is_empty() {
+                            break;
+                        }
                         // Check if the new round starts with an enemy too
                         continue;
                     }
@@ -525,45 +565,94 @@ impl App {
             let skills = member.skills.clone();
             let duo_techs = member.duo_techs.clone();
             let ammo = member.ammo;
-            // Check duo partner availability
-            let duo_available: Vec<bool> = duo_techs.iter()
-                .map(|d| is_duo_partner_active(state, &actor_id, &d.0))
-                .collect();
-            Some((skills, duo_techs, ammo, duo_available))
+            let max_ammo = member.max_ammo;
+            let nerve = member.nerve;
+            let escapable = state.escapable;
+
+            let skill_afford: Vec<(bool, Option<String>)> = skills.iter().map(|sid| {
+                if let Some(def) = state.skill_registry.get(sid) {
+                    if ammo < def.cost.ammo {
+                        (false, Some("[No ammo]".to_string()))
+                    } else if nerve < def.cost.nerve {
+                        (false, Some("[Low nerve]".to_string()))
+                    } else {
+                        (true, None)
+                    }
+                } else {
+                    let cost = skill_cost_text(&sid.0);
+                    let can_afford = ammo > 0 || !cost.contains("ammo");
+                    (can_afford, if can_afford { None } else { Some("[No ammo]".to_string()) })
+                }
+            }).collect();
+
+            // Check duo partner availability and resource costs
+            let duo_status: Vec<(bool, Option<String>)> = duo_techs.iter().map(|d| {
+                if !is_duo_partner_active(state, &actor_id, &d.0) {
+                    return (false, Some("[Partner absent]".to_string()));
+                }
+                if let Some(def) = state.duo_tech_registry.get(d) {
+                    let partner_id = if actor_id == def.members.0.0 {
+                        &def.members.1.0
+                    } else {
+                        &def.members.0.0
+                    };
+                    let partner = state.party.iter().flatten().find(|m| m.id == *partner_id);
+                    if let Some(p) = partner {
+                        if ammo < def.cost.ammo || p.ammo < def.cost.ammo {
+                            return (false, Some("[No ammo]".to_string()));
+                        }
+                        if nerve < def.cost.nerve || p.nerve < def.cost.nerve {
+                            return (false, Some("[Low nerve]".to_string()));
+                        }
+                    }
+                }
+                (true, None)
+            }).collect();
+
+            Some((skills, skill_afford, duo_techs, duo_status, ammo, max_ammo, escapable))
         });
 
         self.combat_actions.clear();
         self.combat_ui.action_cursor = 0;
         self.combat_ui.target_cursor = 0;
 
-        if let Some((skills, duo_techs, ammo, duo_available)) = data {
-            for skill_id in &skills {
+        if let Some((skills, skill_afford, duo_techs, duo_status, ammo, max_ammo, escapable)) = data {
+            for (i, skill_id) in skills.iter().enumerate() {
                 let name = humanize_skill(&skill_id.0);
                 let cost = skill_cost_text(&skill_id.0);
                 let line = skill_line_label(&skill_id.0);
-                let can_afford = ammo > 0 || !cost.contains("ammo");
+                let (available, lock_reason) = skill_afford.get(i).cloned().unwrap_or((true, None));
 
                 self.combat_actions.push(CombatMenuItem {
                     label: name,
                     cost_text: cost,
                     line_label: line,
-                    available: can_afford,
-                    lock_reason: if can_afford { None } else { Some("[No ammo]".to_string()) },
+                    available,
+                    lock_reason,
                 });
             }
 
             for (i, duo_id) in duo_techs.iter().enumerate() {
                 let name = humanize_skill(&duo_id.0);
-                let partner_ok = duo_available.get(i).copied().unwrap_or(false);
+                let cost = skill_cost_text(&duo_id.0);
+                let (available, lock_reason) = duo_status.get(i).cloned()
+                    .unwrap_or((false, Some("[Partner absent]".to_string())));
                 self.combat_actions.push(CombatMenuItem {
                     label: name,
-                    cost_text: "duo".to_string(),
+                    cost_text: cost,
                     line_label: "Duo Tech".to_string(),
-                    available: partner_ok,
-                    lock_reason: if partner_ok { None } else { Some("[Partner absent]".to_string()) },
+                    available,
+                    lock_reason,
                 });
             }
 
+            self.combat_actions.push(CombatMenuItem {
+                label: "Reload".to_string(),
+                cost_text: "+3 ammo".to_string(),
+                line_label: String::new(),
+                available: ammo < max_ammo,
+                lock_reason: if ammo < max_ammo { None } else { Some("[Full ammo]".to_string()) },
+            });
             self.combat_actions.push(CombatMenuItem {
                 label: "Take Cover".to_string(),
                 cost_text: "\u{2014}".to_string(),
@@ -577,6 +666,13 @@ impl App {
                 line_label: String::new(),
                 available: true,
                 lock_reason: None,
+            });
+            self.combat_actions.push(CombatMenuItem {
+                label: "Flee".to_string(),
+                cost_text: "\u{2014}".to_string(),
+                line_label: String::new(),
+                available: escapable,
+                lock_reason: if escapable { None } else { Some("[Cannot flee]".to_string()) },
             });
         }
     }
@@ -598,11 +694,17 @@ impl App {
             .or_else(|| living.first())
             .map(|e| e.id.clone());
 
+        if action.label == "Reload" {
+            return Some(CombatAction::Reload);
+        }
         if action.label == "Take Cover" {
             return Some(CombatAction::TakeCover);
         }
         if action.label == "Defend" {
             return Some(CombatAction::Defend);
+        }
+        if action.label == "Flee" {
+            return Some(CombatAction::Flee);
         }
         if action.line_label == "Duo Tech" {
             let duo_id = crate::types::DuoTechId::new(to_snake_case(&action.label));
@@ -622,9 +724,11 @@ impl App {
 
     /// After combat ends, return to scene flow.
     pub fn exit_combat(&mut self) {
-        // Apply pending encounter effects to state
+        // Apply pending encounter effects only if check_resolution() did not already finalize and apply them.
         if let Some(state) = &self.encounter_state {
-            self.store.apply_effects(&state.pending_effects);
+            if state.outcome.is_none() {
+                self.store.apply_effects(&state.pending_effects);
+            }
         }
 
         // Find the post-combat scene
@@ -844,16 +948,23 @@ fn build_enemy_action(state: &EncounterState, _entry: &crate::combat::engine::Tu
 }
 
 /// Check if a duo tech partner is active in the encounter.
-fn is_duo_partner_active(state: &EncounterState, _actor_id: &str, duo_id: &str) -> bool {
-    // Loaded Deck requires both galen and eli
-    match duo_id {
-        "loaded_deck" => {
-            let galen_up = state.party.iter().flatten().any(|m| m.id == "galen" && !m.down);
-            let eli_up = state.party.iter().flatten().any(|m| m.id == "eli" && !m.down);
-            galen_up && eli_up
-        }
-        _ => false,
+fn is_duo_partner_active(state: &EncounterState, actor_id: &str, duo_id: &str) -> bool {
+    let members = state
+        .duo_tech_registry
+        .get(&crate::types::DuoTechId::new(duo_id))
+        .map(|dt| (dt.members.0.0.as_str(), dt.members.1.0.as_str()))
+        .or_else(|| crate::combat::party_defs::duo_tech_members(duo_id));
+
+    let Some((member_a, member_b)) = members else {
+        return false;
+    };
+    if actor_id != member_a && actor_id != member_b {
+        return false;
     }
+
+    let a_active = state.party.iter().flatten().any(|m| m.id == member_a && !m.down && !m.panicked);
+    let b_active = state.party.iter().flatten().any(|m| m.id == member_b && !m.down && !m.panicked);
+    a_active && b_active
 }
 
 fn humanize_skill(id: &str) -> String {
@@ -872,19 +983,25 @@ fn humanize_skill(id: &str) -> String {
 
 fn skill_cost_text(id: &str) -> String {
     match id {
-        "quick_draw" => "1 ammo".to_string(),
-        "called_shot" | "snap_shot" => "1 ammo".to_string(),
-        "take_cover" | "duck" | "sprint" => "\u{2014}".to_string(),
-        "rally" => "3 nerve".to_string(),
-        "setup_shot" => "1 ammo".to_string(),
-        "overwatch" => "1 ammo".to_string(),
+        "quick_draw" | "called_shot" | "called_shot_basic" | "called_shot_precise"
+        | "snap_shot" | "steady_aim" | "setup_shot" | "overwatch" | "sidearm"
+        | "quick_hands" | "derringer" | "rifle_shot" | "shotgun" | "pistol" => "1 ammo".to_string(),
+        "take_cover" | "duck" | "sprint" | "grit" => "\u{2014}".to_string(),
+        "trail_eye" | "trail_sense" | "dirty_trick" | "smelling_salts" | "brace" | "gut_feeling" => "1 nerve".to_string(),
+        "cold_read" | "fast_talk" | "read_the_room" | "patch_up" | "treat_wounds"
+        | "tourniquet" | "steady_nerves" | "lariat" | "hymn" | "witness" | "rebuke"
+        | "initiative_read" => "2 nerve".to_string(),
+        "rally" | "bluff" | "sermon" | "party_command" => "3 nerve".to_string(),
+        "quick_fuse" => "1 ammo, 1 nerve".to_string(),
+        "double_down" | "demolish" => "1 ammo, 2 nerve".to_string(),
+        "throw_dynamite" => "1 ammo, 3 nerve".to_string(),
+        "judgment_shot" => "2 ammo, 4 nerve".to_string(),
         "dead_drop" => "2 ammo, 5 nerve".to_string(),
-        "sidearm" => "1 ammo".to_string(),
-        "fast_talk" => "2 nerve".to_string(),
-        "bluff" => "3 nerve".to_string(),
-        "dirty_trick" => "1 nerve".to_string(),
-        "patch_up" => "2 nerve".to_string(),
-        "loaded_deck" => "2 ammo, 4 nerve".to_string(),
+        // Duo techs
+        "loaded_deck" | "rope_and_shot" => "2 ammo, 4 nerve".to_string(),
+        "stay_with_me" | "second_opinion" | "sheltered_fire" => "1 ammo, 4 nerve".to_string(),
+        "fencepost_thunder" => "2 ammo, 5 nerve".to_string(),
+        "false_confession" => "5 nerve".to_string(),
         _ => "1 ammo".to_string(),
     }
 }

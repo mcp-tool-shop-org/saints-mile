@@ -83,8 +83,14 @@ pub enum EncounterPhase {
 pub struct EncounterState {
     /// Current phase of the encounter.
     pub phase: EncounterPhase,
+    /// Authored combat phases for multi-phase encounters.
+    pub phases: Vec<CombatPhase>,
     /// Which combat phase (for multi-phase encounters like the relay).
     pub combat_phase_index: usize,
+    /// Tracks whether any enemy was killed (HP=0) across all completed phases.
+    any_enemy_killed: bool,
+    /// Ensures end-of-encounter outcome effects are finalized only once.
+    effects_finalized: bool,
 
     /// Party combatants — always 4 slots. Empty slots are None.
     pub party: [Option<LiveCombatant>; 4],
@@ -490,44 +496,16 @@ impl EncounterState {
         // Build enemies from the first phase
         let first_phase = encounter.phases.first();
         let enemies: Vec<LiveCombatant> = first_phase
-            .map(|p| p.enemies.iter().enumerate().map(|(i, e)| LiveCombatant {
-                id: format!("{}_{}", e.id, i),
-                name: e.name.clone(),
-                side: CombatSide::Enemy,
-                hp: e.hp, max_hp: e.hp,
-                nerve: e.nerve, max_nerve: e.nerve,
-                ammo: 99, max_ammo: 99, // enemies don't track ammo the same way
-                speed: e.speed, accuracy: e.accuracy, damage: e.damage,
-                position: PositionState::Open,
-                wounds: Vec::new(),
-                panicked: false, down: false,
-                skills: Vec::new(), duo_techs: Vec::new(),
-                active_effects: Vec::new(),
-                bluff: e.bluff,
-                nerve_threshold: e.nerve_threshold,
-            }).collect())
+            .map(Self::spawn_phase_enemies)
             .unwrap_or_default();
 
         // Build NPC allies — use character-specific stats from encounter data
         let npc_allies: Vec<LiveNpc> = first_phase
-            .map(|p| p.npc_allies.iter().map(|n| LiveNpc {
-                combatant: LiveCombatant {
-                    id: n.character.0.clone(),
-                    name: n.character.0.clone(),
-                    side: CombatSide::NpcAlly,
-                    hp: n.hp, max_hp: n.hp,
-                    nerve: n.nerve, max_nerve: n.nerve,
-                    ammo: 99, max_ammo: 99,
-                    speed: n.speed, accuracy: n.accuracy, damage: n.damage,
-                    position: PositionState::Open,
-                    wounds: Vec::new(),
-                    panicked: false, down: false,
-                    skills: Vec::new(), duo_techs: Vec::new(),
-                    active_effects: Vec::new(),
-                    bluff: 0, nerve_threshold: 0,
-                },
-                behavior: n.behavior,
-            }).collect())
+            .map(Self::spawn_phase_npcs)
+            .unwrap_or_default();
+
+        let pending_effects: Vec<StateEffect> = first_phase
+            .map(|p| p.phase_effects.clone())
             .unwrap_or_default();
 
         // Build objectives — resolve behavior at construction time so the engine
@@ -550,7 +528,10 @@ impl EncounterState {
 
         EncounterState {
             phase,
+            phases: encounter.phases.clone(),
             combat_phase_index: 0,
+            any_enemy_killed: false,
+            effects_finalized: false,
             party,
             enemies,
             npc_allies,
@@ -564,13 +545,92 @@ impl EncounterState {
             standoff_result: None,
             objectives,
             terrain: encounter.terrain.clone(),
-            pending_effects: Vec::new(),
+            pending_effects,
             outcome: None,
             cover_assignments: HashMap::new(),
             cooldowns: HashMap::new(),
             combo_counter: HashMap::new(),
             terrain_modifiers: Vec::new(),
         }
+    }
+
+    fn spawn_phase_enemies(phase: &CombatPhase) -> Vec<LiveCombatant> {
+        phase.enemies.iter().enumerate().map(|(i, e)| LiveCombatant {
+            id: format!("{}_{}", e.id, i),
+            name: e.name.clone(),
+            side: CombatSide::Enemy,
+            hp: e.hp, max_hp: e.hp,
+            nerve: e.nerve, max_nerve: e.nerve,
+            ammo: 99, max_ammo: 99,
+            speed: e.speed, accuracy: e.accuracy, damage: e.damage,
+            position: PositionState::Open,
+            wounds: Vec::new(),
+            panicked: false, down: false,
+            skills: Vec::new(), duo_techs: Vec::new(),
+            active_effects: Vec::new(),
+            bluff: e.bluff,
+            nerve_threshold: e.nerve_threshold,
+        }).collect()
+    }
+
+    fn spawn_phase_npcs(phase: &CombatPhase) -> Vec<LiveNpc> {
+        phase.npc_allies.iter().map(|n| LiveNpc {
+            combatant: LiveCombatant {
+                id: n.character.0.clone(),
+                name: n.character.0.clone(),
+                side: CombatSide::NpcAlly,
+                hp: n.hp, max_hp: n.hp,
+                nerve: n.nerve, max_nerve: n.nerve,
+                ammo: 99, max_ammo: 99,
+                speed: n.speed, accuracy: n.accuracy, damage: n.damage,
+                position: PositionState::Open,
+                wounds: Vec::new(),
+                panicked: false, down: false,
+                skills: Vec::new(), duo_techs: Vec::new(),
+                active_effects: Vec::new(),
+                bluff: 0, nerve_threshold: 0,
+            },
+            behavior: n.behavior,
+        }).collect()
+    }
+
+    /// Whether there is another authored combat phase waiting after the current one.
+    pub fn has_next_phase(&self) -> bool {
+        self.combat_phase_index + 1 < self.phases.len()
+    }
+
+    /// Advance to the next combat phase: spawn its enemies and NPC allies,
+    /// record phase transition effects, and reset the turn queue for the new wave.
+    pub fn advance_combat_phase(&mut self) -> Option<&CombatPhase> {
+        if !self.has_next_phase() {
+            return None;
+        }
+        if self.enemies.iter().any(|e| e.down) {
+            self.any_enemy_killed = true;
+        }
+        self.combat_phase_index += 1;
+        let next_phase = &self.phases[self.combat_phase_index];
+        self.enemies = Self::spawn_phase_enemies(next_phase);
+        self.npc_allies = Self::spawn_phase_npcs(next_phase);
+
+        // Keep party cover assignments; clear stale enemy/NPC assignments.
+        let party_ids: Vec<String> = self.party.iter().flatten().map(|m| m.id.clone()).collect();
+        self.cover_assignments.retain(|id, _| party_ids.contains(id));
+
+        // Record phase transition effects (e.g. bale_dead in relay phase 2).
+        self.pending_effects.extend(next_phase.phase_effects.clone());
+
+        // Clear the turn queue so the next advance_turn() rebuilds it for the new wave.
+        self.turn_queue.clear();
+        self.current_turn = 0;
+
+        info!(
+            phase_index = self.combat_phase_index,
+            phase_id = %next_phase.id,
+            enemies = self.enemies.len(),
+            "advanced to next combat phase"
+        );
+        Some(&self.phases[self.combat_phase_index])
     }
 
     // ─── Standoff Resolution ───────────────────────────────────────
@@ -1147,18 +1207,36 @@ impl EncounterState {
 
     /// Check all objectives against current state.
     pub fn evaluate_objectives(&mut self) {
-        // Auto-victory: all enemies down or panicked
+        // Auto-defeat: all party members down (checked before phase transition)
+        let all_party_down = self.party.iter().flatten().all(|p| p.down);
+        if all_party_down {
+            self.phase = EncounterPhase::Resolved;
+            if self.outcome.is_none() {
+                self.outcome = Some(EncounterOutcome {
+                    result: EncounterResult::Defeat,
+                    effects: Vec::new(),
+                });
+            }
+            return;
+        }
+
+        // Auto-victory or multi-phase wave transition: all current enemies down or panicked
         let all_enemies_neutralized = self.enemies.iter().all(|e| e.down || e.panicked);
         if all_enemies_neutralized {
+            if self.has_next_phase() {
+                self.advance_combat_phase();
+                return;
+            }
+
             for obj in &mut self.objectives {
                 if obj.objective_type == ObjectiveType::Primary && obj.status == ObjectiveStatus::Active {
                     obj.status = ObjectiveStatus::Succeeded;
                 }
             }
 
-            // Resolve secondary objectives based on HOW enemies were neutralized
-            let _any_killed = self.enemies.iter().any(|e| e.down); // hp = 0
-            let all_broke = self.enemies.iter().all(|e| e.panicked && !e.down); // all nerve-broken, none killed
+            // Resolve secondary objectives based on HOW enemies were neutralized across all phases
+            let all_broke = !self.any_enemy_killed
+                && self.enemies.iter().all(|e| e.panicked && !e.down);
 
             for obj in &mut self.objectives {
                 if obj.objective_type == ObjectiveType::Secondary && obj.status == ObjectiveStatus::Active {
@@ -1183,44 +1261,58 @@ impl EncounterState {
                 }
             }
         }
-
-        // Auto-defeat: all party members down
-        let all_party_down = self.party.iter().flatten().all(|p| p.down);
-        if all_party_down {
-            self.outcome = Some(EncounterOutcome {
-                result: EncounterResult::Defeat,
-                effects: Vec::new(),
-            });
-        }
     }
 
     /// Check if the encounter is resolved.
     pub fn check_resolution(&mut self) -> Option<&EncounterOutcome> {
-        if self.outcome.is_some() {
-            return self.outcome.as_ref();
-        }
-
-        // Check if all primary objectives are resolved
-        let primaries: Vec<_> = self.objectives.iter()
-            .filter(|o| o.objective_type == ObjectiveType::Primary)
-            .collect();
-
-        if primaries.iter().all(|o| o.status == ObjectiveStatus::Succeeded) {
-            // Collect effects from succeeded objectives
-            let mut effects = Vec::new();
-            for obj in &self.objectives {
-                match obj.status {
-                    ObjectiveStatus::Succeeded => effects.extend(obj.success_consequence.clone()),
-                    ObjectiveStatus::Failed => effects.extend(obj.fail_consequence.clone()),
-                    ObjectiveStatus::Active => {}
+        if let Some(existing) = self.outcome.as_ref() {
+            if !self.effects_finalized {
+                let outcome_result = existing.result;
+                if matches!(outcome_result, EncounterResult::Defeat | EncounterResult::Fled) {
+                    for obj in &mut self.objectives {
+                        if obj.status == ObjectiveStatus::Active {
+                            obj.status = ObjectiveStatus::Failed;
+                        }
+                    }
                 }
-            }
 
-            self.outcome = Some(EncounterOutcome {
-                result: EncounterResult::Victory,
-                effects,
-            });
-            self.phase = EncounterPhase::Resolved;
+                let mut effects = self.pending_effects.clone();
+                for obj in &self.objectives {
+                    match obj.status {
+                        ObjectiveStatus::Succeeded => effects.extend(obj.success_consequence.clone()),
+                        ObjectiveStatus::Failed => effects.extend(obj.fail_consequence.clone()),
+                        ObjectiveStatus::Active => {}
+                    }
+                }
+                if let Some(outcome) = self.outcome.as_mut() {
+                    outcome.effects = effects;
+                }
+                self.phase = EncounterPhase::Resolved;
+                self.effects_finalized = true;
+            }
+        } else {
+            // Check if all primary objectives are resolved
+            let primaries: Vec<_> = self.objectives.iter()
+                .filter(|o| o.objective_type == ObjectiveType::Primary)
+                .collect();
+
+            if !primaries.is_empty() && primaries.iter().all(|o| o.status == ObjectiveStatus::Succeeded) {
+                let mut effects = self.pending_effects.clone();
+                for obj in &self.objectives {
+                    match obj.status {
+                        ObjectiveStatus::Succeeded => effects.extend(obj.success_consequence.clone()),
+                        ObjectiveStatus::Failed => effects.extend(obj.fail_consequence.clone()),
+                        ObjectiveStatus::Active => {}
+                    }
+                }
+
+                self.outcome = Some(EncounterOutcome {
+                    result: EncounterResult::Victory,
+                    effects,
+                });
+                self.phase = EncounterPhase::Resolved;
+                self.effects_finalized = true;
+            }
         }
 
         self.outcome.as_ref()

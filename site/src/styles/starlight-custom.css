@@ -1,5 +1,4 @@
-/* Saint's Mile — Cinder Amber Dual-Mode WCAG 2.1 AA Palette */
-:root,
+/* Saint's Mile — Cinder Amber Dual-Mode WCAG 2.2 AA Palette */
 :root[data-theme='dark'] {
   --sl-color-accent-low: #451a03;
   --sl-color-accent: #d97706;
@@ -20,9 +19,16 @@
   --sl-color-accent-low: #fef3c7;
   --sl-color-accent: #b45309;
   --sl-color-accent-high: #78350f;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f8fafc;
+  --sl-color-bg-sidebar: #f8fafc;
+  --sl-color-hairline: #cbd5e1;
+  --sl-color-hairline-light: #e2e8f0;
+  --sl-color-text: #18181b;
   --sl-color-text-accent: #78350f;
   --ec-frm-edBg: #f8fafc;
   --ec-frm-trmBg: #f8fafc;
+  --ec-frm-frameBoxShadowCssValue: none;
   --ec-brdCol: #cbd5e1;
 }
 
