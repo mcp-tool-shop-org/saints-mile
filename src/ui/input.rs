@@ -2,9 +2,7 @@
 
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};
 use crate::ui::mod_types::{App, AppScreen, InputResult, QuitOption, PauseOption};
-
-/// Number of save slots available. Centralizes the limit so it isn't scattered.
-const SAVE_SLOT_COUNT: usize = 3;
+use crate::ui::screens::save_load::{save_slot_names, SaveLoadMode};
 
 /// Handle a crossterm event. Returns what happened.
 pub fn handle_event(app: &mut App, event: Event) -> InputResult {
@@ -174,7 +172,11 @@ fn handle_save_load_key(app: &mut App, key: KeyEvent) -> InputResult {
             InputResult::None
         }
         KeyCode::Down | KeyCode::Char('j') => {
-            if app.save_cursor < SAVE_SLOT_COUNT.saturating_sub(1) {
+            let slot_count = match app.screen {
+                AppScreen::SaveLoad { mode } => save_slot_names(mode).len(),
+                _ => save_slot_names(SaveLoadMode::Save).len(),
+            };
+            if app.save_cursor < slot_count.saturating_sub(1) {
                 app.save_cursor += 1;
             }
             InputResult::None

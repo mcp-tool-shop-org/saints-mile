@@ -102,3 +102,12 @@ pub enum SaveLoadMode {
     Save,
     Load,
 }
+
+/// Ordered save slot names shown in the Save/Load screen.
+/// Save mode exposes the 3 manual slots; Load mode also exposes quicksave and autosave.
+pub fn save_slot_names(mode: SaveLoadMode) -> &'static [&'static str] {
+    match mode {
+        SaveLoadMode::Save => &["slot1", "slot2", "slot3"],
+        SaveLoadMode::Load => &["slot1", "slot2", "slot3", "quicksave", "autosave"],
+    }
+}

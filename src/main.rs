@@ -195,7 +195,7 @@ fn render(frame: &mut Frame, app: &App) {
             render_combat_outcome(frame, area, app);
         }
         AppScreen::SaveLoad { mode } => {
-            let slots = discover_save_slots(app.store.save_dir());
+            let slots = discover_save_slots(app.store.save_dir(), *mode);
             save_load::render_save_load(frame, area, *mode, &slots, app.save_cursor, app.delete_confirming);
         }
         AppScreen::ConfirmQuit { .. } => {
@@ -478,7 +478,11 @@ fn process_result(app: &mut App, result: InputResult) {
             app.delete_confirming = Some(idx);
         }
         InputResult::ConfirmDeleteSave(idx) => {
-            let slots = discover_save_slots(app.store.save_dir());
+            let mode = match app.screen {
+                AppScreen::SaveLoad { mode } => mode,
+                _ => SaveLoadMode::Load,
+            };
+            let slots = discover_save_slots(app.store.save_dir(), mode);
             if let Some(slot) = slots.get(idx) {
                 if slot.exists {
                     let save_dir = app.save_dir();
@@ -495,10 +499,14 @@ fn process_result(app: &mut App, result: InputResult) {
 }
 
 fn handle_save_load(app: &mut App, slot_index: usize) {
-    let slots = discover_save_slots(app.store.save_dir());
+    let mode = match app.screen {
+        AppScreen::SaveLoad { mode } => mode,
+        _ => return,
+    };
+    let slots = discover_save_slots(app.store.save_dir(), mode);
     if let Some(slot) = slots.get(slot_index) {
-        match &app.screen {
-            AppScreen::SaveLoad { mode: SaveLoadMode::Save } => {
+        match mode {
+            SaveLoadMode::Save => {
                 match app.store.save(&slot.name) {
                     Ok(_) => {
                         app.screen = AppScreen::Title;
@@ -508,7 +516,7 @@ fn handle_save_load(app: &mut App, slot_index: usize) {
                     }
                 }
             }
-            AppScreen::SaveLoad { mode: SaveLoadMode::Load } => {
+            SaveLoadMode::Load => {
                 let path = app.save_dir().join(format!("{}.ron", slot.name));
                 if !path.exists() {
                     app.show_error("Save slot is empty.".to_string());
@@ -521,15 +529,15 @@ fn handle_save_load(app: &mut App, slot_index: usize) {
                     }
                 }
             }
-            _ => {}
         }
     }
 }
 
-fn discover_save_slots(save_dir: &std::path::Path) -> Vec<SaveSlotInfo> {
-    (1..=3)
-        .map(|i| {
-            let name = format!("slot{}", i);
+fn discover_save_slots(save_dir: &std::path::Path, mode: SaveLoadMode) -> Vec<SaveSlotInfo> {
+    save_load::save_slot_names(mode)
+        .iter()
+        .map(|&slot_name| {
+            let name = slot_name.to_string();
             // Validate slot name contains only safe characters
             if !name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '-') {
                 return SaveSlotInfo { name, label: String::new(), exists: false };
@@ -664,5 +672,44 @@ mod resume_tests {
         let loaded = load_slot(&dir);
         assert!(matches!(loaded.screen, AppScreen::Error { .. }));
         assert_eq!(loaded.store.state().beat.0, "p1");
+    }
+
+    #[test]
+    fn load_menu_exposes_and_loads_quicksave_and_autosave() {
+        use crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};
+
+        let dir = TempDir::new().unwrap();
+        let mut app = App::new(dir.path().to_owned());
+        app.load_scene("cw_arrival");
+        app.quick_save();
+        app.enter_encounter("glass_arroyo");
+
+        let slots = discover_save_slots(dir.path(), SaveLoadMode::Load);
+        let names: Vec<&str> = slots.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(names, vec!["slot1", "slot2", "slot3", "quicksave", "autosave"]);
+        assert!(slots[3].exists, "quicksave should be discovered in load menu");
+        assert!(slots[4].exists, "autosave should be discovered in load menu");
+
+        // Navigate cursor down 3 times to quicksave and load it
+        let mut loader = App::new(dir.path().to_owned());
+        loader.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Load };
+        for _ in 0..3 {
+            handle_event(&mut loader, Event::Key(KeyEvent::new(KeyCode::Down, KeyModifiers::NONE)));
+        }
+        assert_eq!(loader.save_cursor, 3);
+        let cursor = loader.save_cursor;
+        handle_save_load(&mut loader, cursor);
+        assert_eq!(destination(&loader), "cw_arrival");
+
+        // Navigate cursor down 4 times to autosave and load it
+        let mut auto_loader = App::new(dir.path().to_owned());
+        auto_loader.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Load };
+        for _ in 0..4 {
+            handle_event(&mut auto_loader, Event::Key(KeyEvent::new(KeyCode::Down, KeyModifiers::NONE)));
+        }
+        assert_eq!(auto_loader.save_cursor, 4);
+        let auto_cursor = auto_loader.save_cursor;
+        handle_save_load(&mut auto_loader, auto_cursor);
+        assert_eq!(destination(&auto_loader), "glass_arroyo");
     }
 }
