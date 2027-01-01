@@ -21,7 +21,7 @@ use crate::scene::types::{Scene, SceneTransition};
 use crate::state::store::StateStore;
 use crate::state::settings::GameSettings;
 use crate::state::types::MemoryObject;
-use crate::types::AgePhase;
+use crate::types::{AgePhase, BeatId, FlagValue};
 
 use self::text_reveal::TextReveal;
 use self::screens::save_load::SaveLoadMode;
@@ -226,30 +226,76 @@ impl App {
         self.load_scene("prologue_poster");
     }
 
+    /// Old saves and dev fixtures use beat codes. New UI saves keep the exact
+    /// destination in the same string field because multiple scenes share a beat.
+    /// Quickstart enters a fresh scene. A saved scene already applied its effects.
+    pub fn open_position(&mut self, store: StateStore, entering: bool) {
+        let state = store.state();
+        let id = match state.beat.0.as_str() {
+            "p1" | "p2" => "prologue_poster",
+            "p3" => "eli_intro",
+            "p5" => "morrow_square",
+            "p6" => "ride_to_arroyo",
+            "p7" => "glass_arroyo",
+            "p8" => "campfire_choice",
+            "1a1" => "cw_arrival",
+            "1b1" => "cw_shooting_post",
+            "1b7" => "bandit_camp",
+            "1c1" => "cw_bitter_cut_dispatch",
+            "1c4" => "bitter_cut",
+            "2d1" => "convoy_join",
+            "2d1_wash" => "red_switch_wash",
+            "2d2" => "hollow_pump",
+            "2n2" => "night2_eli_walk",
+            "2d3" if state.flags.get("relay_survived") == Some(&FlagValue::Bool(true)) => "relay_triage",
+            "2d3" => "relay_arrival",
+            other => other,
+        };
+        if let Some(scene) = lookup_scene(id) {
+            self.store = store;
+            self.display_scene(scene, entering);
+        } else if let Some(encounter) = lookup_encounter(id) {
+            self.store = store;
+            self.begin_encounter(encounter);
+        } else {
+            self.show_error(format!("Unknown saved position: {id}"));
+        }
+    }
+
     /// Load a scene by ID and transition to the scene screen.
     pub fn load_scene(&mut self, scene_id: &str) {
         if let Some(scene) = lookup_scene(scene_id) {
-            let prepared = SceneRunner::prepare_scene(&scene, &self.store);
-            SceneRunner::apply_scene_effects(&scene, &mut self.store);
-
-            let line_lengths: Vec<usize> = prepared.lines.iter()
-                .map(|l| l.text.len())
-                .collect();
-
-            self.reveal = TextReveal::new(&line_lengths, prepared.pacing);
-            self.choice_cursor = 0;
-
-            let chapter_label = format_chapter(&self.store.state().chapter.0);
-            let location_label = format_location(&scene.location.0);
-
-            self.current_prepared = Some(prepared);
-            self.current_scene = Some(scene);
-            self.transition_frames = 3;
-            self.screen = AppScreen::Scene {
-                chapter_label,
-                location_label,
-            };
+            self.display_scene(scene, true);
         }
+    }
+
+    fn display_scene(&mut self, scene: Scene, entering: bool) {
+        self.store.state_mut().beat = BeatId::new(&scene.id.0);
+        self.encounter_def = None;
+        self.encounter_state = None;
+        self.standoff_ui = None;
+        let prepared = SceneRunner::prepare_scene(&scene, &self.store);
+        if entering {
+            SceneRunner::apply_scene_effects(&scene, &mut self.store);
+        }
+
+        let line_lengths: Vec<usize> = prepared.lines.iter()
+            .map(|l| l.text.len())
+            .collect();
+
+        self.reveal = TextReveal::new(&line_lengths, prepared.pacing);
+        self.choice_cursor = 0;
+
+        let chapter_label = format_chapter(&self.store.state().chapter.0);
+        let location_label = format_location(&scene.location.0);
+
+        self.current_prepared = Some(prepared);
+        self.current_scene = Some(scene);
+        self.transition_frames = 3;
+        self.screen = AppScreen::Scene {
+            chapter_label,
+            location_label,
+        };
     }
 
     /// Execute the selected choice and transition.
@@ -291,9 +337,6 @@ impl App {
     /// Enter an encounter by ID — set up standoff or combat.
     /// Auto-saves before combat begins.
     pub fn enter_encounter(&mut self, encounter_id: &str) {
-        // Auto-save before combat
-        let save_dir = self.save_dir();
-        let _ = crate::state::store::auto_save(self.store.state(), &save_dir);
         let encounter = lookup_encounter(encounter_id);
         if encounter.is_none() {
             // Fallback: skip to next scene if encounter not found
@@ -307,6 +350,15 @@ impl App {
             return;
         }
         let encounter = encounter.unwrap();
+        self.begin_encounter(encounter);
+        let _ = crate::state::store::auto_save(self.store.state(), self.store.save_dir());
+    }
+
+    fn begin_encounter(&mut self, encounter: Encounter) {
+        let encounter_id = encounter.id.0.as_str();
+        self.store.state_mut().beat = BeatId::new(encounter_id);
+        self.current_scene = None;
+        self.current_prepared = None;
 
         // Set the post-combat return scene
         self.post_combat_scene = post_combat_scene(encounter_id).map(|s| s.to_string());
@@ -644,7 +696,7 @@ impl App {
 
     /// Computed save directory — single source of truth for where saves live.
     pub fn save_dir(&self) -> std::path::PathBuf {
-        dirs_next_or_default()
+        self.store.save_dir().to_path_buf()
     }
 
     pub fn quick_save(&self) {
@@ -889,12 +941,6 @@ fn format_location(id: &str) -> String {
         })
         .collect::<Vec<_>>()
         .join(" ")
-}
-
-fn dirs_next_or_default() -> std::path::PathBuf {
-    std::env::current_dir()
-        .unwrap_or_else(|_| std::path::PathBuf::from("."))
-        .join("saves")
 }
 
 // ─── Campaign Flow Tables ─────────────────────────────────────────
