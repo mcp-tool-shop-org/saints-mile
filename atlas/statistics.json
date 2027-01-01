@@ -81,7 +81,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -100,7 +100,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -124,13 +124,23 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 9,
-        "lines": 52,
+        "commits": 1,
+        "lines": 19,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 10,
+        "lines": 71,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 9,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 170,
         "path": ".github/workflows/release-binaries.yml"
       },
       {
@@ -139,44 +149,374 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 7,
-        "lines": 200,
-        "path": "atlas/README.md"
+        "commits": 1,
+        "lines": 4,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 2,
+        "lines": 31,
+        "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
-        "lines": 26,
+        "lines": 36,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "Cargo.toml"
+      },
+      {
+        "commits": 2,
+        "lines": 2,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 8,
+        "lines": 237,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 2,
+        "lines": 30,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 676,
+        "commits": 8,
+        "lines": 850,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 2924,
+        "commits": 8,
+        "lines": 3053,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 7508,
+        "commits": 8,
+        "lines": 8281,
         "path": "atlas/structure.json"
       },
       {
         "commits": 1,
-        "lines": 5,
+        "lines": 22,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "fuzz/fuzz_targets/fuzz_target_1.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 7077,
+        "commits": 5,
+        "lines": 7207,
         "path": "site/package-lock.json"
+      },
+      {
+        "commits": 2,
+        "lines": 12,
+        "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "site/public/favicon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "site/src/components/Search.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "site/src/components/SiteTitle.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "site/src/content/docs/handbook/beginners.md"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "site/src/content/docs/handbook/index.md"
+      },
+      {
+        "commits": 1,
+        "lines": 61,
+        "path": "site/src/pages/404.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 139,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/combat/convoy.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/combat/crowd.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 189,
+        "path": "src/combat/engine.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "src/combat/environment.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "src/combat/party_defs.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/combat/reckoning.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/content/builders.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/content/cedar_wake.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/content/long_wire.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/content/prologue.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/content/ropehouse_blood.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/content/saints_mile_again.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/content/saints_mile_convoy.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/dev/fixtures.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/dev/quickstart.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "src/scene/runner.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/state/ending.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/state/evidence.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "src/state/settings.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 64,
+        "path": "src/state/store.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "src/state/types.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "src/ui/input.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "src/ui/mod.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "src/ui/screens/combat.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "src/ui/screens/crowd.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "src/ui/screens/escort.rs"
       },
       {
         "commits": 1,
         "lines": 6,
-        "path": "site/package.json"
+        "path": "src/ui/screens/reckoning.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 10,
+        "path": "src/ui/screens/scene.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/ui/screens/standoff.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "src/ui/screens/status.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "src/ui/screens/transmission.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 190,
+        "path": "src/ui/widgets/dialogue.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "tests/adult_act_end.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "tests/black_willow.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "tests/burned_mission.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "tests/cedar_wake.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/common/mod.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/deadwater_trial.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "tests/feature_wave1.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/feature_wave3.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "tests/feature_wave4.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "tests/full_playthrough.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/fuse_country.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 181,
+        "path": "tests/fuzz_regression.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "tests/iron_ledger.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "tests/morrow_crossing.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "tests/pressure_encounters.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/ropehouse_blood.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "tests/saints_mile_convoy.rs"
       }
     ]
   },
@@ -184,9 +524,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T10:41:51.432Z",
+  "generatedAt": "2027-01-01T09:28:18.051Z",
   "generatedFrom": {
-    "commit": "caf565c79afb1c29f86f27ffb01cfcfcd16a46fd"
+    "commit": "d5bd15ab5159fce75dcafc58f82f36a9d31c056d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -269,7 +609,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 44.5,
+    "appliedChangesetLimit": 45.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -278,16 +618,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:36:32-05:00",
-    "inScopeFiles": 178,
+    "headDate": "2026-12-27T18:06:45-05:00",
+    "inScopeFiles": 182,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 11,
+    "qualifyingCommits": 14,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:36:32.000Z",
+    "since": "2026-06-30T23:06:45.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

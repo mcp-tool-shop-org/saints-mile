@@ -26,6 +26,32 @@ type Term = Terminal<CrosstermBackend<io::Stdout>>;
 
 fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().collect();
+    let save_dir = std::env::current_dir()
+        .unwrap_or_else(|_| std::path::PathBuf::from("."))
+        .join("saves");
+
+    let Some(mut app) = app_from_args(&args, save_dir) else {
+        return Ok(());
+    };
+
+    enable_raw_mode()?;
+    let mut stdout = io::stdout();
+    execute!(stdout, EnterAlternateScreen)?;
+    let backend = CrosstermBackend::new(stdout);
+    let mut terminal = Terminal::new(backend)?;
+
+    let tick_rate = Duration::from_millis(50);
+    let result = run_loop(&mut terminal, &mut app, tick_rate);
+
+    disable_raw_mode()?;
+    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
+    terminal.show_cursor()?;
+
+    result
+}
+
+// Resolve the initial screen before taking over the terminal.
+fn app_from_args(args: &[String], save_dir: std::path::PathBuf) -> Option<App> {
     let mut quickstart_point: Option<JumpPoint> = None;
 
     let mut i = 1;
@@ -33,7 +59,7 @@ fn main() -> Result<()> {
         match args[i].as_str() {
             "--version" | "-V" => {
                 println!("saints-mile {}", VERSION);
-                return Ok(());
+                return None;
             }
             "--help" | "-h" => {
                 println!("saints-mile v{}\n", VERSION);
@@ -49,7 +75,7 @@ fn main() -> Result<()> {
                 println!("  BitterCutFight    Ch1 Bitter Cut fight");
                 println!("  ConvoyStart       Ch2 convoy join");
                 println!("  RelayRescue       Ch2 relay triage");
-                return Ok(());
+                return None;
             }
             "--quickstart" => {
                 i += 1;
@@ -70,34 +96,12 @@ fn main() -> Result<()> {
         i += 1;
     }
 
-    enable_raw_mode()?;
-    let mut stdout = io::stdout();
-    execute!(stdout, EnterAlternateScreen)?;
-    let backend = CrosstermBackend::new(stdout);
-    let mut terminal = Terminal::new(backend)?;
-
-    let save_dir = std::env::current_dir()
-        .unwrap_or_else(|_| std::path::PathBuf::from("."))
-        .join("saves");
-
-    let mut app = App::new(save_dir.clone());
-
-    // If quickstart requested, inject the jump point state
+    let mut app = App::new(save_dir);
     if let Some(jump) = quickstart_point {
-        let state = jump.create_state();
-        app.store = StateStore::from_state(state, &save_dir);
-        let beat = app.store.state().beat.0.clone();
-        app.load_scene(&beat);
+        let store = StateStore::from_state(jump.create_state(), app.save_dir());
+        app.open_position(store, true);
     }
-
-    let tick_rate = Duration::from_millis(50);
-    let result = run_loop(&mut terminal, &mut app, tick_rate);
-
-    disable_raw_mode()?;
-    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
-    terminal.show_cursor()?;
-
-    result
+    Some(app)
 }
 
 /// Parse a quickstart jump point name (case-insensitive).
@@ -107,6 +111,9 @@ fn parse_jump_point(name: &str) -> Option<JumpPoint> {
         "prologuearroyo" => Some(JumpPoint::PrologueArroyo),
         "prologuecampfire" => Some(JumpPoint::PrologueCampfire),
         "cedarwakestart" => Some(JumpPoint::CedarWakeStart),
+        "cedarwakeshootingpost" => Some(JumpPoint::CedarWakeShootingPost),
+        "cedarwakebanditcamp" => Some(JumpPoint::CedarWakeBanditCamp),
+        "convoynight2" => Some(JumpPoint::ConvoyNight2),
         "bittercutfight" => Some(JumpPoint::BitterCutFight),
         "bittercutdispatch" => Some(JumpPoint::BitterCutDispatch),
         "convoystart" => Some(JumpPoint::ConvoyStart),
@@ -188,7 +195,7 @@ fn render(frame: &mut Frame, app: &App) {
             render_combat_outcome(frame, area, app);
         }
         AppScreen::SaveLoad { mode } => {
-            let slots = discover_save_slots();
+            let slots = discover_save_slots(app.store.save_dir());
             save_load::render_save_load(frame, area, *mode, &slots, app.save_cursor, app.delete_confirming);
         }
         AppScreen::ConfirmQuit { .. } => {
@@ -471,7 +478,7 @@ fn process_result(app: &mut App, result: InputResult) {
             app.delete_confirming = Some(idx);
         }
         InputResult::ConfirmDeleteSave(idx) => {
-            let slots = discover_save_slots();
+            let slots = discover_save_slots(app.store.save_dir());
             if let Some(slot) = slots.get(idx) {
                 if slot.exists {
                     let save_dir = app.save_dir();
@@ -488,7 +495,7 @@ fn process_result(app: &mut App, result: InputResult) {
 }
 
 fn handle_save_load(app: &mut App, slot_index: usize) {
-    let slots = discover_save_slots();
+    let slots = discover_save_slots(app.store.save_dir());
     if let Some(slot) = slots.get(slot_index) {
         match &app.screen {
             AppScreen::SaveLoad { mode: SaveLoadMode::Save } => {
@@ -508,11 +515,7 @@ fn handle_save_load(app: &mut App, slot_index: usize) {
                     return;
                 }
                 match saints_mile::state::store::StateStore::load(&path) {
-                    Ok(loaded) => {
-                        app.store = loaded;
-                        let beat = app.store.state().beat.0.clone();
-                        app.load_scene(&beat);
-                    }
+                    Ok(loaded) => app.open_position(loaded, false),
                     Err(e) => {
                         app.show_error(format!("Load failed: {}", e));
                     }
@@ -523,11 +526,7 @@ fn handle_save_load(app: &mut App, slot_index: usize) {
     }
 }
 
-fn discover_save_slots() -> Vec<SaveSlotInfo> {
-    let save_dir = std::env::current_dir()
-        .unwrap_or_else(|_| std::path::PathBuf::from("."))
-        .join("saves");
-
+fn discover_save_slots(save_dir: &std::path::Path) -> Vec<SaveSlotInfo> {
     (1..=3)
         .map(|i| {
             let name = format!("slot{}", i);
@@ -538,7 +537,7 @@ fn discover_save_slots() -> Vec<SaveSlotInfo> {
             let path = save_dir.join(format!("{}.ron", name));
             // Validate resolved path is within the save directory
             if let (Ok(canonical_dir), Ok(canonical_path)) = (
-                std::fs::canonicalize(&save_dir),
+                std::fs::canonicalize(save_dir),
                 std::fs::canonicalize(&path),
             ) {
                 if !canonical_path.starts_with(&canonical_dir) {
@@ -562,4 +561,108 @@ fn discover_save_slots() -> Vec<SaveSlotInfo> {
             SaveSlotInfo { name, label, exists }
         })
         .collect()
+}
+
+#[cfg(test)]
+mod resume_tests {
+    use super::*;
+    use saints_mile::types::ReputationAxis;
+    use tempfile::TempDir;
+
+    fn destination(app: &App) -> &str {
+        match app.screen {
+            AppScreen::Scene { .. } => &app.current_scene.as_ref().unwrap().id.0,
+            AppScreen::Standoff | AppScreen::Combat => &app.encounter_def.as_ref().unwrap().id.0,
+            _ => panic!("no playable destination for {}", app.store.state().beat),
+        }
+    }
+
+    fn load_slot(dir: &TempDir) -> App {
+        let mut app = App::new(dir.path().to_owned());
+        app.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Load };
+        handle_save_load(&mut app, 0);
+        app
+    }
+
+    #[test]
+    fn quickstart_and_slot_resume_reach_the_same_destination() {
+        for (name, expected) in [
+            ("Prologue", "prologue_poster"),
+            ("PrologueArroyo", "glass_arroyo"),
+            ("PrologueCampfire", "campfire_choice"),
+            ("CedarWakeStart", "cw_arrival"),
+            ("CedarWakeShootingPost", "cw_shooting_post"),
+            ("CedarWakeBanditCamp", "bandit_camp"),
+            ("BitterCutDispatch", "cw_bitter_cut_dispatch"),
+            ("BitterCutFight", "bitter_cut"),
+            ("ConvoyStart", "convoy_join"),
+            ("RedSwitchWash", "red_switch_wash"),
+            ("HollowPump", "hollow_pump"),
+            ("ConvoyNight2", "night2_eli_walk"),
+            ("RelayArrival", "relay_arrival"),
+            ("RelayRescue", "relay_triage"),
+            ("RelayTriage", "relay_triage"),
+        ] {
+            let dir = TempDir::new().unwrap();
+            let args = ["saints-mile".into(), "--quickstart".into(), name.into()];
+            let app = app_from_args(&args, dir.path().to_owned()).unwrap();
+            let mut terminal = Terminal::new(ratatui::backend::TestBackend::new(100, 32)).unwrap();
+            terminal.draw(|frame| render(frame, &app)).unwrap();
+            assert_eq!(destination(&app), expected, "{name}");
+            app.store.save("slot1").unwrap();
+            assert_eq!(destination(&load_slot(&dir)), expected, "{name}");
+        }
+    }
+
+    #[test]
+    fn loading_an_existing_beat_save_enters_the_scene() {
+        let dir = TempDir::new().unwrap();
+        for (jump, expected) in [
+            (JumpPoint::PrologueStart, "prologue_poster"),
+            (JumpPoint::BitterCutFight, "bitter_cut"),
+            (JumpPoint::RelayArrival, "relay_arrival"),
+            (JumpPoint::RelayTriage, "relay_triage"),
+        ] {
+            StateStore::from_state(jump.create_state(), dir.path()).save("slot1").unwrap();
+            assert_eq!(destination(&load_slot(&dir)), expected);
+        }
+        assert!(!dir.path().join("autosave.ron").exists());
+    }
+
+    #[test]
+    fn slot_records_the_scene_without_reapplying_entry_effects() {
+        let dir = TempDir::new().unwrap();
+        let mut app = App::new(dir.path().to_owned());
+        app.load_scene("return_town_direct");
+        app.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Save };
+        handle_save_load(&mut app, 0);
+        let loaded = load_slot(&dir);
+        assert_eq!(destination(&loaded), "return_town_direct");
+        assert_eq!(loaded.store.state().reputation.get(ReputationAxis::TownLaw), 5);
+    }
+
+    #[test]
+    fn precombat_autosave_restores_the_encounter_in_the_stores_directory() {
+        let dir = TempDir::new().unwrap();
+        let mut app = App::new(dir.path().to_owned());
+        app.new_game();
+        app.enter_encounter("glass_arroyo");
+        let path = dir.path().join("autosave.ron");
+        let before = std::fs::read(&path).unwrap();
+        let mut restored = App::new(dir.path().to_owned());
+        restored.open_position(StateStore::load(&path).unwrap(), false);
+        assert_eq!(destination(&restored), "glass_arroyo");
+        assert_eq!(std::fs::read(path).unwrap(), before);
+    }
+
+    #[test]
+    fn an_unknown_position_reports_an_error_without_replacing_the_active_game() {
+        let dir = TempDir::new().unwrap();
+        let mut store = StateStore::new_game(dir.path());
+        store.state_mut().beat = saints_mile::types::BeatId::new("not_a_destination");
+        store.save("slot1").unwrap();
+        let loaded = load_slot(&dir);
+        assert!(matches!(loaded.screen, AppScreen::Error { .. }));
+        assert_eq!(loaded.store.state().beat.0, "p1");
+    }
 }
