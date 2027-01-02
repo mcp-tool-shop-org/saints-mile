@@ -1,23 +1,19 @@
 # saints-mile: how it works
 
-Mapped at 2027-01-02 from commit 1e2eb47 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 94c938d by Atlas 1.28.0.
 
 ## What this is
 
-7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
+7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
 
-## What changed since 2027-01-01 (d5bd15a)
+## What changed since 2027-01-02 (1e2eb47)
 
-- CI now also runs tests/combat_p1_fixes.rs and tests/wave_g19_remediation.rs.
-- In src/main.rs, `main` gained a step, `save_slot_names`, before `read_bounded_regular_file`.
-- In src/main.rs, `main` gained a step, `read_bounded_regular_file`, before `render_save_load`.
-- In src/ui/input.rs, `handle_event` gained a step, `save_slot_names`, before `ConfirmSaveLoad`.
-- And 1 more change to the order of work.
-- 2 files added and 11 changed content, across 3 parts.
+- CI now also runs site/astro.config.mjs and site/src/.
+- 2 files changed content, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs src/combat/convoy.rs, src/combat/crowd.rs, src/combat/engine.rs and 48 more; checks src/lib.rs.
+1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs site/astro.config.mjs, site/src/, src/combat/convoy.rs and 50 more; checks src/lib.rs.
 2. **Release Binaries.** When a tag matching `v*` is pushed; or by hand. Runs msix/gen-assets.mjs; builds src/main.rs; checks src/lib.rs.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`19 21 * * 6`), Saturday at 21:19 UTC; or by hand. Runs no file this map can see.
@@ -26,7 +22,7 @@ Mapped at 2027-01-02 from commit 1e2eb47 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs 14 files in src and 37 files in tests; it checks src/lib.rs in src.
+1. The workflow runs site/astro.config.mjs and site/src/ in the site, 14 files in src, and 37 files in tests; it checks src/lib.rs in src.
 
 ## Who reads the results
 
@@ -47,6 +43,7 @@ CI writes nothing this map can see.
 ## What breaks what
 
 - **src** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
+- **the site** is imported by no other part and sits on the path of 2 doors.
 - **msix/Assets/** is written by msix and read by msix; a hand edit reaches every reader.
 
 ## What tends to change together
@@ -79,7 +76,7 @@ People write .github/, the repository root and site/. Nothing in this repository
 
 ## Where to start
 
-Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to src/dev/event_log.rs, src/state/settings.rs, src/state/store.rs and src/state/types.rs; this map records no order among them, so the path ends there. This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests and checks.
+Start at fuzz/fuzz_targets/fuzz_target_1.rs, which leads on to src/dev/event_log.rs, src/state/settings.rs, src/state/store.rs and src/state/types.rs; this map records no order among them, so the path ends there. This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.
 
 ## What this map cannot see
 

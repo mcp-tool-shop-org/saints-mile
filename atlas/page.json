@@ -18,6 +18,14 @@
       "partLabel": "src"
     },
     {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
+    },
+    {
       "kind": "place",
       "readers": [
         "msix"
@@ -30,59 +38,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 11,
+      "changed": 2,
       "moved": 0,
-      "parts": 3,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs tests/combat_p1_fixes.rs and tests/wave_g19_remediation.rs.",
+        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "tests/combat_p1_fixes.rs",
-          "tests/wave_g19_remediation.rs"
+          "site/astro.config.mjs",
+          "site/src/"
         ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/main.rs, `main` gained a step, `save_slot_names`, before `read_bounded_regular_file`.",
-        "subjects": [
-          "src/main.rs"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/main.rs, `main` gained a step, `read_bounded_regular_file`, before `render_save_load`.",
-        "subjects": [
-          "src/main.rs"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/ui/input.rs, `handle_event` gained a step, `save_slot_names`, before `ConfirmSaveLoad`.",
-        "subjects": [
-          "src/ui/input.rs"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "And 1 more change to the order of work.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 11 changed content, across 3 parts.",
+        "sentence": "2 files changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d5bd15ab5159fce75dcafc58f82f36a9d31c056d",
-      "generatedAt": "2027-01-01T09:28:18.051Z"
+      "commit": "1e2eb4791e8ff953bb0ef8afd472e06a5945d338",
+      "generatedAt": "2027-01-02T12:09:01.601Z"
     },
     "unchanged": false
   },
@@ -91,9 +73,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1e2eb4791e8ff953bb0ef8afd472e06a5945d338",
+  "commit": "94c938d8a5f5527cd4ed08713863ccf9e6749fd9",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
+  "derived": "7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -108,6 +90,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 8
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 74
@@ -119,6 +106,8 @@
         }
       ],
       "runs": [
+        "site/astro.config.mjs",
+        "site/src/",
         "src/combat/convoy.rs",
         "src/combat/crowd.rs",
         "src/combat/engine.rs",
@@ -171,8 +160,8 @@
         "tests/version.rs",
         "tests/wave_g19_remediation.rs"
       ],
-      "runsCount": 51,
-      "runsMore": 48,
+      "runsCount": 53,
+      "runsMore": 50,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -353,7 +342,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T12:09:01.601Z",
+  "generatedAt": "2027-01-02T14:01:13.461Z",
   "limits": [
     "1 import could not be resolved: `msix/resize-logo.mjs` imports `sharp`, which is not declared.",
     "6 writes go to a path their caller passes, not to this repository.",
@@ -378,7 +367,7 @@
   "startHere": [
     "fuzz/fuzz_targets/fuzz_target_1.rs"
   ],
-  "startReason": "This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests and checks.",
+  "startReason": "This path follows fuzz_target_1 (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "startStop": {
     "files": [
       "src/dev/event_log.rs",
