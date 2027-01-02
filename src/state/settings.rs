@@ -58,7 +58,10 @@ impl GameSettings {
             return Self::default();
         }
 
-        match std::fs::read_to_string(&path) {
+        match crate::state::store::read_bounded_regular_file(
+            &path,
+            crate::state::store::MAX_SETTINGS_FILE_BYTES,
+        ) {
             Ok(contents) => Self::parse_ron(&contents).unwrap_or_default(),
             Err(_) => Self::default(),
         }
@@ -70,6 +73,7 @@ impl GameSettings {
             .with_context(|| format!("failed to create save directory: {}", save_dir.display()))?;
 
         let path = save_dir.join(SETTINGS_FILE);
+        crate::state::store::ensure_not_symlink(&path)?;
         let serialized = ron::ser::to_string_pretty(self, ron::ser::PrettyConfig::default())
             .context("failed to serialize settings")?;
 

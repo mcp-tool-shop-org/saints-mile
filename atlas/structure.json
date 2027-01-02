@@ -379,11 +379,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "e5f3e648832a77ee11affac196b0da8b9fde93c32c3a110a5290f5eabce4029f",
+          "hash": "0216090daa8a85b992f41c14b22fad50628a294e24753b4e60cb32907df334d9",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "f0ca948891a5198ad8f89167407e2a17a969adb4063bb58cdd0a11b1c24ad4c1",
+          "hash": "b4e8172ab9604d0466e9a816c90c3043f9e469f9bc97ae66b600755a5bc551e2",
           "path": "site/package.json"
         },
         {
@@ -666,7 +666,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a94b300cb5148e61f71495795b109f544adc650ce7780c67598a20cdb30cda0",
+          "hash": "298e06d9477ca98cd5d15cb80de14e93de7184768d1f1a2ef0d159ec1b4592f2",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -714,7 +714,7 @@
           "testsInside": true
         },
         {
-          "hash": "8152d1e0df5c226d5560cd7a180c1a3fb662c31e90e73ab3d6ee04e99402b682",
+          "hash": "89f916456be0c167273f39558a07a4c24554a318b3195d80cf49ce914fca0e51",
           "importOrder": [
             "src/combat/types.rs",
             "src/types.rs",
@@ -771,18 +771,23 @@
             "ch3_party_pre_ada",
             "ch4_party",
             "ch5_roster",
+            "default_duo_tech_registry",
+            "default_skill_registry",
+            "duo_tech_members",
             "eli_adult",
             "galen",
             "lucien",
             "miriam",
             "rosa"
           ],
-          "hash": "198fd50daf69558eb09c81d01f9a4977cfa23f4d1e8be2e5fe9963306a3e4afe",
+          "hash": "8614d0fa4c4238d74a4519139b4b769d2a04f8921775b10b961d4c0d8298409a",
           "importOrder": [
             "src/types.rs",
-            "src/combat/types.rs"
+            "src/combat/types.rs",
+            "src/combat/engine.rs"
           ],
           "importsFiles": [
+            "src/combat/engine.rs",
             "src/combat/types.rs",
             "src/types.rs"
           ],
@@ -1470,25 +1475,25 @@
             {
               "in": "process_result",
               "kind": "match-err",
-              "line": 485
+              "line": 489
             },
             {
               "in": "handle_save_load",
               "kind": "match-err",
-              "line": 506
+              "line": 514
             },
             {
               "in": "handle_save_load",
               "kind": "match-err",
-              "line": 519
+              "line": 527
             },
             {
               "in": "discover_save_slots",
               "kind": "match-err",
-              "line": 556
+              "line": 567
             }
           ],
-          "hash": "35fd9d3744cf1f88676c8cfacccf4e807c7f40ac16ce62ebfbf15d3f43e5ca9a",
+          "hash": "b351dcfc2cf7b91fb40f1376a376edfc7cb817887968fd78201df083dce43728",
           "importsFiles": [
             "src/combat/engine.rs",
             "src/dev/quickstart.rs",
@@ -1804,6 +1809,22 @@
                   "via": "render_combat_outcome"
                 },
                 {
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
                   "inner": [
                     {
                       "line": 41,
@@ -1921,7 +1942,7 @@
                   "inner": [
                     {
                       "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                      "line": 227,
+                      "line": 229,
                       "name": "all",
                       "receiver": "QuitOption",
                       "target": {
@@ -1931,7 +1952,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                      "line": 242,
+                      "line": 244,
                       "name": "ConfirmQuitOption",
                       "receiver": "InputResult",
                       "target": {
@@ -1941,7 +1962,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                      "line": 197,
+                      "line": 199,
                       "name": "all",
                       "receiver": "PauseOption",
                       "target": {
@@ -1951,7 +1972,7 @@
                     },
                     {
                       "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                      "line": 212,
+                      "line": 214,
                       "name": "ConfirmPauseOption",
                       "receiver": "InputResult",
                       "target": {
@@ -1960,7 +1981,7 @@
                       "via": "handle_pause_key"
                     },
                     {
-                      "line": 108,
+                      "line": 106,
                       "name": "ConfirmChoice",
                       "receiver": "InputResult",
                       "target": {
@@ -1969,7 +1990,7 @@
                       "via": "handle_scene_key"
                     },
                     {
-                      "line": 119,
+                      "line": 117,
                       "name": "StandoffCyclePosture",
                       "receiver": "InputResult",
                       "target": {
@@ -1978,7 +1999,7 @@
                       "via": "handle_standoff_key"
                     },
                     {
-                      "line": 121,
+                      "line": 119,
                       "name": "StandoffCycleFocus",
                       "receiver": "InputResult",
                       "target": {
@@ -1987,7 +2008,7 @@
                       "via": "handle_standoff_key"
                     },
                     {
-                      "line": 138,
+                      "line": 136,
                       "name": "CombatCycleAction",
                       "receiver": "InputResult",
                       "target": {
@@ -1996,7 +2017,7 @@
                       "via": "handle_combat_key"
                     },
                     {
-                      "line": 140,
+                      "line": 138,
                       "name": "CombatCycleTarget",
                       "receiver": "InputResult",
                       "target": {
@@ -2006,7 +2027,7 @@
                     },
                     {
                       "branch": "let Some(slot_idx) = app.delete_confirming",
-                      "line": 161,
+                      "line": 159,
                       "name": "ConfirmDeleteSave",
                       "receiver": "InputResult",
                       "target": {
@@ -2015,17 +2036,16 @@
                       "via": "handle_save_load_key"
                     },
                     {
-                      "line": 182,
-                      "name": "ConfirmSaveLoad",
-                      "receiver": "InputResult",
+                      "line": 176,
+                      "name": "save_slot_names",
                       "target": {
-                        "file": "src/ui/mod.rs"
+                        "file": "src/ui/screens/save_load.rs"
                       },
                       "via": "handle_save_load_key"
                     },
                     {
-                      "line": 183,
-                      "name": "RequestDeleteSave",
+                      "line": 184,
+                      "name": "ConfirmSaveLoad",
                       "receiver": "InputResult",
                       "target": {
                         "file": "src/ui/mod.rs"
@@ -2033,6 +2053,7 @@
                       "via": "handle_save_load_key"
                     }
                   ],
+                  "innerTruncated": true,
                   "line": 134,
                   "name": "handle_event",
                   "target": {
@@ -2041,7 +2062,7 @@
                   "via": "run_loop"
                 },
                 {
-                  "line": 517,
+                  "line": 525,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2049,7 +2070,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 485,
+                  "line": 489,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2145,6 +2166,22 @@
                   "via": "render_combat_outcome"
                 },
                 {
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
                   "line": 199,
                   "name": "render_save_load",
                   "target": {
@@ -2201,7 +2238,7 @@
                   }
                 },
                 {
-                  "line": 517,
+                  "line": 525,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2209,7 +2246,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 485,
+                  "line": 489,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2273,6 +2310,22 @@
                     "file": "src/ui/theme.rs"
                   },
                   "via": "render_combat_outcome"
+                },
+                {
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
                 },
                 {
                   "line": 199,
@@ -2366,7 +2419,23 @@
             {
               "calls": [
                 {
-                  "line": 517,
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 525,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2374,7 +2443,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 485,
+                  "line": 489,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2389,7 +2458,23 @@
             {
               "calls": [
                 {
-                  "line": 517,
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 525,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2400,6 +2485,28 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handle_save_load"
+            },
+            {
+              "calls": [
+                {
+                  "line": 537,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  }
+                },
+                {
+                  "line": 556,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "discover_save_slots"
             }
           ],
           "testsInside": true
@@ -2574,36 +2681,56 @@
             {
               "in": "load",
               "kind": "match-err",
-              "line": 63
+              "line": 66
             }
           ],
-          "hash": "8f02df389ff67c02afc8edde701d6ce2bb48479f2576d9a82aae0e5910f43352",
+          "hash": "d66bd6bfbc844eb04d130789e714b9ddef5c61d4aa614c662cb13e81c9a1300b",
+          "importsFiles": [
+            "src/state/store.rs"
+          ],
           "path": "src/state/settings.rs",
           "testsInside": true
         },
         {
           "exports": [
             "auto_save",
-            "is_valid_slot_name"
+            "ensure_not_symlink",
+            "is_valid_slot_name",
+            "read_bounded_regular_file"
           ],
           "failurePaths": [
             {
-              "in": "delete_save",
+              "in": "ensure_not_symlink",
+              "kind": "match-err",
+              "line": 71
+            },
+            {
+              "in": "ensure_not_symlink",
+              "kind": "match-err",
+              "line": 72
+            },
+            {
+              "in": "ensure_not_symlink",
               "kind": "err",
-              "line": 183
+              "line": 72
             },
             {
               "in": "delete_save",
               "kind": "err",
-              "line": 187
+              "line": 245
             },
             {
               "in": "delete_save",
               "kind": "err",
-              "line": 195
+              "line": 249
+            },
+            {
+              "in": "delete_save",
+              "kind": "err",
+              "line": 257
             }
           ],
-          "hash": "82dc52d53117e5a9ce49461c814d54345b30309ca46c4c665a6f1c9ba3db48ad",
+          "hash": "506a6ae1786d6c649db4fd5b6e71fdd70cc8c23e05e159e2b0733db129b8fcfe",
           "importOrder": [
             "src/state/types.rs",
             "src/scene/types.rs",
@@ -2646,9 +2773,10 @@
           "exports": [
             "handle_event"
           ],
-          "hash": "c0e170a93fdf259b308db7404de0f5db75078b080f577932729efd1c16f61849",
+          "hash": "197f7a57890759a1ed2787176b782b1f0212113185d48e6adf38f03a52ab5e54",
           "importsFiles": [
-            "src/ui/mod.rs"
+            "src/ui/mod.rs",
+            "src/ui/screens/save_load.rs"
           ],
           "path": "src/ui/input.rs",
           "sequences": [
@@ -2656,7 +2784,7 @@
               "calls": [
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 227,
+                  "line": 229,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2666,7 +2794,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 242,
+                  "line": 244,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2676,7 +2804,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 197,
+                  "line": 199,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -2686,7 +2814,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 212,
+                  "line": 214,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2695,7 +2823,7 @@
                   "via": "handle_pause_key"
                 },
                 {
-                  "line": 108,
+                  "line": 106,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2704,7 +2832,7 @@
                   "via": "handle_scene_key"
                 },
                 {
-                  "line": 119,
+                  "line": 117,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2713,7 +2841,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2722,7 +2850,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 138,
+                  "line": 136,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2731,7 +2859,7 @@
                   "via": "handle_combat_key"
                 },
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2741,7 +2869,7 @@
                 },
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 161,
+                  "line": 159,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2750,7 +2878,15 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 182,
+                  "line": 176,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "handle_save_load_key"
+                },
+                {
+                  "line": 184,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2759,7 +2895,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 183,
+                  "line": 185,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2777,7 +2913,7 @@
               "calls": [
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 227,
+                  "line": 229,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2787,7 +2923,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::ConfirmQuit { .. })",
-                  "line": 242,
+                  "line": 244,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2797,7 +2933,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 197,
+                  "line": 199,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -2807,7 +2943,7 @@
                 },
                 {
                   "branch": "matches!(app.screen, AppScreen::Pause { .. })",
-                  "line": 212,
+                  "line": 214,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -2816,7 +2952,7 @@
                   "via": "handle_pause_key"
                 },
                 {
-                  "line": 108,
+                  "line": 106,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2825,7 +2961,7 @@
                   "via": "handle_scene_key"
                 },
                 {
-                  "line": 119,
+                  "line": 117,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2834,7 +2970,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2843,7 +2979,7 @@
                   "via": "handle_standoff_key"
                 },
                 {
-                  "line": 138,
+                  "line": 136,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2852,7 +2988,7 @@
                   "via": "handle_combat_key"
                 },
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2862,7 +2998,7 @@
                 },
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 161,
+                  "line": 159,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2871,7 +3007,15 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 182,
+                  "line": 176,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "handle_save_load_key"
+                },
+                {
+                  "line": 184,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2880,7 +3024,7 @@
                   "via": "handle_save_load_key"
                 },
                 {
-                  "line": 183,
+                  "line": 185,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2897,7 +3041,7 @@
             {
               "calls": [
                 {
-                  "line": 108,
+                  "line": 106,
                   "name": "ConfirmChoice",
                   "receiver": "InputResult",
                   "target": {
@@ -2913,7 +3057,7 @@
             {
               "calls": [
                 {
-                  "line": 119,
+                  "line": 117,
                   "name": "StandoffCyclePosture",
                   "receiver": "InputResult",
                   "target": {
@@ -2921,7 +3065,7 @@
                   }
                 },
                 {
-                  "line": 121,
+                  "line": 119,
                   "name": "StandoffCycleFocus",
                   "receiver": "InputResult",
                   "target": {
@@ -2937,7 +3081,7 @@
             {
               "calls": [
                 {
-                  "line": 138,
+                  "line": 136,
                   "name": "CombatCycleAction",
                   "receiver": "InputResult",
                   "target": {
@@ -2945,7 +3089,7 @@
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 138,
                   "name": "CombatCycleTarget",
                   "receiver": "InputResult",
                   "target": {
@@ -2962,7 +3106,7 @@
               "calls": [
                 {
                   "branch": "let Some(slot_idx) = app.delete_confirming",
-                  "line": 161,
+                  "line": 159,
                   "name": "ConfirmDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2970,7 +3114,14 @@
                   }
                 },
                 {
-                  "line": 182,
+                  "line": 176,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  }
+                },
+                {
+                  "line": 184,
                   "name": "ConfirmSaveLoad",
                   "receiver": "InputResult",
                   "target": {
@@ -2978,7 +3129,7 @@
                   }
                 },
                 {
-                  "line": 183,
+                  "line": 185,
                   "name": "RequestDeleteSave",
                   "receiver": "InputResult",
                   "target": {
@@ -2994,7 +3145,7 @@
             {
               "calls": [
                 {
-                  "line": 197,
+                  "line": 199,
                   "name": "all",
                   "receiver": "PauseOption",
                   "target": {
@@ -3002,7 +3153,7 @@
                   }
                 },
                 {
-                  "line": 212,
+                  "line": 214,
                   "name": "ConfirmPauseOption",
                   "receiver": "InputResult",
                   "target": {
@@ -3018,7 +3169,7 @@
             {
               "calls": [
                 {
-                  "line": 227,
+                  "line": 229,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -3026,7 +3177,7 @@
                   }
                 },
                 {
-                  "line": 242,
+                  "line": 244,
                   "name": "ConfirmQuitOption",
                   "receiver": "InputResult",
                   "target": {
@@ -3042,7 +3193,7 @@
           ]
         },
         {
-          "hash": "64be157e5f1d9d612a3c913209512007194cda035b8d305812303a23b7950a6f",
+          "hash": "3e669424a3594eca1fc2c8641c76b71e23285d708015123bfdf511d7d032e55f",
           "importOrder": [
             "src/ui/theme.rs",
             "src/ui/text_reveal.rs",
@@ -3060,8 +3211,8 @@
             "src/ui/screens/save_load.rs",
             "src/ui/screens/standoff.rs",
             "src/ui/screens/combat.rs",
-            "src/content/mod.rs",
             "src/combat/party_defs.rs",
+            "src/content/mod.rs",
             "src/combat/wounds.rs",
             "src/content/prologue.rs"
           ],
@@ -3093,77 +3244,77 @@
               "calls": [
                 {
                   "branch": "game.party.members.is_empty()",
-                  "line": 771,
+                  "line": 875,
                   "name": "prologue_party",
                   "target": {
                     "file": "src/content/prologue.rs"
                   }
                 },
                 {
-                  "line": 779,
+                  "line": 883,
                   "name": "galen",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 780,
+                  "line": 884,
                   "name": "eli_adult",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 781,
+                  "line": 885,
                   "name": "ada",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 782,
+                  "line": 886,
                   "name": "rosa",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 783,
+                  "line": 887,
                   "name": "miriam",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 784,
+                  "line": 888,
                   "name": "lucien",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 791,
+                  "line": 895,
                   "name": "gunshot_wound",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 792,
+                  "line": 896,
                   "name": "blunt_trauma",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 793,
+                  "line": 897,
                   "name": "exhaustion",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 794,
+                  "line": 898,
                   "name": "nerve_shock",
                   "target": {
                     "file": "src/combat/wounds.rs"
@@ -3178,14 +3329,14 @@
             {
               "calls": [
                 {
-                  "line": 841,
+                  "line": 945,
                   "name": "new",
                   "target": {
                     "file": "src/types.rs"
                   }
                 },
                 {
-                  "line": 842,
+                  "line": 946,
                   "name": "Single",
                   "receiver": "TargetSelection",
                   "target": {
@@ -3201,7 +3352,29 @@
             {
               "calls": [
                 {
-                  "line": 1056,
+                  "line": 954,
+                  "name": "new",
+                  "target": {
+                    "file": "src/types.rs"
+                  }
+                },
+                {
+                  "line": 956,
+                  "name": "duo_tech_members",
+                  "target": {
+                    "file": "src/combat/party_defs.rs"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "is_duo_partner_active"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1173,
                   "name": "new",
                   "target": {
                     "file": "src/types.rs"
@@ -3661,9 +3834,10 @@
           "entry": "render_save_load",
           "entryRule": 4,
           "exports": [
-            "render_save_load"
+            "render_save_load",
+            "save_slot_names"
           ],
-          "hash": "e919af29c016d231e1b0f2deea1d7ed6f72222beb5f6e7a3944d046109f7d206",
+          "hash": "2562c7a132ddc7645ea40f8e6e5ec38ad0d1219a822d652cf72ae26c1a476238",
           "importsFiles": [
             "src/ui/theme.rs"
           ],
@@ -4179,35 +4353,28 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 2,
+          "reads": 0,
           "where": [
             "caller"
           ],
           "writes": 6
         },
         {
-          "reads": 0,
+          "reads": 1,
           "where": [
             "caller",
             "cwd:saves/"
           ],
           "writes": 4
-        },
-        {
-          "reads": 1,
-          "where": [
-            "cwd:saves/"
-          ],
-          "writes": 0
         }
       ],
-      "outsideReads": 3,
+      "outsideReads": 1,
       "outsideWrites": 10,
       "role": "code",
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 50,
+      "testedBy": 52,
       "unresolvedSites": 0
     },
     {
@@ -4346,6 +4513,21 @@
           ],
           "library": "src/lib.rs",
           "path": "tests/cedar_wake.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "43e3c10e004a1f44def06b3f4641a276b8ddad801d36363573bbfcbb3a774c94",
+          "importsFiles": [
+            "src/combat/engine.rs",
+            "src/combat/party_defs.rs",
+            "src/combat/types.rs",
+            "src/content/ropehouse_blood.rs",
+            "src/content/saints_mile_convoy.rs",
+            "src/types.rs",
+            "src/ui/mod.rs"
+          ],
+          "library": "src/lib.rs",
+          "path": "tests/combat_p1_fixes.rs",
           "testsInside": true
         },
         {
@@ -5006,6 +5188,20 @@
             "src/main.rs"
           ],
           "testsInside": true
+        },
+        {
+          "hash": "96dd10fa7a0dcc5c48328beb9cfc8c3dbde89c98f8e8b38503dd92ccec26b7f3",
+          "importsFiles": [
+            "src/combat/engine.rs",
+            "src/combat/party_defs.rs",
+            "src/combat/types.rs",
+            "src/state/settings.rs",
+            "src/state/store.rs",
+            "src/types.rs"
+          ],
+          "library": "src/lib.rs",
+          "path": "tests/wave_g19_remediation.rs",
+          "testsInside": true
         }
       ],
       "globs": [
@@ -5100,7 +5296,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 36
+          "files": 38
         }
       ],
       "readers": [],
@@ -5242,6 +5438,13 @@
           "job": "check-test",
           "matched": true,
           "path": "tests/cedar_wake.rs",
+          "runKind": "executes",
+          "via": "cargo clippy"
+        },
+        {
+          "job": "check-test",
+          "matched": true,
+          "path": "tests/combat_p1_fixes.rs",
           "runKind": "executes",
           "via": "cargo clippy"
         },
@@ -5454,9 +5657,16 @@
           "path": "tests/version.rs",
           "runKind": "executes",
           "via": "cargo clippy"
+        },
+        {
+          "job": "check-test",
+          "matched": true,
+          "path": "tests/wave_g19_remediation.rs",
+          "runKind": "executes",
+          "via": "cargo clippy"
         }
       ],
-      "runsCount": 50,
+      "runsCount": 52,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5471,7 +5681,7 @@
       "stages": [],
       "tests": [
         {
-          "files": 49,
+          "files": 51,
           "job": "check-test",
           "runner": "cargo test",
           "step": "Run test suite"
@@ -6191,8 +6401,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d5bd15ab5159fce75dcafc58f82f36a9d31c056d",
-    "tracked": 177
+    "commit": "1e2eb4791e8ff953bb0ef8afd472e06a5945d338",
+    "tracked": 179
   },
   "landings": [
     {
@@ -6374,8 +6584,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.4.0",
-      "version": "2.4.0",
+      "range": "^2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -6413,6 +6623,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 50,
+  "testFiles": 52,
   "unassigned": []
 }

@@ -4,6 +4,7 @@
 //! into certainty. If a witness is compromised, partial, unverified, or
 //! branch-dependent, the save/load layer preserves that exact mess.
 
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -14,6 +15,63 @@ use crate::scene::types::StateEffect;
 
 /// Current save format version. Bump when GameState shape changes.
 pub const SAVE_VERSION: u32 = 1;
+
+/// Maximum permitted size for a save RON file (512 KiB).
+pub const MAX_SAVE_FILE_BYTES: u64 = 512 * 1024;
+
+/// Maximum permitted size for a settings RON file (64 KiB).
+pub const MAX_SETTINGS_FILE_BYTES: u64 = 64 * 1024;
+
+/// Read a regular, non-symlink UTF-8 file with a strict upper byte limit.
+///
+/// Rejects symbolic links, non-regular files (e.g. FIFOs/directories/devices),
+/// and files larger than `max_bytes` before and during reading.
+pub fn read_bounded_regular_file(path: &Path, max_bytes: u64) -> Result<String> {
+    let meta = std::fs::symlink_metadata(path)
+        .with_context(|| format!("failed to inspect file: {}", path.display()))?;
+    if meta.file_type().is_symlink() {
+        anyhow::bail!("refusing to read symlink: {}", path.display());
+    }
+    if !meta.file_type().is_file() {
+        anyhow::bail!("refusing to read non-regular file: {}", path.display());
+    }
+    if meta.len() > max_bytes {
+        anyhow::bail!(
+            "file exceeds maximum allowed size ({} > {} bytes): {}",
+            meta.len(),
+            max_bytes,
+            path.display()
+        );
+    }
+
+    let file = std::fs::File::open(path)
+        .with_context(|| format!("failed to open file: {}", path.display()))?;
+    let mut buf = Vec::with_capacity((meta.len() as usize).min(max_bytes as usize));
+    file.take(max_bytes.saturating_add(1))
+        .read_to_end(&mut buf)
+        .with_context(|| format!("failed to read file: {}", path.display()))?;
+    if buf.len() as u64 > max_bytes {
+        anyhow::bail!(
+            "file exceeded maximum allowed size ({} bytes) while reading: {}",
+            max_bytes,
+            path.display()
+        );
+    }
+    String::from_utf8(buf)
+        .with_context(|| format!("file is not valid UTF-8: {}", path.display()))
+}
+
+/// Refuse writing through an existing symbolic link at `path`.
+pub fn ensure_not_symlink(path: &Path) -> Result<()> {
+    match std::fs::symlink_metadata(path) {
+        Ok(meta) if meta.file_type().is_symlink() => {
+            anyhow::bail!("refusing to write through symlink: {}", path.display());
+        }
+        Ok(_) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e).with_context(|| format!("failed to inspect path: {}", path.display())),
+    }
+}
 
 /// Versioned save envelope — wraps GameState with metadata.
 /// The envelope is what gets serialized to disk. GameState is the truth.
@@ -109,7 +167,7 @@ impl StateStore {
 
     /// Load from a save file. Returns an error if the version is incompatible.
     pub fn load(path: &Path) -> Result<Self> {
-        let contents = std::fs::read_to_string(path)
+        let contents = read_bounded_regular_file(path, MAX_SAVE_FILE_BYTES)
             .with_context(|| format!("failed to read save file: {}", path.display()))?;
 
         let envelope = SaveEnvelope::parse_ron(&contents)?;
@@ -155,6 +213,10 @@ impl StateStore {
         let path = self.save_dir.join(format!("{}.ron", slot_name));
         let tmp_path = self.save_dir.join(format!("{}.ron.tmp", slot_name));
         let bak_path = self.save_dir.join(format!("{}.ron.bak", slot_name));
+
+        ensure_not_symlink(&path)?;
+        ensure_not_symlink(&tmp_path)?;
+        ensure_not_symlink(&bak_path)?;
 
         let serialized = ron::ser::to_string_pretty(&envelope, ron::ser::PrettyConfig::default())
             .context("failed to serialize game state")?;
@@ -258,6 +320,7 @@ pub fn auto_save(state: &GameState, save_dir: &Path) -> Result<PathBuf> {
 
     let envelope = SaveEnvelope::new(state.clone(), label);
     let path = save_dir.join("autosave.ron");
+    ensure_not_symlink(&path)?;
     let serialized = ron::ser::to_string_pretty(&envelope, ron::ser::PrettyConfig::default())
         .context("failed to serialize game state for autosave")?;
 

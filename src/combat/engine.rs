@@ -878,8 +878,14 @@ impl EncounterState {
                     return result;
                 }
 
-                // Determine ammo cost — from skill definition or default 1
-                let ammo_cost = skill_cost.as_ref().map(|c| c.ammo).unwrap_or(1);
+                // Determine if this is a healing skill (protective NPC "heal", Ada's Triage skills, etc.)
+                let is_healing = self.is_healing_skill(skill);
+
+                // Determine ammo cost — from skill definition, or 0 for healing / 1 for attacks
+                let ammo_cost = skill_cost
+                    .as_ref()
+                    .map(|c| c.ammo)
+                    .unwrap_or(if is_healing { 0 } else { 1 });
 
                 // Check ammo
                 if actor_ammo < ammo_cost {
@@ -904,12 +910,75 @@ impl EncounterState {
                 }
 
                 // Spend ammo
-                self.modify_ammo(&actor_id, -ammo_cost);
+                if ammo_cost > 0 {
+                    self.modify_ammo(&actor_id, -ammo_cost);
+                }
 
                 // Set cooldown from skill definition
                 let cooldown_turns = skill_cost.as_ref().map(|c| c.cooldown_turns).unwrap_or(0);
                 if cooldown_turns > 0 {
                     self.cooldowns.insert((actor_id.clone(), skill.clone()), cooldown_turns);
+                }
+
+                // Healing skills restore ally HP and populate result.healing instead of dealing damage.
+                if is_healing {
+                    let heal_amount = skill_variant
+                        .as_ref()
+                        .map(|v| (v.damage * 5).max(20))
+                        .unwrap_or_else(|| (actor_damage * 2).max(20));
+
+                    match target {
+                        TargetSelection::Single(target_id) => {
+                            let healed = self.apply_heal(target_id, heal_amount);
+                            result.healing.push(HealEvent {
+                                target: target_id.clone(),
+                                amount: healed,
+                            });
+                            result.action_description = format!(
+                                "{} uses {} on {} (+{} HP)!",
+                                actor_id, skill, target_id, healed
+                            );
+                        }
+                        TargetSelection::AllAllies => {
+                            let ally_ids: Vec<String> = self
+                                .party
+                                .iter()
+                                .flatten()
+                                .filter(|m| !m.down)
+                                .map(|m| m.id.clone())
+                                .collect();
+                            for ally_id in ally_ids {
+                                let healed = self.apply_heal(&ally_id, heal_amount);
+                                result.healing.push(HealEvent {
+                                    target: ally_id,
+                                    amount: healed,
+                                });
+                            }
+                            result.action_description = format!(
+                                "{} uses {} — allies patched up!",
+                                actor_id, skill
+                            );
+                        }
+                        _ => {
+                            let healed = self.apply_heal(&actor_id, heal_amount);
+                            result.healing.push(HealEvent {
+                                target: actor_id.clone(),
+                                amount: healed,
+                            });
+                            result.action_description = format!(
+                                "{} uses {} (+{} HP)!",
+                                actor_id, skill, healed
+                            );
+                        }
+                    }
+
+                    info!(
+                        actor = %actor_id,
+                        skill = %skill,
+                        healed_targets = result.healing.len(),
+                        "healing skill used"
+                    );
+                    return result;
                 }
 
                 // Calculate hit — use skill-specific accuracy if available, else actor base
@@ -1418,6 +1487,40 @@ impl EncounterState {
                 return;
             }
         }
+    }
+
+    fn is_healing_skill(&self, skill: &SkillId) -> bool {
+        if matches!(
+            skill.0.as_str(),
+            "heal" | "treat_wounds" | "tourniquet" | "patch_up"
+        ) {
+            return true;
+        }
+        self.skill_registry
+            .get(skill)
+            .is_some_and(|def| def.line == crate::combat::types::SkillLine::Triage)
+    }
+
+    fn apply_heal(&mut self, target_id: &str, amount: i32) -> i32 {
+        let heal = amount.max(0);
+        if heal == 0 {
+            return 0;
+        }
+        for m in self.party.iter_mut().flatten() {
+            if m.id == target_id && !m.down {
+                let before = m.hp;
+                m.hp = (m.hp + heal).min(m.max_hp);
+                return (m.hp - before).max(0);
+            }
+        }
+        for npc in &mut self.npc_allies {
+            if npc.combatant.id == target_id && !npc.combatant.down {
+                let before = npc.combatant.hp;
+                npc.combatant.hp = (npc.combatant.hp + heal).min(npc.combatant.max_hp);
+                return (npc.combatant.hp - before).max(0);
+            }
+        }
+        0
     }
 
     fn apply_damage(&mut self, target_id: &str, damage: i32) -> bool {

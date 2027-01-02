@@ -553,7 +553,10 @@ fn discover_save_slots(save_dir: &std::path::Path, mode: SaveLoadMode) -> Vec<Sa
                 }
             }
             let (exists, label) = if path.exists() {
-                match std::fs::read_to_string(&path) {
+                match saints_mile::state::store::read_bounded_regular_file(
+                    &path,
+                    saints_mile::state::store::MAX_SAVE_FILE_BYTES,
+                ) {
                     Ok(contents) => {
                         if let Ok(envelope) = ron::from_str::<saints_mile::state::store::SaveEnvelope>(&contents) {
                             (true, envelope.label)
