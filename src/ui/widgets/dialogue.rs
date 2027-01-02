@@ -11,6 +11,9 @@
 //! the FULL line, so a word never starts on one row and jumps to the next as it
 //! types out.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
+
 use ratatui::prelude::*;
 use ratatui::widgets::Paragraph;
 
@@ -20,6 +23,47 @@ use crate::ui::text_reveal::TextReveal;
 
 /// Left margin every prose row carries, wrapped continuation rows included.
 const MARGIN: &str = "  ";
+const MAX_WRAP_CACHE_ENTRIES: usize = 256;
+
+/// One wrapped row of a dialogue line, storing both UTF-8 byte offsets and
+/// character offsets so reveal slicing requires zero `Vec<char>` allocations.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct WrappedRow {
+    byte_start: usize,
+    byte_end: usize,
+    char_start: usize,
+    char_end: usize,
+}
+
+#[derive(Default)]
+struct WrapCache {
+    width: usize,
+    entries: HashMap<String, Vec<WrappedRow>>,
+}
+
+thread_local! {
+    static WRAP_CACHE: RefCell<WrapCache> = RefCell::new(WrapCache::default());
+}
+
+fn with_wrapped_rows<R>(text: &str, width: usize, f: impl FnOnce(&[WrappedRow]) -> R) -> R {
+    let width = width.max(1);
+    WRAP_CACHE.with(|cell| {
+        let mut cache = cell.borrow_mut();
+        if cache.width != width {
+            cache.entries.clear();
+            cache.width = width;
+        }
+        if let Some(rows) = cache.entries.get(text) {
+            return f(rows);
+        }
+        let rows = compute_wrapped_rows(text, width);
+        if cache.entries.len() >= MAX_WRAP_CACHE_ENTRIES {
+            cache.entries.clear();
+        }
+        cache.entries.insert(text.to_owned(), rows);
+        f(cache.entries.get(text).expect("just inserted"))
+    })
+}
 
 /// Render dialogue lines into styled ratatui Lines, wrapped to `area_width` and
 /// scrolled so the newest text sits at the bottom of `area_height` rows.
@@ -60,9 +104,29 @@ pub fn render_dialogue<'a>(
             theme::body_style()
         };
 
-        for row in revealed_rows(&line.text, text_width, visible_chars) {
-            output.push(Line::from(Span::styled(format!("{MARGIN}{row}"), style)));
-        }
+        with_wrapped_rows(&line.text, text_width, |rows| {
+            for row in rows {
+                if row.char_start >= visible_chars && row.char_start > 0 {
+                    break;
+                }
+                let slice = if visible_chars >= row.char_end {
+                    &line.text[row.byte_start..row.byte_end]
+                } else {
+                    let take = visible_chars.saturating_sub(row.char_start);
+                    let row_str = &line.text[row.byte_start..row.byte_end];
+                    let cut = row_str
+                        .char_indices()
+                        .nth(take)
+                        .map(|(b, _)| b)
+                        .unwrap_or(row_str.len());
+                    &row_str[..cut]
+                };
+                let mut prefixed = String::with_capacity(MARGIN.len() + slice.len());
+                prefixed.push_str(MARGIN);
+                prefixed.push_str(slice);
+                output.push(Line::from(Span::styled(prefixed, style)));
+            }
+        });
     }
 
     // Auto-scroll: if content exceeds area, show the bottom
@@ -76,54 +140,106 @@ pub fn render_dialogue<'a>(
     Paragraph::new(output).scroll(scroll)
 }
 
-/// Word-wrap `text` to `width` columns, returning each row as a char range
-/// `[start, end)` into the text. Spaces at a break are dropped; a word longer
-/// than the row is split. Widths are counted in chars, which is exact for this
-/// game's prose (Latin script and punctuation, no double-width glyphs).
-fn wrap_ranges(text: &str, width: usize) -> Vec<(usize, usize)> {
-    let chars: Vec<char> = text.chars().collect();
+/// Word-wrap `text` to `width` columns in a single UTF-8 pass without
+/// allocating `Vec<char>`, returning both byte and char ranges for each row.
+/// Spaces at a break are dropped; a word longer than the row is split.
+fn compute_wrapped_rows(text: &str, width: usize) -> Vec<WrappedRow> {
     let width = width.max(1);
     let mut rows = Vec::new();
-    let mut start = 0;
-    while start < chars.len() {
-        if chars.len() - start <= width {
-            rows.push((start, chars.len()));
-            break;
-        }
-        // Break at the last space that keeps the row within width.
-        let limit = start + width;
-        match (start..=limit).rev().find(|&j| chars[j] == ' ') {
-            Some(space) if space > start => {
-                rows.push((start, space));
-                start = space;
+    let mut byte_start = 0usize;
+    let mut char_start = 0usize;
+    let len = text.len();
+
+    while byte_start < len {
+        let mut chars_in_row = 0usize;
+        let mut last_space: Option<(usize, usize, usize)> = None; // (byte_idx, char_idx, next_byte)
+        let mut break_at: Option<(usize, usize, usize, usize)> = None; // (end_byte, end_char, next_byte, next_char)
+
+        for (rel_byte, ch) in text[byte_start..].char_indices() {
+            let abs_byte = byte_start + rel_byte;
+            let abs_char = char_start + chars_in_row;
+            if ch == ' ' {
+                last_space = Some((abs_byte, abs_char, abs_byte + ch.len_utf8()));
             }
-            _ => {
-                rows.push((start, limit));
-                start = limit;
+            if chars_in_row == width {
+                // We have seen `width` chars in [byte_start..abs_byte) plus this (width+1)-th char.
+                // Check whether a space at or before `abs_byte` (inclusive) can break cleanly.
+                if let Some((sp_byte, sp_char, sp_next_byte)) = last_space {
+                    if sp_char > char_start {
+                        break_at = Some((sp_byte, sp_char, sp_next_byte, sp_char + 1));
+                    } else {
+                        break_at = Some((abs_byte, abs_char, abs_byte, abs_char));
+                    }
+                } else {
+                    break_at = Some((abs_byte, abs_char, abs_byte, abs_char));
+                }
+                break;
             }
+            chars_in_row += 1;
         }
-        while start < chars.len() && chars[start] == ' ' {
-            start += 1;
+
+        match break_at {
+            None => {
+                rows.push(WrappedRow {
+                    byte_start,
+                    byte_end: len,
+                    char_start,
+                    char_end: char_start + chars_in_row,
+                });
+                break;
+            }
+            Some((end_byte, end_char, mut next_byte, mut next_char)) => {
+                rows.push(WrappedRow {
+                    byte_start,
+                    byte_end: end_byte,
+                    char_start,
+                    char_end: end_char,
+                });
+                while next_byte < len && text.as_bytes()[next_byte] == b' ' {
+                    next_byte += 1;
+                    next_char += 1;
+                }
+                byte_start = next_byte;
+                char_start = next_char;
+            }
         }
     }
+
     if rows.is_empty() {
-        rows.push((0, 0)); // an empty line still takes a row
+        rows.push(WrappedRow {
+            byte_start: 0,
+            byte_end: 0,
+            char_start: 0,
+            char_end: 0,
+        });
     }
     rows
 }
 
-/// The rows of `text` wrapped to `width`, showing only its first `visible` chars.
-/// Rows past the reveal point are omitted, the row it is on is cut at that point.
+#[cfg(test)]
 fn revealed_rows(text: &str, width: usize, visible: usize) -> Vec<String> {
-    let chars: Vec<char> = text.chars().collect();
-    let mut out = Vec::new();
-    for (start, end) in wrap_ranges(text, width) {
-        if start >= visible && start > 0 {
-            break;
+    with_wrapped_rows(text, width, |rows| {
+        let mut out = Vec::with_capacity(rows.len());
+        for row in rows {
+            if row.char_start >= visible && row.char_start > 0 {
+                break;
+            }
+            let slice = if visible >= row.char_end {
+                &text[row.byte_start..row.byte_end]
+            } else {
+                let take = visible.saturating_sub(row.char_start);
+                let row_str = &text[row.byte_start..row.byte_end];
+                let cut = row_str
+                    .char_indices()
+                    .nth(take)
+                    .map(|(b, _)| b)
+                    .unwrap_or(row_str.len());
+                &row_str[..cut]
+            };
+            out.push(slice.to_owned());
         }
-        out.push(chars[start..end.min(visible).max(start)].iter().collect());
-    }
-    out
+        out
+    })
 }
 
 #[cfg(test)]
@@ -220,5 +336,15 @@ mod tests {
     #[test]
     fn an_empty_line_still_takes_a_row() {
         assert_eq!(revealed_rows("", 10, usize::MAX), vec![String::new()]);
+    }
+
+    #[test]
+    fn wrap_cache_reuses_entries_and_invalidates_on_width_change() {
+        let first = revealed_rows(POSTED, 40, usize::MAX);
+        let second = revealed_rows(POSTED, 40, usize::MAX);
+        assert_eq!(first, second);
+        let narrower = revealed_rows(POSTED, 25, usize::MAX);
+        assert!(narrower.len() > first.len());
+        assert!(narrower.iter().all(|r| r.chars().count() <= 25));
     }
 }

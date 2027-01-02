@@ -125,17 +125,38 @@ fn parse_jump_point(name: &str) -> Option<JumpPoint> {
     }
 }
 
+fn refresh_save_slots_cache(app: &mut App) {
+    if let AppScreen::SaveLoad { mode } = app.screen {
+        let needs_refresh = match &app.cached_save_slots {
+            Some((cached_mode, _)) => *cached_mode != mode,
+            None => true,
+        };
+        if needs_refresh {
+            let slots = discover_save_slots(app.store.save_dir(), mode);
+            app.cached_save_slots = Some((mode, slots));
+        }
+    }
+}
+
 fn run_loop(terminal: &mut Term, app: &mut App, tick_rate: Duration) -> Result<()> {
+    let mut needs_redraw = true;
     loop {
-        terminal.draw(|frame| render(frame, app))?;
+        if needs_redraw {
+            refresh_save_slots_cache(app);
+            terminal.draw(|frame| render(frame, app))?;
+            needs_redraw = false;
+        }
 
         if event::poll(tick_rate)? {
             let ev = event::read()?;
             let result = handle_event(app, ev);
             process_result(app, result);
+            needs_redraw = true;
         }
 
-        app.tick();
+        if app.tick_dirty() {
+            needs_redraw = true;
+        }
 
         if app.should_quit {
             break;
@@ -195,6 +216,12 @@ fn render(frame: &mut Frame, app: &App) {
             render_combat_outcome(frame, area, app);
         }
         AppScreen::SaveLoad { mode } => {
+            if let Some((cached_mode, slots)) = &app.cached_save_slots {
+                if *cached_mode == *mode {
+                    save_load::render_save_load(frame, area, *mode, slots, app.save_cursor, app.delete_confirming);
+                    return;
+                }
+            }
             let slots = discover_save_slots(app.store.save_dir(), *mode);
             save_load::render_save_load(frame, area, *mode, &slots, app.save_cursor, app.delete_confirming);
         }
@@ -319,6 +346,7 @@ fn process_result(app: &mut App, result: InputResult) {
         InputResult::NewGame => app.new_game(),
         InputResult::LoadScreen => {
             app.save_cursor = 0;
+            app.invalidate_save_slots_cache();
             app.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Load };
         }
         InputResult::BackToTitle => app.screen = AppScreen::Title,
@@ -441,7 +469,7 @@ fn process_result(app: &mut App, result: InputResult) {
                 PauseOption::Save => {
                     // Save to quicksave then stay paused
                     match app.store.save("quicksave") {
-                        Ok(_) => {} // silently succeed
+                        Ok(_) => app.invalidate_save_slots_cache(),
                         Err(e) => {
                             app.show_error(format!("Save failed: {}", e));
                         }
@@ -488,6 +516,8 @@ fn process_result(app: &mut App, result: InputResult) {
                     let save_dir = app.save_dir();
                     if let Err(e) = saints_mile::state::store::StateStore::delete_save(&slot.name, &save_dir) {
                         app.show_error(e);
+                    } else {
+                        app.invalidate_save_slots_cache();
                     }
                 }
             }
@@ -509,6 +539,7 @@ fn handle_save_load(app: &mut App, slot_index: usize) {
             SaveLoadMode::Save => {
                 match app.store.save(&slot.name) {
                     Ok(_) => {
+                        app.invalidate_save_slots_cache();
                         app.screen = AppScreen::Title;
                     }
                     Err(e) => {
@@ -714,5 +745,62 @@ mod resume_tests {
         let auto_cursor = auto_loader.save_cursor;
         handle_save_load(&mut auto_loader, auto_cursor);
         assert_eq!(destination(&auto_loader), "glass_arroyo");
+    }
+
+    #[test]
+    fn idle_tick_dirty_is_false_on_static_screens_and_true_on_transitions() {
+        let dir = TempDir::new().unwrap();
+        let mut app = App::new(dir.path().to_owned());
+        // Title screen with no transition and complete reveal needs no redraw.
+        assert!(!app.tick_dirty());
+        app.transition_frames = 2;
+        assert!(app.tick_dirty());
+        assert!(app.tick_dirty());
+        assert!(!app.tick_dirty());
+
+        // Active scene with completed reveal also stays idle without redraws.
+        app.load_scene("cw_arrival");
+        app.transition_frames = 0;
+        app.reveal.complete_all();
+        assert!(!app.tick_dirty());
+    }
+
+    #[test]
+    fn save_slots_cache_avoids_repeated_disk_reads_until_invalidated() {
+        let dir = TempDir::new().unwrap();
+        let mut app = App::new(dir.path().to_owned());
+        app.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Load };
+
+        // First populate scans disk (no saves yet).
+        refresh_save_slots_cache(&mut app);
+        let first_exists = app
+            .cached_save_slots
+            .as_ref()
+            .unwrap()
+            .1
+            .iter()
+            .any(|s| s.exists);
+        assert!(!first_exists);
+
+        // Write a save behind the cache's back; cached view stays intact without re-scanning.
+        let store = StateStore::new_game(dir.path());
+        store.save("slot1").unwrap();
+        refresh_save_slots_cache(&mut app);
+        assert!(!app.cached_save_slots.as_ref().unwrap().1[0].exists);
+
+        // Invalidating (or switching mode) refreshes from disk once.
+        app.invalidate_save_slots_cache();
+        refresh_save_slots_cache(&mut app);
+        assert!(app.cached_save_slots.as_ref().unwrap().1[0].exists);
+
+        // Render uses cached slots without crashing.
+        let mut terminal = Terminal::new(ratatui::backend::TestBackend::new(80, 24)).unwrap();
+        terminal.draw(|f| render(f, &app)).unwrap();
+
+        // Switching SaveLoad mode refreshes for the new mode.
+        app.screen = AppScreen::SaveLoad { mode: SaveLoadMode::Save };
+        refresh_save_slots_cache(&mut app);
+        assert_eq!(app.cached_save_slots.as_ref().unwrap().0, SaveLoadMode::Save);
+        assert_eq!(app.cached_save_slots.as_ref().unwrap().1.len(), 3);
     }
 }

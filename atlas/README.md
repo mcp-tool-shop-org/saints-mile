@@ -1,15 +1,18 @@
 # saints-mile: how it works
 
-Mapped at 2027-01-02 from commit 94c938d by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 753cb19 by Atlas 1.28.0.
 
 ## What this is
 
 7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).
 
-## What changed since 2027-01-02 (1e2eb47)
+## What changed since 2027-01-02 (94c938d)
 
-- CI now also runs site/astro.config.mjs and site/src/.
-- 2 files changed content, across 1 part.
+- In src/main.rs, `main` gained a step, `save_slot_names`, before `read_bounded_regular_file`.
+- In src/main.rs, `main` gained a step, `read_bounded_regular_file`, before `render_title`.
+- In src/main.rs, `main` gained a step, `render_save_load`, before `render_save_load`.
+- And 2 more changes to the order of work.
+- 4 files changed content, across 1 part.
 
 ## What comes in
 

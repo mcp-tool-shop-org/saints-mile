@@ -24,7 +24,7 @@ use crate::state::types::MemoryObject;
 use crate::types::{AgePhase, BeatId, FlagValue};
 
 use self::text_reveal::TextReveal;
-use self::screens::save_load::SaveLoadMode;
+use self::screens::save_load::{SaveLoadMode, SaveSlotInfo};
 use self::screens::standoff::StandoffUi;
 use self::screens::combat::{CombatUi, CombatMenuItem};
 
@@ -62,6 +62,9 @@ pub struct App {
     pub transition_frames: u8,
     /// Player-configurable settings (text speed, etc).
     pub settings: GameSettings,
+    /// Cached save-slot summaries for the active Save/Load screen so idle
+    /// redraws never re-read and re-parse save files from disk.
+    pub cached_save_slots: Option<(SaveLoadMode, Vec<SaveSlotInfo>)>,
 }
 
 /// Which screen the player is on.
@@ -208,7 +211,14 @@ impl App {
             pause_cursor: 0,
             transition_frames: 0,
             settings,
+            cached_save_slots: None,
         }
+    }
+
+    /// Clear any cached save-slot metadata so the next Save/Load screen render
+    /// re-scans disk once.
+    pub fn invalidate_save_slots_cache(&mut self) {
+        self.cached_save_slots = None;
     }
 
     /// Show an error screen with a message.
@@ -767,17 +777,34 @@ impl App {
 
     /// Tick the text reveal forward and decrement transition counter.
     pub fn tick(&mut self) {
+        let _ = self.tick_dirty();
+    }
+
+    /// Tick the text reveal forward and decrement transition counter, returning
+    /// `true` only when visible UI state actually changed and needs a redraw.
+    pub fn tick_dirty(&mut self) -> bool {
+        let mut dirty = false;
+
         // Decrement screen transition dim counter
         if self.transition_frames > 0 {
             self.transition_frames -= 1;
+            dirty = true;
         }
 
-        if let Some(prepared) = &self.current_prepared {
-            let line_lengths: Vec<usize> = prepared.lines.iter()
-                .map(|l| l.text.len())
-                .collect();
-            self.reveal.tick(&line_lengths);
+        if !self.reveal.all_complete {
+            if let Some(prepared) = &self.current_prepared {
+                let line_lengths: Vec<usize> = prepared
+                    .lines
+                    .iter()
+                    .map(|l| l.text.len())
+                    .collect();
+                if self.reveal.tick_dirty(&line_lengths) {
+                    dirty = true;
+                }
+            }
         }
+
+        dirty
     }
 
     pub fn choice_count(&self) -> usize {
@@ -803,8 +830,9 @@ impl App {
         self.store.save_dir().to_path_buf()
     }
 
-    pub fn quick_save(&self) {
+    pub fn quick_save(&mut self) {
         let _ = self.store.save("quicksave");
+        self.invalidate_save_slots_cache();
     }
 
     /// Whether a screen transition dim overlay should be shown.
