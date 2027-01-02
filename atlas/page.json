@@ -30,9 +30,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 2,
       "assigned": 0,
-      "changed": 15,
+      "changed": 11,
       "moved": 0,
       "parts": 3,
       "removed": 0,
@@ -41,31 +41,32 @@
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs src/ui/widgets/dialogue.rs.",
+        "sentence": "CI now also runs tests/combat_p1_fixes.rs and tests/wave_g19_remediation.rs.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "src/ui/widgets/dialogue.rs"
+          "tests/combat_p1_fixes.rs",
+          "tests/wave_g19_remediation.rs"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "In src/ui/screens/scene.rs, `render_end_scene` gained a step, `render_dialogue`, before `dim_style`.",
+        "sentence": "In src/main.rs, `main` gained a step, `save_slot_names`, before `read_bounded_regular_file`.",
         "subjects": [
-          "src/ui/screens/scene.rs"
+          "src/main.rs"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "In src/ui/screens/scene.rs, `render_end_scene` lost a step, `render_dialogue`.",
+        "sentence": "In src/main.rs, `main` gained a step, `read_bounded_regular_file`, before `render_save_load`.",
         "subjects": [
-          "src/ui/screens/scene.rs"
+          "src/main.rs"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "In src/ui/screens/scene.rs, `render_scene` gained a step, `render_dialogue`, before `render_choice_menu`.",
+        "sentence": "In src/ui/input.rs, `handle_event` gained a step, `save_slot_names`, before `ConfirmSaveLoad`.",
         "subjects": [
-          "src/ui/screens/scene.rs"
+          "src/ui/input.rs"
         ]
       },
       {
@@ -75,13 +76,13 @@
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 15 changed content, across 3 parts.",
+        "sentence": "2 files added and 11 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "caf565c79afb1c29f86f27ffb01cfcfcd16a46fd",
-      "generatedAt": "2026-12-08T10:41:51.432Z"
+      "commit": "d5bd15ab5159fce75dcafc58f82f36a9d31c056d",
+      "generatedAt": "2027-01-01T09:28:18.051Z"
     },
     "unchanged": false
   },
@@ -90,9 +91,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d5bd15ab5159fce75dcafc58f82f36a9d31c056d",
+  "commit": "1e2eb4791e8ff953bb0ef8afd472e06a5945d338",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Rust (111 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
+  "derived": "7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; CI, Release Binaries and fuzz_target_1 each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
   "doors": [
     {
       "checks": [
@@ -114,7 +115,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 36
+          "files": 38
         }
       ],
       "runs": [
@@ -137,6 +138,7 @@
         "tests/breakwater_junction.rs",
         "tests/burned_mission.rs",
         "tests/cedar_wake.rs",
+        "tests/combat_p1_fixes.rs",
         "tests/combat_party_defs.rs",
         "tests/combat_wounds.rs",
         "tests/content_lookup.rs",
@@ -166,10 +168,11 @@
         "tests/split_party.rs",
         "tests/state_systems.rs",
         "tests/ui_logic.rs",
-        "tests/version.rs"
+        "tests/version.rs",
+        "tests/wave_g19_remediation.rs"
       ],
-      "runsCount": 49,
-      "runsMore": 46,
+      "runsCount": 51,
+      "runsMore": 48,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -350,12 +353,11 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T09:28:18.051Z",
+  "generatedAt": "2027-01-02T12:09:01.601Z",
   "limits": [
     "1 import could not be resolved: `msix/resize-logo.mjs` imports `sharp`, which is not declared.",
-    "6 writes and 2 reads go to a path their caller passes, not to this repository.",
-    "4 writes go to the directory the command is run in (saves/) or a path their caller passes, not to this repository.",
-    "1 read goes to the directory the command is run in (saves/), not to this repository.",
+    "6 writes go to a path their caller passes, not to this repository.",
+    "4 writes and 1 read go to the directory the command is run in (saves/) or a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -388,10 +390,10 @@
   },
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 50,
+  "testFiles": 52,
   "testedBy": {
     "msix": 0,
-    "src": 50
+    "src": 52
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,
