@@ -40,7 +40,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 4,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -48,23 +48,40 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
+        "kind": "sequence",
+        "sentence": "In src/main.rs, `main` gained a step, `save_slot_names`, before `read_bounded_regular_file`.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/src/"
+          "src/main.rs"
         ]
       },
       {
+        "kind": "sequence",
+        "sentence": "In src/main.rs, `main` gained a step, `read_bounded_regular_file`, before `render_title`.",
+        "subjects": [
+          "src/main.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/main.rs, `main` gained a step, `render_save_load`, before `render_save_load`.",
+        "subjects": [
+          "src/main.rs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "And 2 more changes to the order of work.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files changed content, across 1 part.",
+        "sentence": "4 files changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1e2eb4791e8ff953bb0ef8afd472e06a5945d338",
-      "generatedAt": "2027-01-02T12:09:01.601Z"
+      "commit": "94c938d8a5f5527cd4ed08713863ccf9e6749fd9",
+      "generatedAt": "2027-01-02T14:01:13.461Z"
     },
     "unchanged": false
   },
@@ -73,7 +90,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "94c938d8a5f5527cd4ed08713863ccf9e6749fd9",
+  "commit": "753cb19ee4d88f567a15cf216608c13bf0980f20",
   "defaultBranch": "main",
   "derived": "7 parts, mostly Rust (113 files), Astro (4), JavaScript (3), CSS (2), TypeScript (2), PowerShell (1) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to crates.io. It deploys a site to GitHub Pages. People run saints-mile. fuzz_target_1 is a command built from fuzz (nothing ships it).",
   "doors": [
@@ -342,7 +359,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T14:01:13.461Z",
+  "generatedAt": "2027-01-02T15:44:58.069Z",
   "limits": [
     "1 import could not be resolved: `msix/resize-logo.mjs` imports `sharp`, which is not declared.",
     "6 writes go to a path their caller passes, not to this repository.",

@@ -1470,30 +1470,30 @@
             {
               "in": "process_result",
               "kind": "match-err",
-              "line": 445
+              "line": 473
             },
             {
               "in": "process_result",
               "kind": "match-err",
-              "line": 489
+              "line": 517
             },
             {
               "in": "handle_save_load",
               "kind": "match-err",
-              "line": 514
+              "line": 545
             },
             {
               "in": "handle_save_load",
               "kind": "match-err",
-              "line": 527
+              "line": 558
             },
             {
               "in": "discover_save_slots",
               "kind": "match-err",
-              "line": 567
+              "line": 598
             }
           ],
-          "hash": "b351dcfc2cf7b91fb40f1376a376edfc7cb817887968fd78201df083dce43728",
+          "hash": "cdbc366157fdc829b782ec9894ce6d86d0ce09052ffab0d4776daa4ca548e315",
           "importsFiles": [
             "src/combat/engine.rs",
             "src/dev/quickstart.rs",
@@ -1535,6 +1535,22 @@
                   "via": "app_from_args"
                 },
                 {
+                  "line": 568,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 587,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
                   "inner": [
                     {
                       "line": 23,
@@ -1544,7 +1560,7 @@
                       }
                     }
                   ],
-                  "line": 152,
+                  "line": 173,
                   "name": "render_title",
                   "target": {
                     "file": "src/ui/screens/title.rs"
@@ -1601,7 +1617,7 @@
                       }
                     }
                   ],
-                  "line": 157,
+                  "line": 178,
                   "name": "render_end_scene",
                   "target": {
                     "file": "src/ui/screens/scene.rs"
@@ -1658,7 +1674,7 @@
                       }
                     }
                   ],
-                  "line": 163,
+                  "line": 184,
                   "name": "render_scene",
                   "target": {
                     "file": "src/ui/screens/scene.rs"
@@ -1684,7 +1700,7 @@
                       "via": "render_enemy_readout"
                     }
                   ],
-                  "line": 176,
+                  "line": 197,
                   "name": "render_standoff",
                   "target": {
                     "file": "src/ui/screens/standoff.rs"
@@ -1701,7 +1717,7 @@
                       }
                     }
                   ],
-                  "line": 183,
+                  "line": 204,
                   "name": "render_standoff_result",
                   "target": {
                     "file": "src/ui/screens/standoff.rs"
@@ -1793,7 +1809,7 @@
                       "via": "render_combat_footer"
                     }
                   ],
-                  "line": 188,
+                  "line": 209,
                   "name": "render_combat",
                   "target": {
                     "file": "src/ui/screens/combat.rs"
@@ -1801,7 +1817,7 @@
                   "via": "render"
                 },
                 {
-                  "line": 269,
+                  "line": 296,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -1809,20 +1825,29 @@
                   "via": "render_combat_outcome"
                 },
                 {
-                  "line": 537,
-                  "name": "save_slot_names",
+                  "branch": "*cached_mode == *mode",
+                  "inner": [
+                    {
+                      "line": 41,
+                      "name": "title_style",
+                      "target": {
+                        "file": "src/ui/theme.rs"
+                      }
+                    },
+                    {
+                      "line": 67,
+                      "name": "dim_style",
+                      "target": {
+                        "file": "src/ui/theme.rs"
+                      }
+                    }
+                  ],
+                  "line": 221,
+                  "name": "render_save_load",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
                   },
-                  "via": "discover_save_slots"
-                },
-                {
-                  "line": 556,
-                  "name": "read_bounded_regular_file",
-                  "target": {
-                    "file": "src/state/store.rs"
-                  },
-                  "via": "discover_save_slots"
+                  "via": "render"
                 },
                 {
                   "inner": [
@@ -1841,7 +1866,7 @@
                       }
                     }
                   ],
-                  "line": 199,
+                  "line": 226,
                   "name": "render_save_load",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -1849,7 +1874,7 @@
                   "via": "render"
                 },
                 {
-                  "line": 280,
+                  "line": 307,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -1858,7 +1883,7 @@
                   "via": "render_confirm_quit"
                 },
                 {
-                  "line": 308,
+                  "line": 335,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -1875,7 +1900,7 @@
                       }
                     }
                   ],
-                  "line": 205,
+                  "line": 232,
                   "name": "render_error",
                   "target": {
                     "file": "src/ui/screens/error.rs"
@@ -1900,7 +1925,7 @@
                       }
                     }
                   ],
-                  "line": 208,
+                  "line": 235,
                   "name": "render_pause",
                   "target": {
                     "file": "src/ui/screens/pause.rs"
@@ -1931,7 +1956,7 @@
                       }
                     }
                   ],
-                  "line": 211,
+                  "line": 238,
                   "name": "render_status",
                   "target": {
                     "file": "src/ui/screens/status.rs"
@@ -2054,7 +2079,7 @@
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 134,
+                  "line": 152,
                   "name": "handle_event",
                   "target": {
                     "file": "src/ui/input.rs"
@@ -2062,7 +2087,7 @@
                   "via": "run_loop"
                 },
                 {
-                  "line": 525,
+                  "line": 556,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2070,7 +2095,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 489,
+                  "line": 517,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2110,63 +2135,7 @@
             {
               "calls": [
                 {
-                  "line": 152,
-                  "name": "render_title",
-                  "target": {
-                    "file": "src/ui/screens/title.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 157,
-                  "name": "render_end_scene",
-                  "target": {
-                    "file": "src/ui/screens/scene.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 163,
-                  "name": "render_scene",
-                  "target": {
-                    "file": "src/ui/screens/scene.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 176,
-                  "name": "render_standoff",
-                  "target": {
-                    "file": "src/ui/screens/standoff.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 183,
-                  "name": "render_standoff_result",
-                  "target": {
-                    "file": "src/ui/screens/standoff.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 188,
-                  "name": "render_combat",
-                  "target": {
-                    "file": "src/ui/screens/combat.rs"
-                  },
-                  "via": "render"
-                },
-                {
-                  "line": 269,
-                  "name": "dim_style",
-                  "target": {
-                    "file": "src/ui/theme.rs"
-                  },
-                  "via": "render_combat_outcome"
-                },
-                {
-                  "line": 537,
+                  "line": 568,
                   "name": "save_slot_names",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -2174,7 +2143,31 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 556,
+                  "line": 587,
+                  "name": "read_bounded_regular_file",
+                  "target": {
+                    "file": "src/state/store.rs"
+                  },
+                  "via": "discover_save_slots"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "refresh_save_slots_cache"
+            },
+            {
+              "calls": [
+                {
+                  "line": 568,
+                  "name": "save_slot_names",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "discover_save_slots"
+                },
+                {
+                  "line": 587,
                   "name": "read_bounded_regular_file",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2182,7 +2175,64 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 199,
+                  "line": 173,
+                  "name": "render_title",
+                  "target": {
+                    "file": "src/ui/screens/title.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 178,
+                  "name": "render_end_scene",
+                  "target": {
+                    "file": "src/ui/screens/scene.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 184,
+                  "name": "render_scene",
+                  "target": {
+                    "file": "src/ui/screens/scene.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 197,
+                  "name": "render_standoff",
+                  "target": {
+                    "file": "src/ui/screens/standoff.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 204,
+                  "name": "render_standoff_result",
+                  "target": {
+                    "file": "src/ui/screens/standoff.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 209,
+                  "name": "render_combat",
+                  "target": {
+                    "file": "src/ui/screens/combat.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 296,
+                  "name": "dim_style",
+                  "target": {
+                    "file": "src/ui/theme.rs"
+                  },
+                  "via": "render_combat_outcome"
+                },
+                {
+                  "branch": "*cached_mode == *mode",
+                  "line": 221,
                   "name": "render_save_load",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -2190,7 +2240,15 @@
                   "via": "render"
                 },
                 {
-                  "line": 280,
+                  "line": 226,
+                  "name": "render_save_load",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  },
+                  "via": "render"
+                },
+                {
+                  "line": 307,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2199,7 +2257,7 @@
                   "via": "render_confirm_quit"
                 },
                 {
-                  "line": 308,
+                  "line": 335,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -2207,7 +2265,7 @@
                   "via": "render_confirm_quit"
                 },
                 {
-                  "line": 205,
+                  "line": 232,
                   "name": "render_error",
                   "target": {
                     "file": "src/ui/screens/error.rs"
@@ -2215,7 +2273,7 @@
                   "via": "render"
                 },
                 {
-                  "line": 208,
+                  "line": 235,
                   "name": "render_pause",
                   "target": {
                     "file": "src/ui/screens/pause.rs"
@@ -2223,7 +2281,7 @@
                   "via": "render"
                 },
                 {
-                  "line": 211,
+                  "line": 238,
                   "name": "render_status",
                   "target": {
                     "file": "src/ui/screens/status.rs"
@@ -2231,14 +2289,14 @@
                   "via": "render"
                 },
                 {
-                  "line": 134,
+                  "line": 152,
                   "name": "handle_event",
                   "target": {
                     "file": "src/ui/input.rs"
                   }
                 },
                 {
-                  "line": 525,
+                  "line": 556,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2246,7 +2304,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 489,
+                  "line": 517,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2262,49 +2320,49 @@
             {
               "calls": [
                 {
-                  "line": 152,
+                  "line": 173,
                   "name": "render_title",
                   "target": {
                     "file": "src/ui/screens/title.rs"
                   }
                 },
                 {
-                  "line": 157,
+                  "line": 178,
                   "name": "render_end_scene",
                   "target": {
                     "file": "src/ui/screens/scene.rs"
                   }
                 },
                 {
-                  "line": 163,
+                  "line": 184,
                   "name": "render_scene",
                   "target": {
                     "file": "src/ui/screens/scene.rs"
                   }
                 },
                 {
-                  "line": 176,
+                  "line": 197,
                   "name": "render_standoff",
                   "target": {
                     "file": "src/ui/screens/standoff.rs"
                   }
                 },
                 {
-                  "line": 183,
+                  "line": 204,
                   "name": "render_standoff_result",
                   "target": {
                     "file": "src/ui/screens/standoff.rs"
                   }
                 },
                 {
-                  "line": 188,
+                  "line": 209,
                   "name": "render_combat",
                   "target": {
                     "file": "src/ui/screens/combat.rs"
                   }
                 },
                 {
-                  "line": 269,
+                  "line": 296,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -2312,7 +2370,15 @@
                   "via": "render_combat_outcome"
                 },
                 {
-                  "line": 537,
+                  "branch": "*cached_mode == *mode",
+                  "line": 221,
+                  "name": "render_save_load",
+                  "target": {
+                    "file": "src/ui/screens/save_load.rs"
+                  }
+                },
+                {
+                  "line": 568,
                   "name": "save_slot_names",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -2320,7 +2386,7 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 556,
+                  "line": 587,
                   "name": "read_bounded_regular_file",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2328,14 +2394,14 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 199,
+                  "line": 226,
                   "name": "render_save_load",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
                   }
                 },
                 {
-                  "line": 280,
+                  "line": 307,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2344,7 +2410,7 @@
                   "via": "render_confirm_quit"
                 },
                 {
-                  "line": 308,
+                  "line": 335,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -2352,21 +2418,21 @@
                   "via": "render_confirm_quit"
                 },
                 {
-                  "line": 205,
+                  "line": 232,
                   "name": "render_error",
                   "target": {
                     "file": "src/ui/screens/error.rs"
                   }
                 },
                 {
-                  "line": 208,
+                  "line": 235,
                   "name": "render_pause",
                   "target": {
                     "file": "src/ui/screens/pause.rs"
                   }
                 },
                 {
-                  "line": 211,
+                  "line": 238,
                   "name": "render_status",
                   "target": {
                     "file": "src/ui/screens/status.rs"
@@ -2381,7 +2447,7 @@
             {
               "calls": [
                 {
-                  "line": 269,
+                  "line": 296,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -2396,7 +2462,7 @@
             {
               "calls": [
                 {
-                  "line": 280,
+                  "line": 307,
                   "name": "all",
                   "receiver": "QuitOption",
                   "target": {
@@ -2404,7 +2470,7 @@
                   }
                 },
                 {
-                  "line": 308,
+                  "line": 335,
                   "name": "dim_style",
                   "target": {
                     "file": "src/ui/theme.rs"
@@ -2419,7 +2485,7 @@
             {
               "calls": [
                 {
-                  "line": 537,
+                  "line": 568,
                   "name": "save_slot_names",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -2427,7 +2493,7 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 556,
+                  "line": 587,
                   "name": "read_bounded_regular_file",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2435,7 +2501,7 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 525,
+                  "line": 556,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2443,7 +2509,7 @@
                   "via": "handle_save_load"
                 },
                 {
-                  "line": 489,
+                  "line": 517,
                   "name": "delete_save",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2458,7 +2524,7 @@
             {
               "calls": [
                 {
-                  "line": 537,
+                  "line": 568,
                   "name": "save_slot_names",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
@@ -2466,7 +2532,7 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 556,
+                  "line": 587,
                   "name": "read_bounded_regular_file",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2474,7 +2540,7 @@
                   "via": "discover_save_slots"
                 },
                 {
-                  "line": 525,
+                  "line": 556,
                   "name": "load",
                   "target": {
                     "file": "src/state/store.rs"
@@ -2489,14 +2555,14 @@
             {
               "calls": [
                 {
-                  "line": 537,
+                  "line": 568,
                   "name": "save_slot_names",
                   "target": {
                     "file": "src/ui/screens/save_load.rs"
                   }
                 },
                 {
-                  "line": 556,
+                  "line": 587,
                   "name": "read_bounded_regular_file",
                   "target": {
                     "file": "src/state/store.rs"
@@ -3193,7 +3259,7 @@
           ]
         },
         {
-          "hash": "3e669424a3594eca1fc2c8641c76b71e23285d708015123bfdf511d7d032e55f",
+          "hash": "6335dda5381415f0a532de0790794531cc35c05d99bc588785e6146f33b1f112",
           "importOrder": [
             "src/ui/theme.rs",
             "src/ui/text_reveal.rs",
@@ -3244,77 +3310,77 @@
               "calls": [
                 {
                   "branch": "game.party.members.is_empty()",
-                  "line": 875,
+                  "line": 903,
                   "name": "prologue_party",
                   "target": {
                     "file": "src/content/prologue.rs"
                   }
                 },
                 {
-                  "line": 883,
+                  "line": 911,
                   "name": "galen",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 884,
+                  "line": 912,
                   "name": "eli_adult",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 885,
+                  "line": 913,
                   "name": "ada",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 886,
+                  "line": 914,
                   "name": "rosa",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 887,
+                  "line": 915,
                   "name": "miriam",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 888,
+                  "line": 916,
                   "name": "lucien",
                   "target": {
                     "file": "src/combat/party_defs.rs"
                   }
                 },
                 {
-                  "line": 895,
+                  "line": 923,
                   "name": "gunshot_wound",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 896,
+                  "line": 924,
                   "name": "blunt_trauma",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 897,
+                  "line": 925,
                   "name": "exhaustion",
                   "target": {
                     "file": "src/combat/wounds.rs"
                   }
                 },
                 {
-                  "line": 898,
+                  "line": 926,
                   "name": "nerve_shock",
                   "target": {
                     "file": "src/combat/wounds.rs"
@@ -3329,14 +3395,14 @@
             {
               "calls": [
                 {
-                  "line": 945,
+                  "line": 973,
                   "name": "new",
                   "target": {
                     "file": "src/types.rs"
                   }
                 },
                 {
-                  "line": 946,
+                  "line": 974,
                   "name": "Single",
                   "receiver": "TargetSelection",
                   "target": {
@@ -3352,14 +3418,14 @@
             {
               "calls": [
                 {
-                  "line": 954,
+                  "line": 982,
                   "name": "new",
                   "target": {
                     "file": "src/types.rs"
                   }
                 },
                 {
-                  "line": 956,
+                  "line": 984,
                   "name": "duo_tech_members",
                   "target": {
                     "file": "src/combat/party_defs.rs"
@@ -3374,7 +3440,7 @@
             {
               "calls": [
                 {
-                  "line": 1173,
+                  "line": 1201,
                   "name": "new",
                   "target": {
                     "file": "src/types.rs"
@@ -4231,7 +4297,7 @@
           "path": "src/ui/screens/transmission.rs"
         },
         {
-          "hash": "51ebd96bbc73b810c87705e55c8ea3cda4445fd69b123b9f4a0adee030caef3d",
+          "hash": "9590da7b5fba82f59c0c469d20196e979bc644ef20288f67d7ef964549f016e3",
           "importsFiles": [
             "src/scene/types.rs",
             "src/ui/theme.rs"
@@ -4290,7 +4356,7 @@
           "exports": [
             "render_dialogue"
           ],
-          "hash": "6832f8a3d7b248cb3abf4d97d9c63f7516da07eeef2f7382fe08ba5179b25ded",
+          "hash": "64469a642821a8a05d84c0df783547481d508091329ae3bded6f73023b852241",
           "importOrder": [
             "src/scene/runner.rs",
             "src/ui/theme.rs",
@@ -6430,7 +6496,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "94c938d8a5f5527cd4ed08713863ccf9e6749fd9",
+    "commit": "753cb19ee4d88f567a15cf216608c13bf0980f20",
     "tracked": 179
   },
   "landings": [

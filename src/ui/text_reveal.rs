@@ -47,21 +47,30 @@ impl TextReveal {
 
     /// Advance the reveal by elapsed time. Call every frame.
     pub fn tick(&mut self, line_lengths: &[usize]) {
+        let _ = self.tick_dirty(line_lengths);
+    }
+
+    /// Advance the reveal by elapsed time, returning `true` only if visible
+    /// reveal state changed (and a redraw is required).
+    pub fn tick_dirty(&mut self, line_lengths: &[usize]) -> bool {
         if self.all_complete {
-            return;
+            return false;
         }
 
         // Crisis pacing = instant reveal
         if self.rate.is_zero() {
             self.lines_complete = self.total_lines;
             self.all_complete = true;
-            return;
+            return true;
         }
 
         let now = Instant::now();
         let elapsed = now.duration_since(self.last_tick);
 
         if elapsed >= self.rate {
+            let prev_lines = self.lines_complete;
+            let prev_char = self.char_index;
+            let prev_done = self.all_complete;
             let chars_to_advance = (elapsed.as_millis() / self.rate.as_millis().max(1)) as usize;
             for _ in 0..chars_to_advance.max(1) {
                 if self.lines_complete >= self.total_lines {
@@ -86,7 +95,11 @@ impl TextReveal {
                 }
             }
             self.last_tick = now;
+            return self.lines_complete != prev_lines
+                || self.char_index != prev_char
+                || self.all_complete != prev_done;
         }
+        false
     }
 
     /// Skip to the end of the current line (player pressed Space/Enter mid-reveal).
